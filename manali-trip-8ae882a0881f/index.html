@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="origin">
 <title>Manali Trip</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
@@ -47,7 +47,7 @@ var BASE="https://script.google.com/macros/s/AKfycbzPppbJ0HeZUMFpevpqTMnCGvc5xPA
 var KEY=new URLSearchParams(location.hash.replace(/^#/,"")).get("k")||"";
 var $=function(i){return document.getElementById(i)};
 var map=L.map("map",{zoomControl:true}).setView([24.07,75.07],10);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,referrerPolicy:"origin",attribution:"&copy; OpenStreetMap"}).addTo(map);
 var line=L.polyline([],{color:"#f97316",weight:5,opacity:.9}).addTo(map);
 var dots=L.layerGroup().addTo(map),acc=null,cur=null,startM=null,first=true,pts=[],geo={};
 try{geo=JSON.parse(localStorage.getItem("mt_geo")||"{}");}catch(e){}
@@ -70,7 +70,7 @@ function labelPlaces(){
     if(!need.length||n++>=30){geoBusy=false;return;}
     var p=need.shift();
     if(geo[gkey(p)]){next();return;}
-    fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en&lat="+p.lat+"&lon="+p.lon,{referrerPolicy:"no-referrer"})
+    fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en&lat="+p.lat+"&lon="+p.lon,{referrerPolicy:"origin"})
     .then(function(r){return r.json();}).then(function(j){
       var a=j.address||{};var nm=a.city||a.town||a.village||a.suburb||a.county||a.state_district||j.name||"";
       if(a.state&&nm&&a.state!==nm)nm+=", "+a.state;
