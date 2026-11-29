@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Talking Ground</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f172a;color:#e2e8f0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{display:flex;flex-direction:column;height:100%;max-width:720px;margin:0 auto}
+header{padding:10px 14px;background:#111c33;border-bottom:1px solid #1e293b;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}
+#who{color:#94a3b8;font-size:13px;margin-left:auto}
+.tab{border:1px solid #334155;background:#0f172a;color:#cbd5e1;border-radius:14px;padding:4px 12px;font-size:14px}
+.tab.on{background:#2563eb;border-color:#2563eb;color:#fff}
+#msgs{flex:1;overflow-y:auto;padding:12px 14px}
+.m{margin:0 0 10px;max-width:88%;padding:8px 11px;border-radius:12px;background:#1e293b;word-wrap:break-word;white-space:pre-wrap}
+.m.me{margin-left:auto;background:#1d4ed8}
+.m .n{font-size:12px;color:#93c5fd;display:block;margin-bottom:2px}
+.m.me .n{color:#bfdbfe}
+.m .t{font-size:11px;color:#94a3b8;display:block;margin-top:3px}
+.m.bad{background:#3f1d1d;color:#fca5a5}
+form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#111c33;border-top:1px solid #1e293b}
+textarea{flex:1;resize:none;height:44px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;padding:10px;font:inherit}
+button.send{border:0;border-radius:10px;background:#2563eb;color:#fff;padding:0 18px;font-size:16px}
+textarea:disabled,button:disabled{opacity:.5}
+#st{font-size:12px;color:#94a3b8;padding:0 14px 4px}
+</style></head><body>
+<div id="app">
+<header><b>Talking Ground</b><span id="tabs"></span><span id="who"></span></header>
+<div id="msgs"></div>
+<div id="st"></div>
+<form id="f"><textarea id="in" placeholder="Likho..." maxlength="1500"></textarea><button class="send" id="sb">Bhejo</button></form>
+</div>
+<script>
+(function(){
+"use strict";
+var BASE="https://script.google.com/macros/s/AKfycbzPppbJ0HeZUMFpevpqTMnCGvc5xPAr89fn0ErbDZaEN6OkAGXMZH4za7ZQegangKE_/exec";
+// Key and passphrases live ONLY in the URL fragment (#k=KEY&p_<room>=PASSPHRASE). Fragments are never sent to any server.
+// Only KEY (never a passphrase) is ever put in a request, and only ciphertext is sent/stored.
+var frag=new URLSearchParams(location.hash.replace(/^#/,""));
+var KEY=frag.get("k")||"";
+var PASS={};frag.forEach(function(v,k){if(k.indexOf("p_")===0)PASS[k.slice(2)]=v;});
+var el=function(i){return document.getElementById(i)};
+var room=null,rooms={},you="",role="",last={},seen={},keys={},timer=null,busy=false;
+var enc=new TextEncoder(),dec=new TextDecoder();
+function b64(buf){var s="",b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+function unb64(s){var r=atob(s),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b;}
+// E2E format v1: key = PBKDF2-HMAC-SHA256(passphrase utf8, salt=utf8("talking-ground-e2e-v1:"+room), 200000 iters) -> 32 bytes
+// message = "e1:" + base64( iv(12) || AES-256-GCM(ciphertext||16-byte tag) ), no AAD
+function getKey(r){
+  if(!PASS[r])return Promise.resolve(null);
+  if(keys[r])return keys[r];
+  keys[r]=crypto.subtle.importKey("raw",enc.encode(PASS[r]),"PBKDF2",false,["deriveKey"]).then(function(m){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("talking-ground-e2e-v1:"+r),iterations:200000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  });
+  return keys[r];
+}
+function encrypt(r,text){return getKey(r).then(function(k){
+  if(!k)throw new Error("nopass");
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(text)).then(function(ct){
+    var o=new Uint8Array(12+ct.byteLength);o.set(iv,0);o.set(new Uint8Array(ct),12);return "e1:"+b64(o);});});}
+function decrypt(r,s){return getKey(r).then(function(k){
+  if(s.indexOf("e1:")!==0)return {t:s,warn:"unencrypted"};
+  if(!k)return {t:"\uD83D\uDD12 passphrase nahi hai",bad:1};
+  try{var raw=unb64(s.slice(3));}catch(e){return {t:"\uD83D\uDD12 corrupt",bad:1};}
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)).then(function(p){return {t:dec.decode(p)};},function(){return {t:"\uD83D\uDD12 decrypt nahi hua (galat passphrase?)",bad:1};});
+});}
+function api(params){
+  var u=BASE+"?"+Object.keys(params).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(params[k]);}).join("&");
+  return fetch(u,{method:"GET",credentials:"omit",referrerPolicy:"no-referrer"}).then(function(r){return r.json();});
+}
+function st(t){el("st").textContent=t||"";}
+function fmt(ts){var d=new Date(ts);return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});}
+function add(m,d){
+  var box=el("msgs"),near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  var div=document.createElement("div");div.className="m"+(m.name===you?" me":"")+(d.bad?" bad":"");
+  var n=document.createElement("span");n.className="n";n.textContent=m.name;
+  var tx=document.createElement("span");tx.textContent=(d.warn?"[plain] ":"")+d.t;
+  var t=document.createElement("span");t.className="t";t.textContent=fmt(m.ts);
+  div.appendChild(n);div.appendChild(tx);div.appendChild(t);box.appendChild(div);
+  if(near)box.scrollTop=box.scrollHeight;
+}
+function renderTabs(){
+  var h=el("tabs");h.textContent="";
+  Object.keys(rooms).forEach(function(r){var b=document.createElement("button");b.type="button";b.className="tab"+(r===room?" on":"");b.textContent=r;
+    b.onclick=function(){switchRoom(r);};h.appendChild(b);});
+}
+function setInput(){
+  var ro=role!=="member";el("in").disabled=ro;el("sb").disabled=ro;
+  el("in").placeholder=ro?"sirf dekh sakte ho":"Likho...";
+}
+function switchRoom(r){room=r;role=rooms[r];last[r]=last[r]||0;el("msgs").textContent="";seen={};last[r]=0;renderTabs();setInput();poll();}
+function poll(){
+  if(busy||!room)return;busy=true;var r=room;
+  api({action:"chatread",room:r,key:KEY,since:last[r]||0}).then(function(j){
+    if(r!==room)return;
+    if(!j.ok){st("Error: "+j.error);return;}
+    you=j.you;el("who").textContent=you;st("");
+    var chain=Promise.resolve();
+    j.messages.forEach(function(m){chain=chain.then(function(){
+      if(seen[r+m.ts+m.name])return;seen[r+m.ts+m.name]=1;
+      return decrypt(r,m.text).then(function(d){if(r===room)add(m,d);});});
+      if(m.ts>(last[r]||0))last[r]=m.ts;});
+    return chain;
+  }).catch(function(e){st("Network issue, dobara try karega");}).then(function(){busy=false;});
+}
+function loop(){poll();clearInterval(timer);timer=setInterval(poll,document.hidden?20000:5000);}
+document.addEventListener("visibilitychange",function(){loop();});
+el("f").addEventListener("submit",function(ev){
+  ev.preventDefault();var t=el("in").value.trim();if(!t||role!=="member")return;
+  var r=room;el("sb").disabled=true;
+  encrypt(r,t).then(function(c){return api({action:"chatpost",room:r,key:KEY,text:c});}).then(function(j){
+    if(!j.ok)st("Send fail: "+j.error);else{el("in").value="";poll();}
+  }).catch(function(e){st(e.message==="nopass"?"Is room ki passphrase link me nahi hai, isliye bhej nahi sakte":"Send fail");}).then(function(){el("sb").disabled=(role!=="member");});
+});
+el("in").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();el("f").requestSubmit();}});
+if(!KEY){st("Link me key nahi hai (#k=...)");el("in").disabled=true;el("sb").disabled=true;}
+else api({action:"chatwho",key:KEY}).then(function(j){
+  if(!j.ok){st("Key galat ya band ho gayi");return;}
+  you=j.name;rooms=j.rooms;el("who").textContent=you;
+  var first=Object.keys(rooms).indexOf("talking-ground")>=0?"talking-ground":Object.keys(rooms)[0];
+  if(!first){st("Koi room nahi");return;}
+  switchRoom(first);loop();
+}).catch(function(){st("Network issue");});
+})();
+</script></body></html>
