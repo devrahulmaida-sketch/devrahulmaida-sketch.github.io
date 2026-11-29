@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px;box-sizing:border-box;text-align:center}
+button{font-size:1.6rem;font-weight:700;padding:28px 36px;border:0;border-radius:20px;background:#16a34a;color:#fff;width:100%;max-width:360px}
+button.on{background:#dc2626}
+#st{margin-top:20px;line-height:1.7;font-size:1rem;white-space:pre-line}
+.note{margin-top:24px;font-size:.9rem;color:#94a3b8;max-width:360px;line-height:1.5}
+</style>
+</head>
+<body>
+<button id="btn">Location sharing OFF<br><small>Dabao ON karne ke liye</small></button>
+<div id="st">Ready.</div>
+<div class="note">Live sharing ke liye ye page khula rakho aur screen on rehne do. Page band ya screen lock hui to location bhejna ruk sakta hai.</div>
+<script>
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzPppbJ0HeZUMFpevpqTMnCGvc5xPAr89fn0ErbDZaEN6OkAGXMZH4za7ZQegangKE_/exec';
+  var MIN_MS=120000, MIN_M=100;
+  var qs=new URLSearchParams(location.search);
+  var hs=new URLSearchParams(location.hash.replace(/^#/,''));
+  var KEY=hs.get('k')||qs.get('k')||'';
+  var TEST=qs.get('test')==='1'||hs.get('test')==='1';
+  var btn=document.getElementById('btn'), st=document.getElementById('st');
+  var watchId=null, wake=null, last={t:0,lat:null,lon:null}, lastInfo='-', battery=null, on=false, errMsg='';
+  function dist(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r);return R*Math.sqrt(x*x+y*y);}
+  function render(){
+    st.textContent='Last sent: '+lastInfo+(battery!==null?'\nBattery: '+battery+'%':'')+(wake?'\nScreen awake: ON':'')+(errMsg?'\n'+errMsg:'');
+  }
+  function send(lat,lon,acc,src){
+    var u=EP+'?token='+encodeURIComponent(KEY)+'&source='+src+'&lat='+lat+'&lon='+lon+'&accuracy='+Math.round(acc||0)+'&battery='+(battery===null?'':battery)+'&ts='+Date.now();
+    return fetch(u,{mode:'no-cors',cache:'no-store'}).then(function(){
+      last={t:Date.now(),lat:lat,lon:lon};
+      lastInfo=new Date().toLocaleTimeString()+' (accuracy '+Math.round(acc||0)+' m)';
+      errMsg='';render();
+    }).catch(function(e){errMsg='Send fail, retry hoga';render();});
+  }
+  function onPos(p){
+    var c=p.coords, now=Date.now();
+    var due=now-last.t>=MIN_MS;
+    var moved=last.lat!==null&&dist(last.lat,last.lon,c.latitude,c.longitude)>=MIN_M;
+    if(last.lat===null||due||moved){send(c.latitude,c.longitude,c.accuracy,'web');}
+  }
+  function onErr(e){errMsg='Location error: '+e.message+' (permission allow karo)';render();}
+  function getWake(){
+    if(!('wakeLock' in navigator))return;
+    navigator.wakeLock.request('screen').then(function(l){wake=l;l.addEventListener('release',function(){wake=null;render();});render();}).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(on&&document.visibilityState==='visible'&&!wake)getWake();});
+  if(navigator.getBattery){navigator.getBattery().then(function(b){function u(){battery=Math.round(b.level*100);render();}u();b.addEventListener('levelchange',u);});}
+  if(!KEY){st.textContent='Key missing in link.';btn.disabled=true;return;}
+  if(TEST){
+    btn.textContent='Send test point';
+    btn.onclick=function(){send(22.9,75.1,30,'test').then(function(){st.textContent='Test sent: '+lastInfo;});};
+    return;
+  }
+  btn.onclick=function(){
+    if(!on){
+      if(!navigator.geolocation){errMsg='Is browser me location nahi hai';render();return;}
+      on=true;btn.className='on';btn.innerHTML='Location sharing ON<br><small>Band karne ke liye dabao</small>';
+      watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:false,maximumAge:60000,timeout:60000});
+      getWake();lastInfo='waiting for first fix...';render();
+    }else{
+      on=false;btn.className='';btn.innerHTML='Location sharing OFF<br><small>Dabao ON karne ke liye</small>';
+      if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;
+      if(wake){wake.release();wake=null;}render();
+    }
+  };
+})();
+</script>
+</body>
+</html>
