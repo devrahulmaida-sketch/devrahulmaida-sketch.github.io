@@ -41,7 +41,7 @@ var BASE="https://script.google.com/macros/s/AKfycbzPppbJ0HeZUMFpevpqTMnCGvc5xPA
 // Only KEY (never a passphrase) is ever put in a request, and only ciphertext is sent/stored.
 var frag=new URLSearchParams(location.hash.replace(/^#/,""));
 var KEY=frag.get("k")||"";
-var PASS={};frag.forEach(function(v,k){if(k.indexOf("p_")===0)PASS[k.slice(2)]=v;});
+var PASS={};frag.forEach(function(v,k){if(k.indexOf("p_")===0)PASS[k.slice(2)]=v.split(",").filter(Boolean);});
 var el=function(i){return document.getElementById(i)};
 var room=null,rooms={},you="",role="",last={},seen={},keys={},timer=null,busy=false;
 var enc=new TextEncoder(),dec=new TextDecoder();
@@ -49,24 +49,29 @@ function b64(buf){var s="",b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=S
 function unb64(s){var r=atob(s),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b;}
 // E2E format v1: key = PBKDF2-HMAC-SHA256(passphrase utf8, salt=utf8("talking-ground-e2e-v1:"+room), 200000 iters) -> 32 bytes
 // message = "e1:" + base64( iv(12) || AES-256-GCM(ciphertext||16-byte tag) ), no AAD
-function getKey(r){
-  if(!PASS[r])return Promise.resolve(null);
+// p_<room> may list several passphrases separated by commas: first = current (used to send), the rest = old ones (tried when reading)
+function getKeys(r){
+  if(!PASS[r]||!PASS[r].length)return Promise.resolve(null);
   if(keys[r])return keys[r];
-  keys[r]=crypto.subtle.importKey("raw",enc.encode(PASS[r]),"PBKDF2",false,["deriveKey"]).then(function(m){
+  keys[r]=Promise.all(PASS[r].map(function(p){return crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]).then(function(m){
     return crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("talking-ground-e2e-v1:"+r),iterations:200000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
-  });
+  });}));
   return keys[r];
 }
-function encrypt(r,text){return getKey(r).then(function(k){
-  if(!k)throw new Error("nopass");
+function encrypt(r,text){return getKeys(r).then(function(ks){
+  if(!ks)throw new Error("nopass");var k=ks[0];
   var iv=crypto.getRandomValues(new Uint8Array(12));
   return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(text)).then(function(ct){
     var o=new Uint8Array(12+ct.byteLength);o.set(iv,0);o.set(new Uint8Array(ct),12);return "e1:"+b64(o);});});}
-function decrypt(r,s){return getKey(r).then(function(k){
+function decrypt(r,s){return getKeys(r).then(function(ks){var k=ks;
   if(s.indexOf("e1:")!==0)return {t:s,warn:"unencrypted"};
   if(!k)return {t:"\uD83D\uDD12 passphrase nahi hai",bad:1};
   try{var raw=unb64(s.slice(3));}catch(e){return {t:"\uD83D\uDD12 corrupt",bad:1};}
-  return crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)).then(function(p){return {t:dec.decode(p)};},function(){return {t:"\uD83D\uDD12 decrypt nahi hua (galat passphrase?)",bad:1};});
+  var i=0;function tryNext(){
+    if(i>=k.length)return Promise.resolve({t:"\uD83D\uDD12 decrypt nahi hua (galat passphrase?)",bad:1});
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k[i++],raw.slice(12)).then(function(p){return {t:dec.decode(p)};},tryNext);
+  }
+  return tryNext();
 });}
 function api(params){
   var u=BASE+"?"+Object.keys(params).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(params[k]);}).join("&");
