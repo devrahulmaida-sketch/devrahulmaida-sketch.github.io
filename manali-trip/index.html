@@ -60,6 +60,7 @@ h2{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
 .vid .cap{padding:10px 14px}
 .vid .cap b{display:block}
 .vid .cap span{font-size:13px;color:var(--ink2)}
+.mute{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:16px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:6px 12px;cursor:pointer}
 .status{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;display:none}
 .note{font-size:13px;color:var(--ink2);margin-top:10px}
 footer{max-width:880px;margin:0 auto;padding:20px 16px 40px;color:var(--ink2);font-size:13px;border-top:1px solid var(--line)}
@@ -138,7 +139,7 @@ footer{max-width:880px;margin:0 auto;padding:20px 16px 40px;color:var(--ink2);fo
 
 <section id="videos">
 <h2>Videos</h2>
-<p class="sub">Tap play. Videos stream in small pieces and start at low quality, so they load fast on a slow connection.</p>
+<p class="sub">Videos play automatically as you scroll to them, muted. Tap for sound. They stream in small pieces and start at low quality, so they load fast on a slow connection.</p>
 <div class="vids">
 <div class="vid"><div class="player" data-hls="video/manali-view/index.m3u8"><img class="poster" src="video/manali-view/poster.jpg" alt="" loading="lazy"><button class="play" aria-label="Play video: view of Manali"></button><div class="status"></div></div><div class="cap"><b>View of Manali</b><span>Tue 1 Dec &middot; 3 sec</span></div></div>
 <div class="vid"><div class="player" data-hls="video/train-1046/index.m3u8"><img class="poster" src="video/train-1046/poster.jpg" alt="" loading="lazy"><button class="play" aria-label="Play video: friends on the train berths"></button><div class="status"></div></div><div class="cap"><b>On the berths</b><span>Mon 30 Nov, 10:46 AM &middot; 15 sec</span></div></div>
@@ -157,26 +158,44 @@ var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.querySelectorAll('[data-gallery] button').forEach(function(b){b.addEventListener('click',function(){lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;lb.classList.add('on')})});
 lb.addEventListener('click',function(){lb.classList.remove('on');lbi.removeAttribute('src')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.click()});
-var current=null;
-document.querySelectorAll('.player').forEach(function(p){
- var btn=p.querySelector('.play'),st=p.querySelector('.status');
- btn.addEventListener('click',function(){
-  if(current&&current!==p&&current._v)current._v.pause();
-  current=p;
-  var v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  p.appendChild(v);p._v=v;p.querySelector('.poster').style.display='none';btn.style.display='none';
+var players=[];
+function setup(p){
+ var btn=p.querySelector('.play'),st=p.querySelector('.status'),poster=p.querySelector('.poster');
+ var mute=document.createElement('button');mute.className='mute';mute.textContent='Tap for sound';mute.style.display='none';p.appendChild(mute);
+ var o={p:p,v:null,h:null,want:false};
+ function build(){
+  var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.controls=true;v.preload='auto';
+  p.insertBefore(v,poster);o.v=v;
   var src=p.dataset.hls;
   if(window.Hls&&Hls.isSupported()){
-   var h=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:12,abrEwmaDefaultEstimate:300000});
+   var h=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:10,abrEwmaDefaultEstimate:300000});o.h=h;
    h.loadSource(src);h.attachMedia(v);
-   v.play().catch(function(){});
-   h.on(Hls.Events.MANIFEST_PARSED,function(){if(v.paused)v.play().catch(function(){})});
    h.on(Hls.Events.ERROR,function(e,d){if(d.fatal){st.style.display='block';st.textContent='Could not load video'}});
-  }else if(v.canPlayType('application/vnd.apple.mpegurl')){
-   v.src=src;v.play().catch(function(){});
-  }else{st.style.display='block';st.textContent='Video not supported in this browser'}
- });
-});
+  }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src}
+  else{st.style.display='block';st.textContent='Video not supported in this browser';return}
+  v.addEventListener('playing',function(){poster.style.display='none';btn.style.display='none';mute.style.display=v.muted?'block':'none'});
+  v.addEventListener('volumechange',function(){mute.style.display=v.muted?'block':'none'});
+ }
+ o.play=function(){
+  if(!o.v)build();if(!o.v)return;
+  var r=o.v.play();if(r&&r.catch)r.catch(function(){btn.style.display='grid'});
+ };
+ o.pause=function(){if(o.v)o.v.pause()};
+ btn.addEventListener('click',function(){o.play();if(o.v){o.v.muted=false}});
+ mute.addEventListener('click',function(){if(o.v){o.v.muted=false;o.v.volume=1;if(o.v.paused)o.v.play()}});
+ players.push(o);
+}
+document.querySelectorAll('.player').forEach(setup);
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  var o=players.filter(function(x){return x.p===e.target})[0];
+  if(e.isIntersecting&&e.intersectionRatio>=0.6){
+   players.forEach(function(x){if(x!==o)x.pause()});o.play();
+  }else if(!e.isIntersecting||e.intersectionRatio<0.3){o.pause()}
+ })},{threshold:[0,0.3,0.6,0.9]});
+ players.forEach(function(o){io.observe(o.p)});
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)players.forEach(function(x){x.pause()})});
 })();
 </script>
 </body>
