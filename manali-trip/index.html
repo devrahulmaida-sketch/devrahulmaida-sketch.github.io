@@ -169,7 +169,8 @@ document.querySelectorAll('.player').forEach(function(p){
   if(window.Hls&&Hls.isSupported()){
    var h=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:12,abrEwmaDefaultEstimate:300000});
    h.loadSource(src);h.attachMedia(v);
-   h.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});
+   v.play().catch(function(){});
+   h.on(Hls.Events.MANIFEST_PARSED,function(){if(v.paused)v.play().catch(function(){})});
    h.on(Hls.Events.ERROR,function(e,d){if(d.fatal){st.style.display='block';st.textContent='Could not load video'}});
   }else if(v.canPlayType('application/vnd.apple.mpegurl')){
    v.src=src;v.play().catch(function(){});
