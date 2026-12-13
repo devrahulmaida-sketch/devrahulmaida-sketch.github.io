@@ -125,7 +125,12 @@
     btn.className = 'm-jump-btn';
     btn.textContent = 'Sections';
     btn.setAttribute('aria-haspopup', 'true');
-    document.body.appendChild(btn);
+    var bar = document.createElement('div');
+    bar.className = 'm-jump-bar';
+    bar.appendChild(btn);
+    var navEl = document.querySelector('header.nav') || document.querySelector('.nav');
+    if (navEl && navEl.parentNode) navEl.parentNode.insertBefore(bar, navEl.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('m-has-jump');
 
     var veil = null, panel = null;

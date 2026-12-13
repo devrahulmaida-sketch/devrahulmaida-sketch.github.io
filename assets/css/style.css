@@ -195,6 +195,7 @@ section{max-width:1080px;margin:0 auto;padding:44px 20px}
    ============================================================ */
 .m-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:960;pointer-events:none;background:linear-gradient(90deg,var(--saffron),var(--amber));transform:scaleX(0);transform-origin:0 50%}
 
+.m-jump-bar{display:contents}
 .m-jump-btn{position:fixed;left:14px;bottom:14px;z-index:850;background:var(--navy);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:.92rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-lift)}
 .m-jump-btn:hover{background:var(--navy-d)}
 .m-jump-veil{position:fixed;inset:0;background:rgba(11,33,69,.45);z-index:955}
@@ -246,7 +247,7 @@ body.m-has-jump{padding-bottom:76px}
 /* Sections pill: compact + auto-hidden while scrolling down */
 .m-jump-btn{transition:transform .25s ease,opacity .25s ease}
 .m-jump-btn.m-jump-hidden{transform:translateY(90px);opacity:0;pointer-events:none}
-@media(max-width:640px){.m-jump-btn{left:10px;bottom:10px;padding:8px 14px;font-size:.85rem}}
+@media(max-width:640px){.m-jump-bar{display:flex;justify-content:flex-end;max-width:1100px;margin:0 auto;padding:8px 14px 0}.m-jump-btn{position:static;left:auto;bottom:auto;padding:7px 14px;font-size:.82rem;box-shadow:none;border:1px solid var(--navy);background:var(--card);color:var(--navy-d)}.m-jump-btn.m-jump-hidden{transform:none;opacity:1;pointer-events:auto}}
 
 /* ============================================================
    v5 visual polish (brand-preserving): dual-accent section
