@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 7 - The Mathematics of Maybe: Introduction to Probability | Class 9 Maths 2026 | मईडा Maida</title>
+<meta name="description" content="Class 9 Maths Chapter 7 (NCERT Ganita Manjari, 2026 edition): probability as a measurement, randomness, the 0-to-1 probability scale, experimental probability and relative frequency, theoretical probability with equally likely outcomes, sampling and the Law of Large Numbers, Gambler's fallacy, sample spaces, events and tree diagrams - notes in Hinglish, Hindi and English, Exercise Sets 7.1-7.4 and all 16 end-of-chapter questions answered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231a4480'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css?v=opt-2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>Free NCERT/CBSE Learning Resources</b> - Class 6-12</span>
+    <span>Notes + Text-box Walkthrough - Hindi, English, Hinglish</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="emblem">म</span>
+    <a href="/src/site/" class="logo"><span class="logo-deva">मईडा</span> <span class="logo-en">Maida Learning Portal</span></a>
+    <span class="tagline">Edition-labelled study notes<br>Class 6-12 • Free forever</span>
+  </div>
+</div>
+<header class="nav">
+  <div class="nav-inner">
+    <nav>
+      <a href="/src/site/">Home</a>
+      <a href="/src/site/class-9/">Class 9</a>
+      <a href="/src/site/class-11/">Class 11</a>
+      <a href="/src/site/class-12/">Class 12</a>
+      <a href="/src/site/#classes">All Classes</a>
+      <a href="/src/site/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ch-hero">
+  <p class="crumb"><a href="/src/site/">Home</a> / <a href="/src/site/class-9/">Class 9</a> / <a href="/src/site/class-9/maths-2026/">Maths (2026 book)</a> / Chapter 7</p>
+  <h1>The Mathematics of Maybe: Introduction to Probability</h1>
+  <p style="color:var(--saffron);margin-top:4px;font-weight:600">संभावना का गणित: प्रायिकता का परिचय</p>
+  <p style="color:var(--muted);margin-top:6px">Chance as a number: experiments, theoretical probability, sample spaces and tree diagrams</p>
+  <div class="ch-tags">
+    <span class="pill">Long + Short notes</span>
+    <span class="pill">Hindi • English • Hinglish</span>
+    <span class="pill">NCERT Class 9 Maths, new edition (Ganita Manjari), chapter file iemh107, printed pp155-173. Exercise Sets 7.1-7.4 and all 16 end-of-chapter questions answered in Hinglish; figures not reproduced, no video.</span>
+  </div>
+</section>
+<section class="roadmap"><div class="tip-box"><h2>Yeh chapter kis baare mein hai</h2><p>Probability ek measurement hai - 0 (impossible) se 1 (certain) ke scale par. Pehle randomness aur subjective vs objective probability, phir do tarike: experimental probability (data aur relative frequency se) aur theoretical probability (equally likely outcomes ki ginti se). Beech mein sampling, Law of Large Numbers aur Gambler's fallacy. Aakhir mein sample space, events aur tree diagrams. Exercise Set 7.1 se 7.4 ke saare answers aur end-of-chapter ke 16 questions niche hain. Figures reproduce nahin kiye. Is book ke peeche answer key nahin hai, isliye har answer hamara hai - jahan "tumhara data" chahiye wahan tarika diya hai, banaya hua number nahin.</p></div></section>
+<section id="notes">
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Long Notes - Chapter Concepts" data-hi="Long Notes - अध्याय की अवधारणाएँ" data-en="Long Notes - Chapter Concepts">Long Notes - Chapter Concepts</h2><p class="lang-sub" data-hinglish="Concept pakka karne ke liye - aaram se padho" data-hi="Concept pakka karne ke liye - aaram se padho" data-en="Read slowly - this builds the concept solidly">Concept pakka karne ke liye - aaram se padho</p></div>
+  <div class="lang-switch" role="group" aria-label="Notes language">
+  <span class="lang-label">Notes language:</span><button class="lang-btn" data-lang="hinglish">Hinglish</button><button class="lang-btn" data-lang="hi">हिंदी</button><button class="lang-btn" data-lang="en">English</button>
+</div>
+<div class="lang-block" data-lang="hinglish">
+<div class="note-sec">
+    <h3>1. Probability kya hai</h3>
+    <ul>
+<li>Probability ek measurement hai - jaise lambai ya area naapte hain, waise hi "kitna chance hai" ko number mein naapna (p155).</li>
+<li>Random event = jiska sab possible outcomes pata hon, par pehle se pata na ho ki kaunsa hoga. Barish hogi ya nahin, match jeetenge ya haar jaayenge, lucky draw mein naam niklega ya nahin (p155-156).</li>
+<li>Ek hi cheez ko alag-alag log alag probability de sakte hain - yeh <b>subjective</b> probability hai, kyunki wo apne evidence se andaza lagate hain (p155).</li>
+<li>Random experiment ko dohra sakte hain aur har baar result badal sakta hai. Toss, die roll, lucky draw - teeno random experiments hain (p156).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Probability scale - 0 se 1 tak</h3>
+    <ul>
+<li>Probability 0 aur 1 ke beech hoti hai: 0 = impossible, 1 = certain. 0.75 ka matlab 75% chance (p157).</li>
+<li>0.5 = even chance, yani dono taraf barabar. Isse kam "less likely", isse zyada "more likely" (p157-159).</li>
+<li>Book ka example: chhe cards mein purple cards ki sankhya pata nahin. Purple ki probability 0 (koi purple nahin) se 1 (saare purple) tak kisi bhi value par ho sakti hai - scale par wo smoothly aage badhti hai (Fig. 7.1).</li>
+<li>Roz ke examples: die par 6 se bada number = impossible (0); die par 3 = less likely; coin par head = even chance; 52 patton se 2 se 10 tak koi card = more likely; sirf laal sweets ke bag se laal sweet = certain (p158-159).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Experimental probability - karke dekho</h3>
+    <ul>
+<li>Experiment karo, gino, aur divide karo: P = (event kitni baar hua)/(total trials) (p160).</li>
+<li>Isi ko <b>relative frequency</b> kehte hain. Jaise 50 baar die phenka aur 8 baar 4 aaya - to P(4) = 8/50 = 0.16 (p160).</li>
+<li>Yeh actual data par based hai, kisi assumption par nahin. Isliye yeh "evidence se mila andaza" hai.</li>
+<li>Kam trials mein yeh number idhar-udhar bhaagta hai; zyada trials karne par theoretical value ke paas aata jaata hai (Law of Large Numbers, p163).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Theoretical probability - sochkar nikalo</h3>
+    <ul>
+<li>Jab saare outcomes barabar likely hon: P = (favourable outcomes)/(total outcomes) (p161).</li>
+<li>Fair die par 4: 1/6 ≈ 0.167. Word PROBABILITY se B: 11 letters, 2 B - to 2/11 ≈ 0.182 (p161-162).</li>
+<li>"Equally likely" ka matlab hai koi wajah nahin hai kisi ek outcome ke zyada hone ki. Isliye coin ko fair aur die ko unbiased maana jaata hai (p164).</li>
+<li>Theoretical probability sirf tab chalti hai jab outcomes barabar likely hon. Bag mein 3 laal aur 7 neeli balls hon to laal aur neeli barabar likely nahin hain.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Data se probability - sample aur population</h3>
+    <ul>
+<li>Poore school (1500 students) ka data lena mushkil hai, to ek chhote sample (50 students) se andaza lagate hain. Isi ko sampling kehte hain (p162-163).</li>
+<li>Sample se mili probability ko population par lagao: 50 mein 20 ko mango pasand hai (0.4), to 1500 mein lagbhag 0.4 x 1500 = 600 mango chahiye honge (p163).</li>
+<li>Sample bada aur fair ho to andaza bharosemand hota hai. Ek hi class ke bajaye alag-alag classes ke students poochho - warna sample biased ho jaayega.</li>
+<li><b>Gambler's fallacy:</b> coin se chhe baar head aaya to agla tail "pakka" hoga - yeh galat hai. Coin ko yaad nahin rehta; har toss par chance wahi ½ rehta hai (p164).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Sample space aur events</h3>
+    <ul>
+<li>Sample space S = saare possible outcomes ki list. Uske elements ki sankhya n(S) hai (p166).</li>
+<li>Rules: koi outcome chhootna nahin chahiye, koi do baar nahin likhna. Do coins ke liye S = {HH, HT, TH, TT} - HT aur TH alag hain (p166).</li>
+<li>Event sample space ka subset hai. Do coins mein "kam se kam ek head" = {HH, HT, TH} (p167).</li>
+<li>Sample space utna hi detail ka hona chahiye jitna sawaal poochta hai: sirf barish/nahin, ya drizzle/light/heavy bhi - dono sahi hain, sawaal par nirbhar (p167).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Tree diagram</h3>
+    <ul>
+<li>Multi-step experiment ke saare outcomes dikhane ka saaf tarika: har step par branches phootti hain, root se leaf tak ka har raasta ek outcome hai (p168).</li>
+<li>Do coins: pehla toss H/T, har branch se dobara H/T - chaar raaste, S = {HH, HT, TH, TT}, P(HH) = 1/4 (p168-169).</li>
+<li>Branches ki sankhya guna karke total outcomes milte hain: 2 x 2 = 4, 2 x 6 = 12, 3 x 4 = 12.</li>
+<li>Tree diagram par probability likhna aasan hai, aur "ek head ek tail" jaisa sawaal seedha 2/4 dikh jaata hai (p169).</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="note-sec">
+    <h3>1. प्रायिकता क्या है</h3>
+    <ul>
+<li>प्रायिकता एक माप है - जैसे लंबाई या क्षेत्रफल नापते हैं, वैसे ही "कितना अवसर है" को संख्या में नापना (पृ. 155)।</li>
+<li>यादृच्छिक घटना = जिसके सब संभावित परिणाम पता हों, पर पहले से पता न हो कि कौन-सा होगा। बारिश होगी या नहीं, मैच जीतेंगे या हारेंगे, लकी ड्रॉ में नाम निकलेगा या नहीं (पृ. 155-156)।</li>
+<li>एक ही बात को अलग-अलग लोग अलग प्रायिकता दे सकते हैं - यह <b>व्यक्तिपरक</b> प्रायिकता है, क्योंकि वे अपने साक्ष्य से अनुमान लगाते हैं (पृ. 155)।</li>
+<li>यादृच्छिक प्रयोग को दोहराया जा सकता है और हर बार परिणाम बदल सकता है। टॉस, पासा, लकी ड्रॉ - तीनों यादृच्छिक प्रयोग हैं (पृ. 156)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. प्रायिकता का पैमाना - 0 से 1 तक</h3>
+    <ul>
+<li>प्रायिकता 0 और 1 के बीच होती है: 0 = असंभव, 1 = निश्चित। 0.75 का अर्थ 75% अवसर (पृ. 157)।</li>
+<li>0.5 = बराबर अवसर, यानी दोनों ओर समान। इससे कम "कम संभावित", इससे अधिक "अधिक संभावित" (पृ. 157-159)।</li>
+<li>पुस्तक का उदाहरण: छह पत्तों में बैंगनी पत्तों की संख्या पता नहीं। बैंगनी की प्रायिकता 0 (कोई बैंगनी नहीं) से 1 (सब बैंगनी) तक कोई भी मान हो सकती है - पैमाने पर वह सहजता से आगे बढ़ती है (चित्र 7.1)।</li>
+<li>रोज़ के उदाहरण: पासे पर 6 से बड़ी संख्या = असंभव (0); पासे पर 3 = कम संभावित; सिक्के पर चित = बराबर अवसर; 52 पत्तों से 2 से 10 तक कोई पत्ता = अधिक संभावित; केवल लाल मिठाइयों के थैले से लाल मिठाई = निश्चित (पृ. 158-159)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. प्रायोगिक प्रायिकता - करके देखो</h3>
+    <ul>
+<li>प्रयोग करो, गिनो, और भाग दो: P = (घटना कितनी बार हुई)/(कुल परीक्षण) (पृ. 160)।</li>
+<li>इसे ही <b>सापेक्ष बारंबारता</b> कहते हैं। जैसे 50 बार पासा फेंका और 8 बार 4 आया - तो P(4) = 8/50 = 0.16 (पृ. 160)।</li>
+<li>यह वास्तविक आँकड़ों पर आधारित है, किसी मान्यता पर नहीं। इसलिए यह "साक्ष्य से मिला अनुमान" है।</li>
+<li>कम परीक्षणों में यह संख्या इधर-उधर भागती है; अधिक परीक्षणों पर सैद्धांतिक मान के पास आती जाती है (बड़ी संख्याओं का नियम, पृ. 163)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. सैद्धांतिक प्रायिकता - सोचकर निकालो</h3>
+    <ul>
+<li>जब सभी परिणाम बराबर संभावित हों: P = (अनुकूल परिणाम)/(कुल परिणाम) (पृ. 161)।</li>
+<li>निष्पक्ष पासे पर 4: 1/6 ≈ 0.167। शब्द PROBABILITY से B: 11 अक्षर, 2 B - तो 2/11 ≈ 0.182 (पृ. 161-162)।</li>
+<li>"बराबर संभावित" का अर्थ है किसी एक परिणाम के अधिक होने की कोई वजह नहीं। इसीलिए सिक्के को निष्पक्ष और पासे को अनभिनत मानते हैं (पृ. 164)।</li>
+<li>सैद्धांतिक प्रायिकता तभी चलती है जब परिणाम बराबर संभावित हों। थैले में 3 लाल और 7 नीली गेंदें हों तो लाल और नीली बराबर संभावित नहीं हैं।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. आँकड़ों से प्रायिकता - नमूना और समष्टि</h3>
+    <ul>
+<li>पूरे स्कूल (1500 विद्यार्थी) का डेटा लेना कठिन है, तो एक छोटे नमूने (50 विद्यार्थी) से अनुमान लगाते हैं। इसे प्रतिचयन (sampling) कहते हैं (पृ. 162-163)।</li>
+<li>नमूने से मिली प्रायिकता को समष्टि पर लगाओ: 50 में 20 को आम पसंद है (0.4), तो 1500 में लगभग 0.4 x 1500 = 600 आम चाहिए होंगे (पृ. 163)।</li>
+<li>नमूना बड़ा और निष्पक्ष हो तो अनुमान भरोसेमंद होता है। एक ही कक्षा के बजाय अलग-अलग कक्षाओं के विद्यार्थी पूछो - वरना नमूना पक्षपाती हो जाएगा।</li>
+<li><b>जुआरी की भूल:</b> सिक्के से छह बार चित आया तो अगला पट "पक्का" होगा - यह ग़लत है। सिक्के को याद नहीं रहता; हर टॉस पर अवसर वही ½ रहता है (पृ. 164)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. प्रतिदर्श समष्टि और घटनाएँ</h3>
+    <ul>
+<li>प्रतिदर्श समष्टि S = सभी संभावित परिणामों की सूची। उसके अवयवों की संख्या n(S) है (पृ. 166)।</li>
+<li>नियम: कोई परिणाम छूटना नहीं चाहिए, कोई दो बार नहीं लिखना। दो सिक्कों के लिए S = {HH, HT, TH, TT} - HT और TH अलग हैं (पृ. 166)।</li>
+<li>घटना प्रतिदर्श समष्टि का उपसमुच्चय है। दो सिक्कों में "कम से कम एक चित" = {HH, HT, TH} (पृ. 167)।</li>
+<li>प्रतिदर्श समष्टि उतनी ही विस्तृत हो जितना प्रश्न पूछता है: केवल बारिश/नहीं, या हल्की/तेज़ बारिश भी - दोनों सही हैं, प्रश्न पर निर्भर (पृ. 167)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. वृक्ष आरेख</h3>
+    <ul>
+<li>बहु-चरणीय प्रयोग के सभी परिणाम दिखाने का साफ़ तरीका: हर चरण पर शाखाएँ फूटती हैं, जड़ से पत्ती तक का हर रास्ता एक परिणाम है (पृ. 168)।</li>
+<li>दो सिक्के: पहला टॉस चित/पट, हर शाखा से फिर चित/पट - चार रास्ते, S = {HH, HT, TH, TT}, P(HH) = 1/4 (पृ. 168-169)।</li>
+<li>शाखाओं की संख्या गुणा करके कुल परिणाम मिलते हैं: 2 x 2 = 4, 2 x 6 = 12, 3 x 4 = 12।</li>
+<li>वृक्ष आरेख पर प्रायिकता लिखना आसान है, और "एक चित एक पट" जैसा प्रश्न सीधे 2/4 दिख जाता है (पृ. 169)।</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="note-sec">
+    <h3>1. What probability is</h3>
+    <ul>
+<li>Probability is a measurement. Instead of measuring length or area, it measures how likely an event is, as a number (p155).</li>
+<li>A random event is one where you know all the possible outcomes but cannot say which will happen: rain or no rain, a win or a loss, your name drawn in the lucky draw or not (p155-156).</li>
+<li>Different people can give the same event different probabilities from the evidence they have. That is <b>subjective</b> probability (p155).</li>
+<li>A random experiment can be repeated, and each run may give a different result. A coin toss, a die roll and a lucky draw are all random experiments (p156).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. The probability scale, 0 to 1</h3>
+    <ul>
+<li>Probability lies between 0 and 1: 0 is impossible, 1 is certain, and 0.75 means a 75% chance (p157).</li>
+<li>0.5 is an even chance. Below it the event is less likely, above it more likely (p157-159).</li>
+<li>The book's picture is a deck of six cards where the number of purple cards is unknown: the probability of purple can be anything from 0 (no purple) to 1 (all purple), moving smoothly along the scale (Fig. 7.1).</li>
+<li>Everyday examples: more than 6 on a die is impossible; a 3 on a die is less likely; heads on a coin is an even chance; a card numbered 2 to 10 from 52 is more likely; a red sweet from a bag of only red sweets is certain (p158-159).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Experimental probability: do it and count</h3>
+    <ul>
+<li>Run the experiment, count, and divide: P = (times the event happened)/(total trials) (p160).</li>
+<li>This quotient is the <b>relative frequency</b>. Roll a die 50 times and get a 4 on 8 of them, and P(4) = 8/50 = 0.16 (p160).</li>
+<li>It rests on real data rather than on an assumption, which is why it counts as an estimate from evidence.</li>
+<li>With few trials the number jumps about; with many trials it settles near the theoretical value. This is the Law of Large Numbers (p163).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Theoretical probability: reason it out</h3>
+    <ul>
+<li>When all outcomes are equally likely, P = (favourable outcomes)/(possible outcomes) (p161).</li>
+<li>A 4 on a fair die: 1/6 ≈ 0.167. A B from the word PROBABILITY: 11 letters, 2 Bs, so 2/11 ≈ 0.182 (p161-162).</li>
+<li>"Equally likely" means there is no reason for one outcome to be favoured, which is what makes a coin fair and a die unbiased (p164).</li>
+<li>The formula needs equally likely outcomes. A bag with 3 red and 7 blue marbles does not give red and blue equal chances, so counting alone will not do.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Probability from data: sample and population</h3>
+    <ul>
+<li>Collecting data from all 1500 students is impractical, so we estimate from a sample of 50. That is sampling (p162-163).</li>
+<li>Carry the sample's probability to the whole population: if 20 of 50 like mango (0.4), then about 0.4 x 1500 = 600 mangoes are needed for the school (p163).</li>
+<li>A bigger and fairer sample gives a better estimate. Asking only one class makes the sample biased; spreading it across classes does not.</li>
+<li><b>Gambler's fallacy:</b> after six heads in a row, believing tails is "due" is wrong. The coin keeps no memory, and each toss still has probability ½ (p164).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Sample space and events</h3>
+    <ul>
+<li>The sample space S lists every possible outcome, and n(S) is the number of elements in it (p166).</li>
+<li>Two rules: no outcome is left out, and none is listed twice. For two coins S = {HH, HT, TH, TT}, with HT and TH kept separate (p166).</li>
+<li>An event is a subset of the sample space. With two coins, "at least one head" is {HH, HT, TH} (p167).</li>
+<li>The sample space should be as detailed as the question needs: {rain, no rain} for one question, {no rain, drizzle, light rain, heavy rain} for another (p167).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Tree diagrams</h3>
+    <ul>
+<li>A tree diagram lays out every outcome of a multi-step experiment: branches split at each step, and each path from root to leaf is one outcome (p168).</li>
+<li>Two coins: heads or tails first, then heads or tails again, giving four paths, S = {HH, HT, TH, TT} and P(HH) = 1/4 (p168-169).</li>
+<li>The number of outcomes is the product of the branch counts: 2 x 2 = 4, 2 x 6 = 12, 3 x 4 = 12.</li>
+<li>Probabilities can be written on the branches, and a question like "one head and one tail" can be read straight off as 2/4 (p169).</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Short Notes - Quick Revision" data-hi="Short Notes - Quick Revision" data-en="Short Notes - Quick Revision">Short Notes - Quick Revision</h2></div>
+<div class="lang-block" data-lang="hinglish">
+<div class="shorts-grid"><div class="shorts-card"><h4>Probability</h4><p>Likelihood ka measurement, 0 se 1 tak. 0 impossible, 1 certain, 0.5 even chance (p157).</p></div><div class="shorts-card"><h4>Random experiment</h4><p>Saare outcomes pata, par agla result nahin. Toss, die, lucky draw (p156).</p></div><div class="shorts-card"><h4>Experimental P</h4><p>(event kitni baar hua)/(total trials) = relative frequency. Data se, evidence se (p160).</p></div><div class="shorts-card"><h4>Theoretical P</h4><p>(favourable)/(possible), sirf jab outcomes equally likely hon. Fair die par 4 = 1/6 (p161).</p></div><div class="shorts-card"><h4>Sample space</h4><p>Saare outcomes ki list S, size n(S). Do coins: {HH, HT, TH, TT} - HT aur TH alag (p166).</p></div><div class="shorts-card"><h4>Event</h4><p>S ka subset. Do coins mein "kam se kam ek head" = {HH, HT, TH} (p167).</p></div><div class="shorts-card"><h4>Tree diagram</h4><p>Multi-step experiment ke saare raaste. Branches ki ginti guna karo: 2 x 2 = 4 (p168).</p></div></div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="shorts-grid"><div class="shorts-card"><h4>प्रायिकता</h4><p>संभावना का माप, 0 से 1 तक। 0 असंभव, 1 निश्चित, 0.5 बराबर अवसर (पृ. 157)।</p></div><div class="shorts-card"><h4>यादृच्छिक प्रयोग</h4><p>सभी परिणाम पता, पर अगला नतीजा नहीं। टॉस, पासा, लकी ड्रॉ (पृ. 156)।</p></div><div class="shorts-card"><h4>प्रायोगिक P</h4><p>(घटना कितनी बार हुई)/(कुल परीक्षण) = सापेक्ष बारंबारता। आँकड़ों से, साक्ष्य से (पृ. 160)।</p></div><div class="shorts-card"><h4>सैद्धांतिक P</h4><p>(अनुकूल)/(कुल), केवल जब परिणाम बराबर संभावित हों। निष्पक्ष पासे पर 4 = 1/6 (पृ. 161)।</p></div><div class="shorts-card"><h4>प्रतिदर्श समष्टि</h4><p>सभी परिणामों की सूची S, आकार n(S)। दो सिक्के: {HH, HT, TH, TT} - HT और TH अलग (पृ. 166)।</p></div><div class="shorts-card"><h4>घटना</h4><p>S का उपसमुच्चय। दो सिक्कों में "कम से कम एक चित" = {HH, HT, TH} (पृ. 167)।</p></div><div class="shorts-card"><h4>वृक्ष आरेख</h4><p>बहु-चरणीय प्रयोग के सारे रास्ते। शाखाएँ गुणा करो: 2 x 2 = 4 (पृ. 168)।</p></div></div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="shorts-grid"><div class="shorts-card"><h4>Probability</h4><p>A measurement of likelihood from 0 to 1: 0 impossible, 1 certain, 0.5 an even chance (p157).</p></div><div class="shorts-card"><h4>Random experiment</h4><p>All outcomes known, next result unknown: a toss, a die roll, a lucky draw (p156).</p></div><div class="shorts-card"><h4>Experimental P</h4><p>(times the event happened)/(total trials), the relative frequency, built from data (p160).</p></div><div class="shorts-card"><h4>Theoretical P</h4><p>(favourable)/(possible), only when outcomes are equally likely. A 4 on a fair die is 1/6 (p161).</p></div><div class="shorts-card"><h4>Sample space</h4><p>The list S of all outcomes, size n(S). Two coins: {HH, HT, TH, TT}, with HT and TH separate (p166).</p></div><div class="shorts-card"><h4>Event</h4><p>A subset of S. With two coins, "at least one head" is {HH, HT, TH} (p167).</p></div><div class="shorts-card"><h4>Tree diagram</h4><p>Every path through a multi-step experiment. Multiply the branches: 2 x 2 = 4 (p168).</p></div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Exercise Sets 7.1 - 7.4: answers</h2><p>Sab answers Hinglish mein, arithmetic hamari.</p></div>
+<div class="note-sec">
+    <h3>Exercise Set 7.1 (p159)</h3>
+    <ul>
+<li><b>Q1</b> (i) Sunday ke baad Monday aayega - <b>certain, 1</b>. (ii) July mein Mumbai mein barf - <b>impossible, 0</b> (Mumbai mein barf nahin girti). (iii) Aaj classroom mein haathi - <b>impossible, 0</b>. (iv) Kal school mein kam se kam ek dost ko greet karoge - <b>more likely, 0 ke paas nahin, 1 ke paas</b>, lagbhag 0.9 (hamara andaza). (i) aur (ii)-(iii) mein reason time/place ka hai, (iv) mein reason yeh ki roz aisa hota hai.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 7.2 (p165-166)</h3>
+    <ul>
+<li><b>Q1</b> 30 sweets: 10 red, 8 green, 7 yellow, 5 blue. (i) P(green) = 8/30 = <b>4/15 ≈ 0.267</b>. (ii) Yellow ka hissa = 7/30, to 600 mein ≈ 600 x 7/30 = <b>140</b>.</li>
+<li><b>Q2</b> 40 students: 14 science, 11 arts, 9 sports, 6 debate. (i) P(arts) = 11/40 = <b>0.275</b>. (ii) Sports ka hissa 9/40, to 800 mein ≈ 800 x 9/40 = <b>180</b>.</li>
+<li><b>Q3</b> Coin 20 baar - yeh tumhara apna data hai. (i)-(ii) heads aur tails ki ginti likho. (iii) P(heads) = (heads ki ginti)/20. (iv) Agle toss par tails ki probability theoretical hai: <b>½</b> - pichhle 20 toss usse nahin badalte.</li>
+<li><b>Q4</b> Paper cup 100 baar - bottom, top (ulti), side: teeno ki ginti karo aur 100 se divide karo. Teeno ka jod 1 aana chahiye. (Yeh experiment ka data hai, ek hi jawab nahin.)</li>
+<li><b>Q5</b> Fair die par even numbers 2, 4, 6 - teen favourable, chhe total: P = 3/6 = <b>½</b>.</li>
+<li><b>Q6</b> 12 rolls mein teen baar '3'. (i) Experimental P = 3/12 = <b>0.25</b>. (ii) Theoretical P = <b>1/6 ≈ 0.167</b>. (iii) Farq isliye ki 12 trials bahut kam hain - itne mein experimental value idhar-udhar bhaagta hai. 60 rolls par lagbhag 10 baar, 600 par lagbhag 100, 6000 par lagbhag 1000 baar 3 aana chahiye - yani experimental value 1/6 ke paas aati jaayegi (Law of Large Numbers).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 7.3 (p167-168)</h3>
+    <ul>
+<li><b>Q1</b> Ek die: sample space {1,2,3,4,5,6}, to total outcomes <b>6</b>.</li>
+<li><b>Q2</b> (i) Die aur coin saath: S = {1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T}, n(S) = <b>12</b>. (ii) −5 se +5 ke beech ke poore: S = {−5, −4, −3, −2, −1, 0, 1, 2, 3, 4, 5}, n(S) = <b>11</b> (0 bhi ginti mein hai). (iii) 5 green aur 7 red balls: rang ke hisaab se S = {Green, Red}, n(S) = <b>2</b>.</li>
+<li><b>Q3</b> (i) S = {Samosa-Chai, Samosa-Lassi, Pakora-Chai, Pakora-Lassi, Bhaji-Chai, Bhaji-Lassi}, n(S) = <b>6</b> (3 x 2). (ii) "Samosa as a snack" = {Samosa-Chai, Samosa-Lassi}.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 7.4 (p169)</h3>
+    <ul>
+<li><b>Q1</b> Basket A: 1 apple, 2 oranges. Basket B: 1 banana, 1 mango. (i) Tree: pehli branch A se apple/orange, har branch se B se banana/mango. (ii) S = {Apple-Banana, Apple-Mango, Orange-Banana, Orange-Mango}, n(S) = <b>4</b>. (iii) P(apple aur banana) = <b>1/4 = 0.25</b>. (Do oranges dikhne mein do hain, par woh ek hi tarah ka outcome hain - isliye chaar outcomes.)</li>
+<li><b>Q2</b> 3 red + 4 black + 2 green = 9 pens, wapas rakhkar. (i) Har draw ke 3 outcomes (R, B, G), do draws se 3 x 3 = <b>9</b> outcomes: RR, RB, RG, BR, BB, BG, GR, GB, GG. (ii) Same colour = RR, BB, GG. P = (3/9)² + (4/9)² + (2/9)² = 9/81 + 16/81 + 4/81 = <b>29/81 ≈ 0.358</b>.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Practice - all 16 end-of-chapter questions</h2><p>Pehle khud socho, phir answer dekho. Answers hamare hain, official answer key nahin.</p></div>
+  <div>
+    <div class="jee-q"><span class="qn">Q1</span> Fill in the blanks: impossible event ki probability, saare outcomes ka set, certain event ki probability, fair coin par heads.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) <b>0</b>. (ii) <b>sample space</b> (pratidarsh samashti). (iii) <b>1</b>. (iv) <b>½</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q2</span> 50 students mein se 15 ko football pasand hai. Frequency ya relative frequency - kaunsi, aur value?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>15 <b>frequency</b> hai (ginti). <b>Relative frequency</b> = 15/50 = <b>3/10 = 0.3</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q3</span> Kaunse experiments ke outcomes equally likely hain? (i) car start hoti hai ya nahin, (ii) fair coin, (iii) fair die, (iv) 3 red + 7 blue marbles se marble, (v) baby boy ya girl.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Equally likely: <b>(ii) aur (iii)</b> - fair coin aur fair die, kyunki koi wajah nahin kisi ek outcome ke zyada hone ki. (i) mein car ke start hone ka chance zyada hai; (iv) mein 7 blue aur 3 red barabar nahin; (v) mein ladka/ladki ki chance bilkul barabar nahin maani ja sakti, isliye yeh equally likely nahin.</p></details></div>
+    <div class="jee-q"><span class="qn">Q4</span> (i) Do coins, kam se kam ek head. (ii) 1-10 cards, even number. (iii) Die, 4 se bada. (iv) 3 red, 2 blue, 1 green, red nahin. (v) Teen coins, theek do heads.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) S = {HH, HT, TH, TT}; kam se kam ek head = 3 outcomes → <b>3/4</b>. (ii) S = {1..10}, even = {2,4,6,8,10} → <b>5/10 = ½</b>. (iii) {5,6} → <b>2/6 = 1/3</b>. (iv) 6 balls mein 3 red, to red nahin = 3 → <b>3/6 = ½</b>. (v) S ke 8 outcomes {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}, theek do head = 3 → <b>3/8</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q5</span> Bag mein strawberry, lemon aur mint - teen candies. Strawberry ki probability?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Teen barabar likely outcomes, ek favourable: <b>1/3</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q6</span> 2 shirts (red, blue) aur 3 pants (jeans, khakis, shorts) - saare combinations table mein.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>6 combinations: Red-Jeans, Red-Khakis, Red-Shorts, Blue-Jeans, Blue-Khakis, Blue-Shorts. Table mein ek axis par shirts, doosri par pants - har cell ek outfit. Har outfit ki probability 1/6 hai (agar sab barabar likely hain).</p></details></div>
+    <div class="jee-q"><span class="qn">Q7</span> 1000 tyres ka data: &lt;4000 km: 20, 4001-9000: 210, 9001-14000: 325, &gt;14000: 445. (i) &lt;4000, (ii) 4000-14000, (iii) &gt;14000.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) 20/1000 = <b>0.02</b>. (ii) (210 + 325)/1000 = 535/1000 = <b>0.535</b>. (iii) 445/1000 = <b>0.445</b>. Check: 0.02 + 0.535 + 0.445 = 1 - teeno milkar poora sample space.</p></details></div>
+    <div class="jee-q"><span class="qn">Q8</span> Word PEACE ke letters cards par. (i) P, E ya C? (ii) E nahin?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Letters: P, E, A, C, E - paanch cards, E do baar. (i) P, E, C = 1 + 2 + 1 = 4 cards → <b>4/5 = 0.8</b>. (ii) E nahin = P, A, C = 3 cards → <b>3/5 = 0.6</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q9</span> Spinner 1 se 8 tak, sab equally likely. (i) 8, (ii) odd, (iii) 2 se bada, (iv) 9 se chhota, (v) 3 ka multiple.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) <b>1/8</b>. (ii) 1, 3, 5, 7 → <b>4/8 = ½</b>. (iii) 3 se 8 = 6 numbers → <b>6/8 = ¾</b>. (iv) saare 8 numbers 9 se chhote → <b>8/8 = 1</b> (certain). (v) 3 aur 6 → <b>2/8 = ¼</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q10</span> 4 red, 5 blue balls. Ek ball nikaal kar side rakhi, phir doosri. Tree diagram, phir (i) red phir blue, (ii) do blue.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Pehli draw: R = 4/9, B = 5/9. Wapas nahin rakhi, to doosri draw mein 8 balls bachte hain. (i) P(R phir B) = (4/9) x (5/8) = 20/72 = <b>5/18 ≈ 0.278</b>. (ii) P(B phir B) = (5/9) x (4/8) = 20/72 = <b>5/18 ≈ 0.278</b>. Tree: pehli branch 4/9 aur 5/9, dono se dobara R/B - doosri branch ke numbers 3/8 aur 5/8 (ya 4/8 aur 4/8) hote hain.</p></details></div>
+    <div class="jee-q"><span class="qn">Q11</span> Do dice phenke. Probability 0 wali event aur probability 1 wala outcome likho.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Probability 0: "sum 13 aayega" (ya "sum 1") - do dice par sum 2 se 12 tak hi hota hai, isliye 13 impossible hai. Probability 1: "sum 2 se 12 ke beech hoga" - yeh hamesha sach hai, kyunki sample space ke saare 36 outcomes isme hain.</p></details></div>
+    <div class="jee-q"><span class="qn">Q12</span> (i) Do dice, sum 5 se bada prime. (ii) 4 red, 3 green, 2 blue se do balls bina wapas, alag colours. (iii) Teen coins, pehla head aur kul theek do head. (iv) 1,2,3,4 se chaar ank, bina dohraye, even. (v) 3 questions, har ek ke 4 options, theek 2 sahi.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) 5 se bade prime jo sum ban sakte hain: 7 aur 11. Sum 7 = 6 tarike, sum 11 = 2 tarike, total 36 → <b>8/36 = 2/9</b>. (ii) Ulta socho: same colour = C(4,2)+C(3,2)+C(2,2) = 6+3+1 = 10, total C(9,2) = 36 → P(alag) = 1 - 10/36 = <b>26/36 = 13/18 ≈ 0.722</b>. (iii) Pehla head aur theek do head: HHT, HTH → 2 outcomes out of 8 → <b>2/8 = ¼</b>. (iv) Kul 4! = 24 numbers; even ke liye aakhri ank 2 ya 4 (2 tarike), baaki 3! = 6 → 12/24 = <b>½</b>. (v) 4³ = 64 answer sheets; theek 2 sahi: kaunse do sahi (3 tarike) x galat wale ke 3 options = 9 → <b>9/64 ≈ 0.141</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q13</span> 1-4 numbered balls. (i) Wapas rakhkar do draws. (ii) Bina wapas. (iii) Dono sample spaces ke size?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Tree: pehli draw 4 branches, har branch se 4 - kul <b>16</b> outcomes (jaise 11, 12, 13, 14, 21, ...). (ii) Bina wapas: pehli 4 branches, doosri 3 - kul <b>12</b> outcomes (11 jaisa repeat nahin). (iii) Sizes <b>16 aur 12</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q14</span> Ek coin aur 1-6 numbered 6 cards - sample space likho.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>S = {H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6}, n(S) = <b>12</b> (2 x 6).</p></details></div>
+    <div class="jee-q"><span class="qn">Q15</span> Teen coins phenke, heads ki sankhya record ki. Kaunsi list sample space hai, aur baaki kyun nahin?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Sahi list <b>(iv) {0, 1, 2, 3}</b>. (i) {1,2,3} mein 0 chhoot gaya - teeno tail aane par heads 0 hote hain. (ii) {0,1,2} mein 3 chhoot gaya - teeno head. (iii) {0,1,2,3,4} mein 4 hai, jo teen coins par kabhi nahin aa sakta - sample space mein sirf possible outcomes hote hain.</p></details></div>
+    <div class="jee-q"><span class="qn">Q16</span> 3 m x 2 m rectangle par ek boond random girti hai. 1 m diameter wale circle ke andar girne ki probability?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Rectangle ka area 6 m². Circle ki radius 0.5 m, area π(0.5)² = π/4 ≈ 0.785 m². P = (π/4)/6 = <b>π/24 ≈ 0.131</b> (hamari arithmetic). Yahan probability area ke proportion se nikalti hai, kyunki boond kisi bhi jagah barabar chance ke saath girti hai.</p></details></div>
+  </div>
+    <div class="tip-box"><b>Coverage: kya shamil nahin hai?</b><p>Exercise Set 7.1 se 7.4 ke saare answers aur end-of-chapter ke saare 16 questions yahan hain. Figures (Fig. 7.1 se 7.8) reproduce nahin kiye - har figure ka kaam shabdon mein likha hai. Set 7.2 Q3 aur Q4, aur Q4 ke (iii)-(iv) hisse tumhare apne experiment ke data par hain: wahan humne ginti aur divide karne ka tarika diya hai, koi banaya hua number nahin. Is book ke peeche official answer key nahin hai, isliye har answer hamara hai (hamari arithmetic).</p></div>
+</section>
+<section class="roadmap">
+  <div class="tip-box"><a href="/src/site/class-9/maths-2026/">Class 9 Maths (2026 book) index</a> | <a href="/src/site/class-9/maths-2026/ch-6/">Chapter 6</a> | <a href="https://ncert.nic.in/textbook/pdf/iemh107.pdf" target="_blank" rel="noopener">Source: iemh107 (2026)</a></div>
+</section>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="logo"><span class="logo-deva">मईडा</span><span class="logo-en">MAIDA</span></div>
+    <p>Free NCERT/CBSE Learning Resources - Class 6-12</p>
+    <p>Long notes, short notes aur text-box walkthrough - Hindi, English, Hinglish mein.</p>
+    <p class="foot-note">Made for students • Free forever</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=opt-2026-12-14"></script>
+</body>
+  </html>
