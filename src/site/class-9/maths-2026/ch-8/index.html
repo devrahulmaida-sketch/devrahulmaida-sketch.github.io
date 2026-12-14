@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 8 - Predicting What Comes Next: Exploring Sequences and Progressions | Class 9 Maths 2026 | मईडा Maida</title>
+<meta name="description" content="Class 9 Maths Chapter 8 (NCERT Ganita Manjari, 2026 edition): sequences and terms, explicit and recursive rules, arithmetic progressions and tn = a + (n-1)d, the sum of the first n natural numbers, geometric progressions and tn = a r^(n-1), fractals and the Sierpinski carpet, AP and GP in everyday life - notes in Hinglish, Hindi and English, Exercise Sets 8.1-8.3 and all 15 end-of-chapter questions answered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231a4480'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css?v=opt-2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>Free NCERT/CBSE Learning Resources</b> - Class 6-12</span>
+    <span>Notes + Text-box Walkthrough - Hindi, English, Hinglish</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="emblem">म</span>
+    <a href="/src/site/" class="logo"><span class="logo-deva">मईडा</span> <span class="logo-en">Maida Learning Portal</span></a>
+    <span class="tagline">Edition-labelled study notes<br>Class 6-12 • Free forever</span>
+  </div>
+</div>
+<header class="nav">
+  <div class="nav-inner">
+    <nav>
+      <a href="/src/site/">Home</a>
+      <a href="/src/site/class-9/">Class 9</a>
+      <a href="/src/site/class-11/">Class 11</a>
+      <a href="/src/site/class-12/">Class 12</a>
+      <a href="/src/site/#classes">All Classes</a>
+      <a href="/src/site/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ch-hero">
+  <p class="crumb"><a href="/src/site/">Home</a> / <a href="/src/site/class-9/">Class 9</a> / <a href="/src/site/class-9/maths-2026/">Maths (2026 book)</a> / Chapter 8</p>
+  <h1>Predicting What Comes Next: Exploring Sequences and Progressions</h1>
+  <p style="color:var(--saffron);margin-top:4px;font-weight:600">आगे क्या आएगा: अनुक्रम और श्रेढ़ियाँ</p>
+  <p style="color:var(--muted);margin-top:6px">Patterns as rules: sequences, APs, GPs and the sums that go with them</p>
+  <div class="ch-tags">
+    <span class="pill">Long + Short notes</span>
+    <span class="pill">Hindi • English • Hinglish</span>
+    <span class="pill">NCERT Class 9 Maths, new edition (Ganita Manjari), chapter file iemh108, printed pp174-196. Exercise Sets 8.1-8.3 and all 15 end-of-chapter questions answered in Hinglish; figures not reproduced, no video.</span>
+  </div>
+</section>
+<section class="roadmap"><div class="tip-box"><h2>Yeh chapter kis baare mein hai</h2><p>Patterns se shuru: sequence kya hai, term kaise likhte hain (t1, t2, tn), aur rule do tarah ka - explicit (tn seedha n se) aur recursive (pichhle term se). Uske baad Arithmetic Progression (constant difference d, tn = a + (n-1)d), pehli n natural numbers ka jod n(n+1)/2, aur AP ka sum. Phir Geometric Progression (constant ratio r, tn = a r^(n-1)), fractals (Sierpiński carpet), aur roz ki zindagi ke AP/GP - taxi ka kiraaya, salary, ball ka bounce, bacteria. Exercise Set 8.1 se 8.3 ke saare answers aur end-of-chapter ke 15 questions niche hain. Figures reproduce nahin kiye. Is book ke peeche answer key nahin hai, isliye har answer hamara hai.</p></div></section>
+<section id="notes">
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Long Notes - Chapter Concepts" data-hi="Long Notes - अध्याय की अवधारणाएँ" data-en="Long Notes - Chapter Concepts">Long Notes - Chapter Concepts</h2><p class="lang-sub" data-hinglish="Concept pakka karne ke liye - aaram se padho" data-hi="Concept pakka karne ke liye - aaram se padho" data-en="Read slowly - this builds the concept solidly">Concept pakka karne ke liye - aaram se padho</p></div>
+  <div class="lang-switch" role="group" aria-label="Notes language">
+  <span class="lang-label">Notes language:</span><button class="lang-btn" data-lang="hinglish">Hinglish</button><button class="lang-btn" data-lang="hi">हिंदी</button><button class="lang-btn" data-lang="en">English</button>
+</div>
+<div class="lang-block" data-lang="hinglish">
+<div class="note-sec">
+    <h3>1. Sequence kya hai</h3>
+    <ul>
+<li>Sequence = numbers (ya cheezon) ki ek <b>order wali list</b>. Har number ek term hai. 1, 4, 9, 16, 25 mein 1 pehla term, 25 paanchva (p174).</li>
+<li>Sequence finite ho sakti hai (6, 12, 24, 48, 96 - paanch terms) ya infinite (1, 3, 5, 7, ... - teen dots ka matlab aage chalti rahegi) (p174).</li>
+<li>Notation: t1 pehla term, t2 doosra, tn nth term. Subscript term ka position batata hai (p176).</li>
+<li>Kuch sequences ka rule saaf hota hai (natural numbers, odd numbers, triangular numbers, square numbers), kuch ka nahin (prime numbers) (p175, p180).</li>
+<li>Triangular numbers 1, 3, 6, 10, 15: har term pichhle tak ke natural numbers ka jod hai - 15 = 1+2+3+4+5 (p175). Square numbers 1, 4, 9, 16: har term pichhle tak ke odd numbers ka jod hai - 16 = 1+3+5+7 (p175).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Explicit rule aur recursive rule</h3>
+    <ul>
+<li><b>Explicit rule</b> nth term ko seedha n se nikaalta hai: tn = 2n − 1 (odd numbers), tn = n² (square numbers). n = 7 rakho, 7th term mil gaya (p177-178).</li>
+<li><b>Recursive rule</b> agla term pichhle se banata hai, aur ek shuruaati term chahiye: t1 = 1, tn = tn−1 + 2 (p178, p189-190).</li>
+<li>Dono ka kaam alag hai: explicit se 100th term seedha milti hai; recursive se 100th term tak ek-ek karke jaana padta hai.</li>
+<li>Recursive rule likhte waqt t1 (ya pehli do terms) likhna mat bhoolo - warna sequence shuru hi nahin hoti.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Arithmetic Progression (AP)</h3>
+    <ul>
+<li>AP = wo sequence jisme lagatar terms ka farq constant ho. 1, 5, 9, 13 mein farq 4; 11, 7, 3, −1 mein farq −4 (p181).</li>
+<li>Pehla term a, common difference d: nth term <b>tn = a + (n − 1)d</b> (p181).</li>
+<li>Graph par AP ke points ek seedhi line par aate hain - kyunki tn, n ka linear expression hai (Fig. 8.4, p182).</li>
+<li>d nikaalne ke liye kisi bhi do lagatar terms ko ghatao. d dhanatmak ho to AP badhti hai, rinaatmak ho to ghatti hai.</li>
+<li>Ulta sawaal: "kya 97 is sequence ka term hai?" - tn = a+(n−1)d mein tn rakho aur n nikaalo. n poora positive number aaya to haan, warna nahin (p179).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Pehle n natural numbers ka jod</h3>
+    <ul>
+<li>Gauss ka tarika: S = 1+2+...+n likho, neeche ulta likho, dono jodo - har jodi n+1 ki banti hai aur aisi n jodiyan hain. To 2S = n(n+1), yani <b>Sn = n(n+1)/2</b> (p183-184).</li>
+<li>Yaad rakhne ka picture: 1+2+...+6 do baar milakar 7 x 6 ka rectangle banta hai (Fig. 8.5) (p184).</li>
+<li>Isi se AP ka sum: S = n/2 x (pehla term + aakhri term), ya S = n/2 (2a + (n−1)d).</li>
+<li>Beech ka hissa nikaalna ho (jaise 25 se 58 tak) to poore ka jod lo aur pehle wala hissa ghatao: S58 − S24 (p185).</li>
+<li>Yeh result Āryabhaṭa ke Āryabhaṭīya mein bhi milta hai - pehla aur aakhri term ka average, terms ki sankhya se guna (p185).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Geometric Progression (GP)</h3>
+    <ul>
+<li>GP = wo sequence jisme lagatar terms ka <b>ratio</b> constant ho. 3, 6, 12, 24 mein har term pichhle ka do guna - common ratio r = 2 (p186-187).</li>
+<li>nth term <b>tn = a r^(n−1)</b>. Recursive: t1 = a, tn = r t(n−1) (p187).</li>
+<li>r 1 se bada ho to GP tezi se badhti hai; 0 aur 1 ke beech ho to ghatti hai; r rinaatmak ho to chinh badalte rehte hain (1, −1, 1, −1) (p187).</li>
+<li>AP aur GP ka farq: AP mein <b>jod</b> ka pattern, GP mein <b>guna</b> ka pattern. Isliye GP AP se bahut zyada tez badhti hai.</li>
+<li>GP mein bhi ulte sawaal aate hain: 4374 kis term par hai? a r^(n−1) = 4374 rakho aur n nikaalo (p193).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Fractals - GP ka picture</h3>
+    <ul>
+<li>Fractal = aisi shape jo har stage par wahi pattern dohrati hai. Sierpiński carpet: har square ko 9 hisson mein baanto, beech wala hataao, baaki 8 par wahi karo (p193).</li>
+<li>Red squares: stage 0 par 1, stage 1 par 8, stage 2 par 64 - yani 8^n. Yeh GP hai, ratio 8 (p193).</li>
+<li>Area: har stage par area 8/9 guna hota jaata hai - stage 1 par 8/9, stage 2 par 64/81. n badhne par area 0 ki taraf jaata hai, par squares ki sankhya badhti rehti hai (p193).</li>
+<li>Yahi GP ki asliyat hai: ginti tezi se badh sakti hai jabki area ghat raha ho.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Roz ki zindagi mein AP aur GP</h3>
+    <ul>
+<li>Taxi: booking fee 200 rupaye plus 40 rupaye per km - fare 240, 280, 320, ... AP hai, d = 40, nth term 200 + 40n (p183).</li>
+<li>Salary: 5,00,000 se shuru, har saal 20,000 badhotri - AP, d = 20,000 (p186).</li>
+<li>Ball: 80 m se giraya, har bounce par 60% unchai tak - GP, r = 0.6. Har bounce ki unchai 80 x 0.6^n (p192).</li>
+<li>Bacteria: har ghante do guna - GP, r = 2. Isliye 30 se shuru hokar kuch hi ghanton mein lakhon ban jaate hain (p195).</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="note-sec">
+    <h3>1. अनुक्रम क्या है</h3>
+    <ul>
+<li>अनुक्रम = संख्याओं (या चीज़ों) की एक <b>क्रम वाली सूची</b>। हर संख्या एक पद है। 1, 4, 9, 16, 25 में 1 पहला पद, 25 पाँचवाँ (पृ. 174)।</li>
+<li>अनुक्रम परिमित हो सकता है (6, 12, 24, 48, 96 - पाँच पद) या अनंत (1, 3, 5, 7, ... - तीन बिंदु का अर्थ आगे चलता रहेगा) (पृ. 174)।</li>
+<li>संकेतन: t1 पहला पद, t2 दूसरा, tn nवाँ पद। सबस्क्रिप्ट पद का स्थान बताता है (पृ. 176)।</li>
+<li>कुछ अनुक्रमों का नियम स्पष्ट होता है (प्राकृत संख्याएँ, विषम संख्याएँ, त्रिभुज संख्याएँ, वर्ग संख्याएँ), कुछ का नहीं (अभाज्य संख्याएँ) (पृ. 175, 180)।</li>
+<li>त्रिभुज संख्याएँ 1, 3, 6, 10, 15: हर पद पिछले तक की प्राकृत संख्याओं का योग है - 15 = 1+2+3+4+5 (पृ. 175)। वर्ग संख्याएँ 1, 4, 9, 16: हर पद पिछले तक की विषम संख्याओं का योग है - 16 = 1+3+5+7 (पृ. 175)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. स्पष्ट नियम और पुनरावर्ती नियम</h3>
+    <ul>
+<li><b>स्पष्ट नियम</b> nवाँ पद सीधे n से निकालता है: tn = 2n − 1 (विषम संख्याएँ), tn = n² (वर्ग संख्याएँ)। n = 7 रखो, 7वाँ पद मिल गया (पृ. 177-178)।</li>
+<li><b>पुनरावर्ती नियम</b> अगला पद पिछले से बनाता है, और एक शुरुआती पद चाहिए: t1 = 1, tn = tn−1 + 2 (पृ. 178, 189-190)।</li>
+<li>दोनों का काम अलग है: स्पष्ट नियम से 100वाँ पद सीधे मिलता है; पुनरावर्ती से 100वें पद तक एक-एक करके जाना पड़ता है।</li>
+<li>पुनरावर्ती नियम लिखते समय t1 (या पहले दो पद) लिखना मत भूलो - वरना अनुक्रम शुरू ही नहीं होता।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. समांतर श्रेढ़ी (AP)</h3>
+    <ul>
+<li>AP = वह अनुक्रम जिसमें क्रमागत पदों का अंतर स्थिर हो। 1, 5, 9, 13 में अंतर 4; 11, 7, 3, −1 में अंतर −4 (पृ. 181)।</li>
+<li>पहला पद a, सार्व अंतर d: nवाँ पद <b>tn = a + (n − 1)d</b> (पृ. 181)।</li>
+<li>ग्राफ़ पर AP के बिंदु एक सीधी रेखा पर आते हैं - क्योंकि tn, n का रैखिक व्यंजक है (चित्र 8.4, पृ. 182)।</li>
+<li>d निकालने के लिए किन्हीं दो क्रमागत पदों को घटाओ। d धनात्मक हो तो AP बढ़ती है, ऋणात्मक हो तो घटती है।</li>
+<li>उल्टा प्रश्न: "क्या 97 इस अनुक्रम का पद है?" - tn = a+(n−1)d में tn रखो और n निकालो। n पूर्ण धनात्मक संख्या आया तो हाँ, वरना नहीं (पृ. 179)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. पहली n प्राकृत संख्याओं का योग</h3>
+    <ul>
+<li>गॉस का तरीका: S = 1+2+...+n लिखो, नीचे उल्टा लिखो, दोनों जोड़ो - हर जोड़ी n+1 की बनती है और ऐसी n जोड़ियाँ हैं। तो 2S = n(n+1), यानी <b>Sn = n(n+1)/2</b> (पृ. 183-184)।</li>
+<li>याद रखने का चित्र: 1+2+...+6 दो बार मिलाकर 7 x 6 का आयत बनता है (चित्र 8.5) (पृ. 184)।</li>
+<li>इसी से AP का योग: S = n/2 x (पहला पद + अंतिम पद), या S = n/2 (2a + (n−1)d)।</li>
+<li>बीच का हिस्सा निकालना हो (जैसे 25 से 58 तक) तो पूरे का योग लो और पहले वाला हिस्सा घटाओ: S58 − S24 (पृ. 185)।</li>
+<li>यह परिणाम आर्यभट के आर्यभटीय में भी मिलता है - पहले और अंतिम पद का औसत, पदों की संख्या से गुणा (पृ. 185)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. गुणोत्तर श्रेढ़ी (GP)</h3>
+    <ul>
+<li>GP = वह अनुक्रम जिसमें क्रमागत पदों का <b>अनुपात</b> स्थिर हो। 3, 6, 12, 24 में हर पद पिछले का दुगना - सार्व अनुपात r = 2 (पृ. 186-187)।</li>
+<li>nवाँ पद <b>tn = a r^(n−1)</b>। पुनरावर्ती: t1 = a, tn = r t(n−1) (पृ. 187)।</li>
+<li>r 1 से बड़ा हो तो GP तेज़ी से बढ़ती है; 0 और 1 के बीच हो तो घटती है; r ऋणात्मक हो तो चिह्न बदलते रहते हैं (1, −1, 1, −1) (पृ. 187)।</li>
+<li>AP और GP का अंतर: AP में <b>जोड़</b> का पैटर्न, GP में <b>गुणा</b> का पैटर्न। इसलिए GP, AP से बहुत तेज़ बढ़ती है।</li>
+<li>GP में भी उल्टे प्रश्न आते हैं: 4374 किस पद पर है? a r^(n−1) = 4374 रखो और n निकालो (पृ. 193)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. फ्रैक्टल - GP का चित्र</h3>
+    <ul>
+<li>फ्रैक्टल = ऐसी आकृति जो हर चरण पर वही पैटर्न दोहराती है। सिएरपिंस्की कालीन: हर वर्ग को 9 हिस्सों में बाँटो, बीच वाला हटाओ, बाकी 8 पर वही करो (पृ. 193)।</li>
+<li>लाल वर्ग: चरण 0 पर 1, चरण 1 पर 8, चरण 2 पर 64 - यानी 8^n। यह GP है, अनुपात 8 (पृ. 193)।</li>
+<li>क्षेत्रफल: हर चरण पर क्षेत्रफल 8/9 गुना होता जाता है - चरण 1 पर 8/9, चरण 2 पर 64/81। n बढ़ने पर क्षेत्रफल 0 की ओर जाता है, पर वर्गों की संख्या बढ़ती रहती है (पृ. 193)।</li>
+<li>यही GP की असलियत है: गिनती तेज़ी से बढ़ सकती है जबकि क्षेत्रफल घट रहा हो।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. रोज़ की ज़िंदगी में AP और GP</h3>
+    <ul>
+<li>टैक्सी: बुकिंग शुल्क 200 रुपये और 40 रुपये प्रति किमी - किराया 240, 280, 320, ... AP है, d = 40, nवाँ पद 200 + 40n (पृ. 183)।</li>
+<li>वेतन: 5,00,000 से शुरू, हर साल 20,000 की बढ़ोतरी - AP, d = 20,000 (पृ. 186)।</li>
+<li>गेंद: 80 मीटर से गिराई, हर उछाल पर 60% ऊँचाई तक - GP, r = 0.6. हर उछाल की ऊँचाई 80 x 0.6^n (पृ. 192)।</li>
+<li>बैक्टीरिया: हर घंटे दुगने - GP, r = 2. इसलिए 30 से शुरू होकर कुछ ही घंटों में लाखों बन जाते हैं (पृ. 195)।</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="note-sec">
+    <h3>1. What a sequence is</h3>
+    <ul>
+<li>A sequence is an <b>ordered list</b> of numbers, and each number in it is a term. In 1, 4, 9, 16, 25 the 1 is the first term and 25 the fifth (p174).</li>
+<li>A sequence can be finite (6, 12, 24, 48, 96 has five terms) or infinite (1, 3, 5, 7, ..., where the dots mean it carries on) (p174).</li>
+<li>Notation: t1 for the first term, t2 for the second, tn for the nth. The subscript is the position, so t4 = 7 says the fourth term is 7 (p176).</li>
+<li>Some sequences have a clear rule (natural numbers, odd numbers, triangular numbers, square numbers) and some do not (the primes) (p175, p180).</li>
+<li>Triangular numbers 1, 3, 6, 10, 15: each term is the sum of the natural numbers up to its position, so 15 = 1+2+3+4+5. Square numbers 1, 4, 9, 16: each is the sum of the odd numbers up to its position, so 16 = 1+3+5+7 (p175).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Explicit and recursive rules</h3>
+    <ul>
+<li>An <b>explicit rule</b> gives the nth term straight from n: tn = 2n − 1 for the odd numbers, tn = n² for the squares. Put n = 7 and the seventh term falls out (p177-178).</li>
+<li>A <b>recursive rule</b> builds each term from the one before, so it needs a starting value: t1 = 1, tn = tn−1 + 2 (p178, p189-190).</li>
+<li>The two do different jobs. The explicit rule reaches the 100th term at once; the recursive rule walks there one term at a time.</li>
+<li>When you write a recursive rule, never leave out t1 (or the first two terms): without a starting value the sequence never begins.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Arithmetic progressions</h3>
+    <ul>
+<li>An AP is a sequence whose consecutive terms differ by a constant: 1, 5, 9, 13 has difference 4, and 11, 7, 3, −1 has difference −4 (p181).</li>
+<li>With first term a and common difference d, the nth term is <b>tn = a + (n − 1)d</b> (p181).</li>
+<li>Plotted as points, an AP lies on a straight line, because tn is a linear expression in n (Fig. 8.4, p182).</li>
+<li>To find d, subtract any two consecutive terms. A positive d makes the AP grow, a negative d makes it shrink.</li>
+<li>The reverse question, "is 97 a term of this sequence?", means putting tn = 97 in a + (n − 1)d and solving for n. A whole positive n means yes; anything else means no (p179).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. The sum of the first n natural numbers</h3>
+    <ul>
+<li>Write S = 1+2+...+n, write it again in reverse, and add: every pair makes n+1 and there are n pairs, so 2S = n(n+1) and <b>Sn = n(n+1)/2</b> (p183-184).</li>
+<li>The picture behind it: two copies of 1+2+...+6 fill a 7 x 6 rectangle (Fig. 8.5, p184).</li>
+<li>The same idea gives an AP's sum: S = n/2 x (first term + last term), or S = n/2 (2a + (n − 1)d).</li>
+<li>For a middle stretch such as 25 to 58, take the whole sum and subtract the part you do not want: S58 − S24 (p185).</li>
+<li>Āryabhaṭa's Āryabhaṭīya states the same result as the average of the first and last terms multiplied by the number of terms (p185).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Geometric progressions</h3>
+    <ul>
+<li>A GP is a sequence whose consecutive terms have a constant <b>ratio</b>. In 3, 6, 12, 24 each term doubles the one before, so the common ratio r = 2 (p186-187).</li>
+<li>The nth term is <b>tn = a r^(n−1)</b>, and recursively t1 = a, tn = r t(n−1) (p187).</li>
+<li>With r above 1 a GP grows fast, with r between 0 and 1 it shrinks, and with negative r the signs alternate (1, −1, 1, −1) (p187).</li>
+<li>The difference between the two progressions: an AP adds a fixed amount, a GP multiplies by a fixed factor, which is why a GP outruns an AP so quickly.</li>
+<li>Reverse questions appear here too: which term is 4374? Set a r^(n−1) = 4374 and solve for n (p193).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Fractals: a GP you can see</h3>
+    <ul>
+<li>A fractal repeats the same pattern at every stage. In the Sierpiński carpet each square is cut into nine, the middle one is removed, and the same is done to the eight that remain (p193).</li>
+<li>The red squares run 1, 8, 64 across stages 0, 1, 2, which is 8^n: a GP with ratio 8 (p193).</li>
+<li>The area, though, is multiplied by 8/9 each stage: 8/9 at stage 1, 64/81 at stage 2. As n grows the area heads to 0 while the number of squares keeps climbing (p193).</li>
+<li>That is the real lesson of a GP: a count can explode while the area shrinks.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. APs and GPs in everyday life</h3>
+    <ul>
+<li>Taxi: a 200 rupee booking fee plus 40 rupees a kilometre gives fares 240, 280, 320, ..., an AP with d = 40 and nth term 200 + 40n (p183).</li>
+<li>Salary: starting at 5,00,000 with a 20,000 rise each year is an AP with d = 20,000 (p186).</li>
+<li>A ball dropped from 80 m that rises to 60% of its height each bounce is a GP with r = 0.6, the height after the nth bounce being 80 x 0.6^n (p192).</li>
+<li>Bacteria doubling every hour are a GP with r = 2, which is why a culture of 30 reaches lakhs within hours (p195).</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Short Notes - Quick Revision" data-hi="Short Notes - Quick Revision" data-en="Short Notes - Quick Revision">Short Notes - Quick Revision</h2></div>
+<div class="lang-block" data-lang="hinglish">
+<div class="shorts-grid"><div class="shorts-card"><h4>Sequence</h4><p>Order wali list; har number ek term. tn nth term batata hai (p174-176).</p></div><div class="shorts-card"><h4>Explicit vs recursive</h4><p>Explicit: tn seedha n se. Recursive: t1 diya ho aur tn pichhle se bane (p177-178).</p></div><div class="shorts-card"><h4>AP</h4><p>Constant difference d. tn = a + (n−1)d. Graph par seedhi line (p181-182).</p></div><div class="shorts-card"><h4>Sum 1 se n</h4><p>Sn = n(n+1)/2. AP ka sum = n/2 (pehla + aakhri) (p184-185).</p></div><div class="shorts-card"><h4>GP</h4><p>Constant ratio r. tn = a r^(n−1). Recursive: tn = r t(n−1) (p187).</p></div><div class="shorts-card"><h4>AP vs GP</h4><p>AP jodti hai, GP guna karti hai - isliye GP bahut tez badhti hai (p187).</p></div><div class="shorts-card"><h4>Fractal</h4><p>Sierpiński carpet: squares 8^n, area (8/9)^n. Ginti badhti, area ghatta (p193).</p></div></div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="shorts-grid"><div class="shorts-card"><h4>अनुक्रम</h4><p>क्रम वाली सूची; हर संख्या एक पद। tn nवाँ पद बताता है (पृ. 174-176)।</p></div><div class="shorts-card"><h4>स्पष्ट vs पुनरावर्ती</h4><p>स्पष्ट: tn सीधे n से। पुनरावर्ती: t1 दिया हो और tn पिछले से बने (पृ. 177-178)।</p></div><div class="shorts-card"><h4>AP</h4><p>स्थिर अंतर d। tn = a + (n−1)d। ग्राफ़ पर सीधी रेखा (पृ. 181-182)।</p></div><div class="shorts-card"><h4>1 से n का योग</h4><p>Sn = n(n+1)/2। AP का योग = n/2 (पहला + अंतिम) (पृ. 184-185)।</p></div><div class="shorts-card"><h4>GP</h4><p>स्थिर अनुपात r। tn = a r^(n−1)। पुनरावर्ती: tn = r t(n−1) (पृ. 187)।</p></div><div class="shorts-card"><h4>AP vs GP</h4><p>AP जोड़ती है, GP गुणा करती है - इसलिए GP बहुत तेज़ बढ़ती है (पृ. 187)।</p></div><div class="shorts-card"><h4>फ्रैक्टल</h4><p>सिएरपिंस्की कालीन: वर्ग 8^n, क्षेत्रफल (8/9)^n। गिनती बढ़ती, क्षेत्रफल घटता (पृ. 193)।</p></div></div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="shorts-grid"><div class="shorts-card"><h4>Sequence</h4><p>An ordered list; each number is a term and tn names the nth (p174-176).</p></div><div class="shorts-card"><h4>Explicit vs recursive</h4><p>Explicit: tn straight from n. Recursive: a starting term plus tn from the one before (p177-178).</p></div><div class="shorts-card"><h4>AP</h4><p>Constant difference d, tn = a + (n−1)d, and the points lie on a line (p181-182).</p></div><div class="shorts-card"><h4>Sum 1 to n</h4><p>Sn = n(n+1)/2, and an AP sums to n/2 (first + last) (p184-185).</p></div><div class="shorts-card"><h4>GP</h4><p>Constant ratio r, tn = a r^(n−1), recursively tn = r t(n−1) (p187).</p></div><div class="shorts-card"><h4>AP vs GP</h4><p>An AP adds, a GP multiplies, which is why a GP grows so much faster (p187).</p></div><div class="shorts-card"><h4>Fractal</h4><p>Sierpiński carpet: 8^n squares, area (8/9)^n. The count climbs while the area shrinks (p193).</p></div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Exercise Sets 8.1 - 8.3: answers</h2><p>Sab answers Hinglish mein, arithmetic hamari.</p></div>
+<div class="note-sec">
+    <h3>Exercise Set 8.1 (p179-180)</h3>
+    <ul>
+<li><b>Q1</b> (i) tn = 3n − 4: <b>−1, 2, 5, 8, 11</b>. (ii) tn = 2 − 5n: <b>−3, −8, −13, −18, −23</b>. (iii) tn = n² − 2n + 3: n = 1,2,3,4,5 → <b>2, 3, 6, 11, 18</b>.</li>
+<li><b>Q2</b> tn = 5n − 3: t10 = 50 − 3 = <b>47</b>, t15 = 75 − 3 = <b>72</b>.</li>
+<li><b>Q3</b> 5n − 3 = 97 → n = 20, poora number hai, to <b>97 term hai</b>. 5n − 3 = 172 → n = 35, to <b>172 bhi term hai</b>.</li>
+<li><b>Q4</b> 5n − 3 = 607 → 5n = 610 → n = <b>122</b>.</li>
+<li><b>Q5</b> t1 = −5, tn+1 = tn + 3: <b>−5, −2, 1, 4, 7</b>. tn = −5 + 3(n−1) = 3n − 8; 3n − 8 = 52 → n = 20, to <b>52 20th term hai</b>.</li>
+<li><b>Q6</b> T1 = 1, T2 = 2, T3 = 4, Tn = Tn−1 + Tn−2 + Tn−3: T4 = <b>7</b>, T5 = <b>13</b>, T6 = <b>24</b>, T7 = <b>44</b>, T8 = <b>81</b>.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 8.2 (p185-186)</h3>
+    <ul>
+<li><b>Q1</b> AP 3, 8, 13, 18: a = 3, d = 5. t10 = 3 + 9(5) = <b>48</b>; t26 = 3 + 25(5) = <b>128</b>.</li>
+<li><b>Q2</b> AP 21, 18, 15: a = 21, d = −3. 21 − 3(n−1) = −81 → 24 − 3n = −81 → n = <b>35</b>. 0 ke liye: 24 − 3n = 0 → n = 8, to <b>haan, 0 8th term hai</b> (koi bhi term ho sakta hai, bas n poora aaye).</li>
+<li><b>Q3</b> AP 11, 8, 5, 2: d = −3, tn = 11 − 3(n−1) = <b>14 − 3n</b>. Recursive: <b>t1 = 11, tn = tn−1 − 3</b>.</li>
+<li><b>Q4</b> a + 2d = 12, a + 49d = 106 → 47d = 94 → d = 2, a = 8. t29 = 8 + 28(2) = <b>64</b>.</li>
+<li><b>Q5</b> Do ank wale 3 ke multiples: 12 se 99 tak, AP jisme a = 12, d = 3, tn = 99 → n = (99 − 12)/3 + 1 = <b>30</b>. Sum = 30/2 (12 + 99) = 15 x 111 = <b>1665</b>.</li>
+<li><b>Q6</b> Salary AP: a = 5,00,000, d = 20,000. 5,00,000 + 20,000(n−1) = 7,00,000 → 20,000(n−1) = 2,00,000 → n − 1 = 10 → <b>11th saal</b> mein (10 increment ke baad).</li>
+<li><b>Q7</b> 1 + 2 + 3 + ... + 25 = 25 x 26/2 = <b>325 marbles</b>.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 8.3 (p193-194)</h3>
+    <ul>
+<li><b>Q1</b> GP, r = 2, t8 = 192: a x 2^7 = 192 → a = 192/128 = 1.5. t12 = 1.5 x 2^11 = 1.5 x 2048 = <b>3072</b>.</li>
+<li><b>Q2</b> GP 5, 25, 125: a = 5, r = 5. t10 = 5 x 5^9 = 5^10 = <b>9,765,625</b>; tn = <b>5^n</b>.</li>
+<li><b>Q3</b> t1 = 2, tn+1 = 3tn − 2: 2, 4, 10, 28, 82, 244, <b>730</b> - to 730 <b>7th term</b> hai.</li>
+<li><b>Q4</b> GP 2, 6, 18: r = 3. 2 x 3^(n−1) = 4374 → 3^(n−1) = 2187 = 3^7 → n = <b>8</b>. Explicit: <b>tn = 2 x 3^(n−1)</b>; recursive: <b>t1 = 2, tn = 3 t(n−1)</b>.</li>
+<li><b>Q5</b> Ball 80 m se, har bounce 60%: (i) 5th bounce ke baad unchai = 80 x 0.6^5 = 80 x 0.07776 = <b>6.22 m</b> (lagbhag). (ii) 6th baar zameen chhoone tak total vertical distance: neeche 80, phir paanch upar-neeche jodiyan - 2(48 + 28.8 + 17.28 + 10.368 + 6.2208) = 2 x 110.6688 = 221.3376. Total = 80 + 221.3376 = <b>301.34 m</b> (hamari arithmetic).</li>
+<li><b>Q6</b> Sequence 2, 2√2, 4, ... GP hai r = √2. 2 x (√2)^(n−1) = 128 → (√2)^(n−1) = 64 = 2^6 → (n−1)/2 = 6 → n = <b>13</b>.</li>
+<li><b>Q7</b> Sierpiński carpet: (i) stages 0-3 mein red squares <b>1, 8, 64, 512</b>. (ii) Stage 4 par 4096, stage 5 par <b>32768</b>. (iii) Explicit <b>Nn = 8^n</b>, recursive <b>N0 = 1, Nn = 8 N(n−1)</b>. (iv) Area: stage 1 = 8/9, stage 2 = 64/81, stage 3 = 512/729; stage 4 = 4096/6561, stage 5 = 32768/59049. Explicit <b>An = (8/9)^n</b>, recursive <b>A0 = 1, An = (8/9)A(n−1)</b>. n badhne par area <b>0 ki taraf</b> jaata hai.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Practice - all 15 end-of-chapter questions</h2><p>Pehle khud socho, phir answer dekho. Answers hamare hain, official answer key nahin.</p></div>
+  <div>
+    <div class="jee-q"><span class="qn">Q1</span> AP ka 31st term, jiska 11th term 38 aur 16th term 73 hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>t16 − t11 = 5d = 73 − 38 = 35 → d = 7. a = 38 − 10(7) = −32. t31 = −32 + 30(7) = <b>178</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q2</span> Wo AP nikalo jiska 3rd term 16 hai aur 7th term, 5th se 12 zyada hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>t7 − t5 = 2d = 12 → d = 6. a + 2(6) = 16 → a = 4. AP: <b>4, 10, 16, 22, ...</b></p></details></div>
+    <div class="jee-q"><span class="qn">Q3</span> Teen ank wali kitni sankhyayen 7 se divisible hain?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Sabse chhoti 105, sabse badi 994. AP: a = 105, d = 7, tn = 994 → n = (994 − 105)/7 + 1 = 127 + 1 = <b>128</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q4</span> 10 aur 250 ke beech 4 ke kitne multiples hain?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Sabse chhota 12, sabse bada 248. n = (248 − 12)/4 + 1 = 59 + 1 = <b>60</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q5</span> GP nikalo jisme pehle do terms ka jod −4 hai aur 5th term, 3rd term ka 4 guna hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>ar⁴ = 4ar² → r² = 4 → r = 2 ya −2. r = 2: a(1+2) = −4 → a = −4/3, GP <b>−4/3, −8/3, −16/3, ...</b>. r = −2: a(1−2) = −4 → a = 4, GP <b>4, −8, 16, −32, ...</b>. Dono sahi hain.</p></details></div>
+    <div class="jee-q"><span class="qn">Q6</span> 100 ko lagatar natural numbers ke jod ke roop mein likhne ke saare tarike.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Teen tarike: <b>100</b> akela; <b>18+19+20+21+22</b> (paanch terms); <b>9+10+11+12+13+14+15+16</b> (aath terms). (Tarikon ki sankhya 100 ke odd divisors se aati hai: 1, 5, 25 - isliye teen.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q7</span> Culture mein 30 bacteria, har ghante do guna. 2nd ghante, 4th ghante aur nth ghante ke ant mein kitne?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>2nd hour: 30 x 2² = <b>120</b>. 4th hour: 30 x 2⁴ = <b>480</b>. nth hour: <b>30 x 2^n</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q8</span> AP mein 4th + 8th = 24 aur 6th + 10th = 44. Pehle teen terms?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>2a + 10d = 24 aur 2a + 14d = 44 → 4d = 20 → d = 5, 2a + 50 = 24 → a = −13. Terms: <b>−13, −8, −3</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q9</span> Sabse chhota n jisme pehli n natural numbers ka jod 1000 se bada ho.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>n(n+1)/2 &gt; 1000 → n(n+1) &gt; 2000. 44 x 45 = 1980 (chhota), 45 x 46 = 2070 (bada). To <b>n = 45</b> (sum 1035).</p></details></div>
+    <div class="jee-q"><span class="qn">Q10</span> GP 2, 8, 32, ... ka kaunsa term 131072 hai? Explicit aur recursive formula bhi.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>r = 4. 2 x 4^(n−1) = 131072 → 4^(n−1) = 65536 = 4^8 → n = <b>9</b>. Explicit <b>tn = 2 x 4^(n−1) = 2^(2n−1)</b>; recursive <b>t1 = 2, tn = 4 t(n−1)</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q11</span> GP ke pehle teen terms ka jod 13/12 aur product −1. Common ratio aur terms?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>a³r³ = −1 → ar = −1. Phir a + ar² = 13/12 + 1 = 25/12. a = −1/r rakho: −1/r − r = 25/12 → 12r² + 25r + 12 = 0 → r = −3/4 ya −4/3. Terms: <b>4/3, −1, 3/4</b> (r = −3/4) - ya ulta 3/4, −1, 4/3 (r = −4/3). Check: jod 13/12, product −1.</p></details></div>
+    <div class="jee-q"><span class="qn">Q12</span> GP ke 4th, 10th, 16th terms x, y, z hain. Siddh karo ki x, y, z GP mein hain.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>x = ar³, y = ar⁹, z = ar^15. y/x = r⁶ aur z/y = r⁶ - dono barabar, to y² = xz. Isi ka matlab hai <b>x, y, z GP mein hain</b> (common ratio r⁶).</p></details></div>
+    <div class="jee-q"><span class="qn">Q13</span> GP ke pehle teen terms ka jod 26, unke squares ka jod 364. Terms?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>a(1+r+r²) = 26 aur a²(1+r²+r⁴) = 364. Divide karke: (1+r²+r⁴)/(1+r+r²)² = 364/676 = 7/13 → 3r⁴ − 7r³ − 4r² − 7r + 3 = 0. r = 3 solution hai (aur 1/3 bhi). r = 3 → a = 26/13 = 2, terms <b>2, 6, 18</b>. Check: 2+6+18 = 26, 4+36+324 = 364.</p></details></div>
+    <div class="jee-q"><span class="qn">Q14</span> P1 = 1, P2 = 2, aur n &gt; 2 ke liye Pn = P1 + ... + Pn−1 + 1. P1 se P8, chhota recursive rule, aur explicit formula.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p><b>1, 2, 4, 8, 16, 32, 64, 128</b>. Chhota rule: <b>Pn = 2 P(n−1)</b> n ≥ 3 ke liye (kyunki saare pichhle terms ka jod + 1 = 2 P(n−1)). Explicit: <b>Pn = 2^(n−1)</b> (P1 = 1 bhi isse milta hai).</p></details></div>
+    <div class="jee-q"><span class="qn">Q15</span> W1 = 1, W2 = 2, aur n &gt; 2 ke liye Wn = W1 + ... + Wn−2 + 2. W1 se W8, aur kaunsa sequence pehchana?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p><b>1, 2, 3, 5, 8, 13, 21, 34</b>. Yeh <b>Fibonacci sequence</b> hai (1, 1, 2, 3, 5, 8, ...) - yahan Wn = F(n+1) hai, kyunki Wn = W(n−1) + W(n−2) bhi ban jaata hai.</p></details></div>
+  </div>
+    <div class="tip-box"><b>Coverage: kya shamil nahin hai?</b><p>Exercise Set 8.1 se 8.3 ke saare answers aur end-of-chapter ke saare 15 questions yahan hain. Figures (Fig. 8.1 se 8.12) reproduce nahin kiye - har figure ka kaam shabdon mein likha hai. Set 8.3 Q7 (Sierpiński carpet) mein figure ke stages ka description shabdon mein diya hai, drawing nahin. Is book ke peeche official answer key nahin hai, isliye har answer hamara hai (hamari arithmetic).</p></div>
+</section>
+<section class="roadmap">
+  <div class="tip-box"><a href="/src/site/class-9/maths-2026/">Class 9 Maths (2026 book) index</a> | <a href="/src/site/class-9/maths-2026/ch-7/">Chapter 7</a> | <a href="https://ncert.nic.in/textbook/pdf/iemh108.pdf" target="_blank" rel="noopener">Source: iemh108 (2026)</a></div>
+</section>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="logo"><span class="logo-deva">मईडा</span><span class="logo-en">MAIDA</span></div>
+    <p>Free NCERT/CBSE Learning Resources - Class 6-12</p>
+    <p>Long notes, short notes aur text-box walkthrough - Hindi, English, Hinglish mein.</p>
+    <p class="foot-note">Made for students • Free forever</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=opt-2026-12-14"></script>
+</body>
+  </html>
