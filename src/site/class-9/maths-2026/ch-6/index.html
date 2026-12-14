@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 6 - Measuring Space: Perimeter and Area | Class 9 Maths 2026 | मईडा Maida</title>
+<meta name="description" content="Class 9 Maths Chapter 6 (NCERT Ganita Manjari, 2026 edition): perimeter of shapes and the C/D ratio, why pi is irrational, arc length and the perimeter of a sector, perimeter puzzles, area of rectangles, parallelograms, triangles, Heron's formula and Brahmagupta's formula, squaring a rectangle, area of a circle and of a sector - notes in Hinglish, Hindi and English, all Exercise Sets 6.1-6.3 and all 27 end-of-chapter questions answered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231a4480'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css?v=opt-2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>Free NCERT/CBSE Learning Resources</b> - Class 6-12</span>
+    <span>Notes + Text-box Walkthrough - Hindi, English, Hinglish</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="emblem">म</span>
+    <a href="/src/site/" class="logo"><span class="logo-deva">मईडा</span> <span class="logo-en">Maida Learning Portal</span></a>
+    <span class="tagline">Edition-labelled study notes<br>Class 6-12 • Free forever</span>
+  </div>
+</div>
+<header class="nav">
+  <div class="nav-inner">
+    <nav>
+      <a href="/src/site/">Home</a>
+      <a href="/src/site/class-9/">Class 9</a>
+      <a href="/src/site/class-11/">Class 11</a>
+      <a href="/src/site/class-12/">Class 12</a>
+      <a href="/src/site/#classes">All Classes</a>
+      <a href="/src/site/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ch-hero">
+  <p class="crumb"><a href="/src/site/">Home</a> / <a href="/src/site/class-9/">Class 9</a> / <a href="/src/site/class-9/maths-2026/">Maths (2026 book)</a> / Chapter 6</p>
+  <h1>Measuring Space: Perimeter and Area</h1>
+  <p style="color:var(--saffron);margin-top:4px;font-weight:600">जगह नापना: परिमाप और क्षेत्रफल</p>
+  <p style="color:var(--muted);margin-top:6px">Boundaries and the space inside them: circles, arcs, triangles and quadrilaterals</p>
+  <div class="ch-tags">
+    <span class="pill">Long + Short notes</span>
+    <span class="pill">Hindi • English • Hinglish</span>
+    <span class="pill">NCERT Class 9 Maths, new edition (Ganita Manjari), chapter file iemh106, printed pp118-154. Exercise Sets 6.1-6.3 and all 27 end-of-chapter questions answered in Hinglish; figures not reproduced, no video.</span>
+  </div>
+</section>
+<section class="roadmap"><div class="tip-box"><h2>Yeh chapter kis baare mein hai</h2><p>Perimeter se shuru - rectangle, square, triangle, aur phir circle ki circumference aur C/D ratio se π. Uske baad π irrational kyun hai (Archimedes ke polygons, 355/113, Mādhava ki series), arc ki lambai, sector ka perimeter, aur perimeter ke puzzles. Aage area: rectangle, parallelogram, triangle, Heron ka formula, Brahmagupta ka formula cyclic quadrilateral ke liye, rectangle ko square banana, aur aakhir mein circle aur sector ka area. Exercise Set 6.1 se 6.3 ke saare answers aur end-of-chapter ke 27 questions niche hain. Figures reproduce nahin kiye - jahan figure zaroori thi wahan uska kaam shabdon mein likha hai. Is book ke peeche answer key nahin hai, isliye har answer hamara hai.</p></div></section>
+<section id="notes">
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Long Notes - Chapter Concepts" data-hi="Long Notes - अध्याय की अवधारणाएँ" data-en="Long Notes - Chapter Concepts">Long Notes - Chapter Concepts</h2><p class="lang-sub" data-hinglish="Concept pakka karne ke liye - aaram se padho" data-hi="Concept pakka karne ke liye - aaram se padho" data-en="Read slowly - this builds the concept solidly">Concept pakka karne ke liye - aaram se padho</p></div>
+  <div class="lang-switch" role="group" aria-label="Notes language">
+  <span class="lang-label">Notes language:</span><button class="lang-btn" data-lang="hinglish">Hinglish</button><button class="lang-btn" data-lang="hi">हिंदी</button><button class="lang-btn" data-lang="en">English</button>
+</div>
+<div class="lang-block" data-lang="hinglish">
+<div class="note-sec">
+    <h3>1. Perimeter kya hai</h3>
+    <ul>
+<li>Perimeter = band figure ki boundary ki poori lambai. Har figure ke liye wahi ek tarika: saari bahari bhujaon ki lambai jodo. Units cm, m, km mein aate hain, area ke units (cm²) se alag (p118).</li>
+<li>Rectangle ka perimeter 2(l + b), square ka 4a. Square ka perimeter sirf ek baat se tay hota hai - side - kyunki chaaron side barabar hain (p118).</li>
+<li>Ek hi perimeter par alag-alag shapes ban sakti hain: 24 cm lamba dhaaga 6x6 square bhi ban sakta hai aur 8x4 rectangle bhi. Perimeter se shape tay nahin hoti (p118).</li>
+<li>Triangle ka perimeter a + b + c. Yaad rakho: kisi bhi triangle mein do bhujaon ka jod teesri se bada hota hai - warna teen lambaiyan triangle hi nahin banati.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Circle ka perimeter - C aur D ka rishta</h3>
+    <ul>
+<li>Circle ki boundary ki lambai ko circumference kehte hain. Kisi bhi circle ki circumference aur uske diameter ka ratio hamesha wahi hota hai - chhota circle ho ya bada (p119).</li>
+<li>Is ratio ka naam <b>π</b> hai: C = πd = 2πr. Book ise "C/D" ki tarah khojti hai - dhaage se circle ke chaaron taraf naapo, phir scale se diameter, aur ratio nikalo. Har baar lagbhag 3.14 aata hai (p119).</li>
+<li>Practical kaam ke liye π = 22/7 ya 3.14 lete hain. Exact value nahin hai - isliye har answer mein "approx" lagana chahiye.</li>
+<li>Circumference se ulta bhi chalta hai: r = C/(2π). Jaise C = 44 cm ho to r = 44 x 7/(2 x 22) = 7 cm.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. π irrational kyun hai</h3>
+    <ul>
+<li>π ko do poore numbers ke fraction ki tarah nahin likh sakte - wo <b>irrational</b> hai. 22/7 sirf suvidha ke liye hai, barabar nahin (p120-121).</li>
+<li>Archimedes ka tarika: circle ke andar aur bahar regular polygons banao. Bahar wale ka perimeter circle se bada, andar wale ka chhota. Polygon ki bhujaon ki sankhya badhate jao to dono perimeter π ke aur paas aate jaate hain (p120).</li>
+<li>Itihaas: Āryabhaṭa ne lagbhag 3.1416 diya; China ke Zu Chongzhi ne 355/113 diya jo kaafi sahi hai; Kerala ke Mādhava ne π ke liye ek series di (4 - 4/3 + 4/5 - 4/7 + ...), jitne zyada pad lo utna sahi (p120-121).</li>
+<li>Isliye π ki koi "aakhri digit" nahin. 3.14159265358979... chalta rehta hai.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Arc ki lambai aur sector ka perimeter</h3>
+    <ul>
+<li>Poora circle 360° ka hai aur uski lambai 2πr. To 1° ke hisse ki lambai 2πr/360, aur θ° ke arc ki lambai = 2πr x θ/360 (p121-123).</li>
+<li>Yaad rakhne ka short tarika: arc = (θ/360) x poori circumference. Theta badhega to arc badhega - seedha proportion.</li>
+<li><b>Sector ka perimeter</b> = arc + do radii. Sirf arc nahin - dono taraf ki seedhi lines bhi boundary ka hissa hain. Ye sabse common galti hai (p123).</li>
+<li>Jaise r = 14 cm, angle 75°: arc = 2 x (22/7) x 14 x 75/360 = 18.33 cm, perimeter = 18.33 + 28 = 46.33 cm (hamari arithmetic).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Perimeter ke puzzles - arcs jodna</h3>
+    <ul>
+<li>Mixed shapes (semicircle + rectangle + triangle) mein boundary ko hisson mein todo: seedhi lines alag, arcs alag. Har arc ki lambai πr x θ/180 se (semicircle ke liye πr, quarter ke liye πr/2).</li>
+<li>Jo line figure ke andar chali gayi ho wo perimeter mein nahin aati. Sirf bahari kinara ginti mein aata hai (p123-126 ke examples).</li>
+<li>Bada surprise: ek hi boundary par chhote-chhote arcs bhi utni hi lambai dete hain jitna ek bada arc. Diameter d ke upar do semicircles (radius d/4 each) ka jod = πd/2, aur poore d ke upar ek semicircle bhi πd/2. Arcs ki lambai jodti hai, isliye bantne se total nahin badalta.</li>
+<li>Isi se "paradox" banta hai: seedhi line par semicircle ki jagah do chhote semicircles rakho - boundary ki lambai wahi rehti hai, bas shape badal jaati hai (p124-126).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Area - rectangle, parallelogram, triangle</h3>
+    <ul>
+<li>Rectangle ka area = l x b. Ise "rows aur columns" ki tarah socho: ek row mein b squares, aisi l rows (p130).</li>
+<li>Parallelogram ka area = base x height. Height base ke <b>lambavat</b> hoti hai, tirchi side nahin. Proof ka idea: ek taraf ka triangle kaat kar doosri taraf rakho - rectangle ban jaata hai (p130-132).</li>
+<li>Triangle ka area = ½ x base x height. Do same triangles milakar parallelogram ban jaate hain, isliye aadha (p132-136).</li>
+<li>Height kahin se bhi base par daari ja sakti hai - base ko aage badha kar bhi. Isliye obtuse triangle mein bhi formula wahi rehta hai.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Heron, Brahmagupta aur rectangle ko square karna</h3>
+    <ul>
+<li>Jab height na mile, teen sides se area: <b>Heron's formula</b>. s = (a+b+c)/2, area = √(s(s-a)(s-b)(s-c)) (p136-138).</li>
+<li>Chaar sides wale cyclic quadrilateral ke liye <b>Brahmagupta's formula</b>: s = (a+b+c+d)/2, area = √((s-a)(s-b)(s-c)(s-d)). Ye sirf cyclic quadrilateral par chalta hai, har chaturbhuj par nahin (p138-141).</li>
+<li>"Squaring a rectangle": diye rectangle ke barabar area wala square banana. Square ki side = √(l x b). Jaise 9 x 4 rectangle ka square 6 x 6 (p141-142).</li>
+<li>Dono formulas mein square root ke andar ka number positive hona chahiye - sides triangle inequality todti hon to s - a negative ho jaata hai, yani aisa triangle hi nahin.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>8. Circle aur sector ka area</h3>
+    <ul>
+<li>Circle ka area = πr² (p143-145). Idea: circle ko bahut patli "pizza slices" mein kaato aur seedha karke rectangle jaisa rakho - base aadhi circumference (πr), height r.</li>
+<li>Sector ka area = πr² x θ/360. Yani sector area aur uske angle seedha proportion mein hain (p145-147).</li>
+<li>Segment = sector - triangle (chord aur do radii se bana triangle). Yahan √3/4 x side² ya ½ r² sin θ kaam aata hai (p147).</li>
+<li>Circumference aur area ko mila kar mat karo: circumference lambai hai (cm), area cm² mein. Formula mein r ki power dekho - 2πr mein r, πr² mein r².</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="note-sec">
+    <h3>1. परिमाप क्या है</h3>
+    <ul>
+<li>परिमाप = बंद आकृति की सीमा की पूरी लंबाई। हर आकृति के लिए तरीका एक ही: सभी बाहरी भुजाओं की लंबाई जोड़ो। इकाई cm, m, km में आती है, क्षेत्रफल की इकाई (cm²) से अलग (पृ. 118)।</li>
+<li>आयत का परिमाप 2(l + b), वर्ग का 4a। वर्ग का परिमाप सिर्फ एक बात से तय होता है - भुजा - क्योंकि चारों भुजाएँ बराबर हैं (पृ. 118)।</li>
+<li>एक ही परिमाप पर अलग-अलग आकृतियाँ बन सकती हैं: 24 cm का धागा 6x6 वर्ग भी बन सकता है और 8x4 आयत भी। परिमाप से आकृति तय नहीं होती (पृ. 118)।</li>
+<li>त्रिभुज का परिमाप a + b + c। याद रखो: किसी भी त्रिभुज में दो भुजाओं का योग तीसरी से बड़ा होता है - वरना तीन लंबाइयाँ त्रिभुज ही नहीं बनातीं।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. वृत्त का परिमाप - C और D का संबंध</h3>
+    <ul>
+<li>वृत्त की सीमा की लंबाई को परिधि कहते हैं। किसी भी वृत्त की परिधि और उसके व्यास का अनुपात हमेशा वही रहता है - छोटा वृत्त हो या बड़ा (पृ. 119)।</li>
+<li>इस अनुपात का नाम <b>π</b> है: C = πd = 2πr। पुस्तक इसे "C/D" की तरह खोजती है - धागे से वृत्त के चारों ओर नापो, फिर पैमाने से व्यास, और अनुपात निकालो। हर बार लगभग 3.14 आता है (पृ. 119)।</li>
+<li>व्यवहार के लिए π = 22/7 या 3.14 लेते हैं। सही मान नहीं है - इसलिए हर उत्तर में "लगभग" लगाना चाहिए।</li>
+<li>उलटा भी चलता है: r = C/(2π)। जैसे C = 44 cm हो तो r = 44 x 7/(2 x 22) = 7 cm।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. π अपरिमेय क्यों है</h3>
+    <ul>
+<li>π को दो पूर्ण संख्याओं के भिन्न की तरह नहीं लिखा जा सकता - वह <b>अपरिमेय</b> है। 22/7 सिर्फ सुविधा के लिए है, बराबर नहीं (पृ. 120-121)।</li>
+<li>आर्किमिडीज़ का तरीका: वृत्त के अंदर और बाहर समबहुभुज बनाओ। बाहर वाले का परिमाप वृत्त से बड़ा, अंदर वाले का छोटा। भुजाओं की संख्या बढ़ाते जाओ तो दोनों परिमाप π के और पास आते जाते हैं (पृ. 120)।</li>
+<li>इतिहास: आर्यभट ने लगभग 3.1416 दिया; चीन के ज़ू चोंगझी ने 355/113 दिया जो काफ़ी सही है; केरल के माधव ने π के लिए एक श्रेणी दी (4 - 4/3 + 4/5 - 4/7 + ...), जितने अधिक पद लो उतना सही (पृ. 120-121)।</li>
+<li>इसलिए π का कोई "आख़िरी अंक" नहीं। 3.14159265358979... चलता रहता है।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. चाप की लंबाई और त्रिज्यखंड का परिमाप</h3>
+    <ul>
+<li>पूरा वृत्त 360° का है और उसकी लंबाई 2πr। तो 1° के हिस्से की लंबाई 2πr/360, और θ° के चाप की लंबाई = 2πr x θ/360 (पृ. 121-123)।</li>
+<li>छोटा तरीका: चाप = (θ/360) x पूरी परिधि। थीटा बढ़ेगा तो चाप बढ़ेगा - सीधा अनुपात।</li>
+<li><b>त्रिज्यखंड का परिमाप</b> = चाप + दो त्रिज्याएँ। सिर्फ चाप नहीं - दोनों तरफ की सीधी रेखाएँ भी सीमा का हिस्सा हैं। यह सबसे आम गलती है (पृ. 123)।</li>
+<li>जैसे r = 14 cm, कोण 75°: चाप = 2 x (22/7) x 14 x 75/360 = 18.33 cm, परिमाप = 18.33 + 28 = 46.33 cm (हमारी गणना)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. परिमाप के पहेल - चाप जोड़ना</h3>
+    <ul>
+<li>मिश्रित आकृतियों (अर्धवृत्त + आयत + त्रिभुज) में सीमा को हिस्सों में तोड़ो: सीधी रेखाएँ अलग, चाप अलग। हर चाप की लंबाई πr x θ/180 से (अर्धवृत्त के लिए πr, चौथाई के लिए πr/2)।</li>
+<li>जो रेखा आकृति के अंदर चली गई हो वह परिमाप में नहीं आती। सिर्फ बाहरी किनारा गिना जाता है (पृ. 123-126 के उदाहरण)।</li>
+<li>बड़ा आश्चर्य: एक ही सीमा पर छोटे-छोटे चाप भी उतनी ही लंबाई देते हैं जितना एक बड़ा चाप। व्यास d के ऊपर दो अर्धवृत्त (त्रिज्या d/4) का जोड़ = πd/2, और पूरे d के ऊपर एक अर्धवृत्त भी πd/2। चापों की लंबाई जुड़ती है, इसलिए बँटने से कुल नहीं बदलता।</li>
+<li>इसी से "विरोधाभास" बनता है: सीधी रेखा पर अर्धवृत्त की जगह दो छोटे अर्धवृत्त रखो - सीमा की लंबाई वही रहती है, बस आकृति बदल जाती है (पृ. 124-126)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. क्षेत्रफल - आयत, समांतर चतुर्भुज, त्रिभुज</h3>
+    <ul>
+<li>आयत का क्षेत्रफल = l x b। इसे "पंक्तियाँ और स्तंभ" की तरह सोचो: एक पंक्ति में b वर्ग, ऐसी l पंक्तियाँ (पृ. 130)।</li>
+<li>समांतर चतुर्भुज का क्षेत्रफल = आधार x ऊँचाई। ऊँचाई आधार पर <b>लंब</b> होती है, तिरछी भुजा नहीं। प्रमाण का विचार: एक तरफ का त्रिभुज काटकर दूसरी तरफ रखो - आयत बन जाता है (पृ. 130-132)।</li>
+<li>त्रिभुज का क्षेत्रफल = ½ x आधार x ऊँचाई। दो समान त्रिभुज मिलाकर समांतर चतुर्भुज बनते हैं, इसलिए आधा (पृ. 132-136)।</li>
+<li>ऊँचाई कहीं से भी आधार पर डाली जा सकती है - आधार को आगे बढ़ाकर भी। इसलिए अधिककोण त्रिभुज में भी सूत्र वही रहता है।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. हीरोन, ब्रह्मगुप्त और आयत को वर्ग बनाना</h3>
+    <ul>
+<li>जब ऊँचाई न मिले, तीन भुजाओं से क्षेत्रफल: <b>हीरोन का सूत्र</b>। s = (a+b+c)/2, क्षेत्रफल = √(s(s-a)(s-b)(s-c)) (पृ. 136-138)।</li>
+<li>चार भुजाओं वाले चक्रीय चतुर्भुज के लिए <b>ब्रह्मगुप्त का सूत्र</b>: s = (a+b+c+d)/2, क्षेत्रफल = √((s-a)(s-b)(s-c)(s-d))। यह सिर्फ चक्रीय चतुर्भुज पर चलता है, हर चतुर्भुज पर नहीं (पृ. 138-141)।</li>
+<li>"आयत को वर्ग बनाना": दिए आयत के बराबर क्षेत्रफल वाला वर्ग बनाना। वर्ग की भुजा = √(l x b)। जैसे 9 x 4 आयत का वर्ग 6 x 6 (पृ. 141-142)।</li>
+<li>दोनों सूत्रों में वर्गमूल के अंदर का मान धनात्मक होना चाहिए - भुजाएँ त्रिभुज असमिका तोड़ें तो s - a ऋणात्मक हो जाता है, यानी ऐसा त्रिभुज ही नहीं।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>8. वृत्त और त्रिज्यखंड का क्षेत्रफल</h3>
+    <ul>
+<li>वृत्त का क्षेत्रफल = πr² (पृ. 143-145)। विचार: वृत्त को बहुत पतली "पिज़्ज़ा स्लाइस" में काटो और सीधा करके आयत जैसा रखो - आधार आधी परिधि (πr), ऊँचाई r।</li>
+<li>त्रिज्यखंड का क्षेत्रफल = πr² x θ/360। यानी क्षेत्रफल और कोण सीधे अनुपात में हैं (पृ. 145-147)।</li>
+<li>वृत्तखंड = त्रिज्यखंड - त्रिभुज (जीवा और दो त्रिज्याओं से बना त्रिभुज)। यहाँ √3/4 x भुजा² या ½ r² sin θ काम आता है (पृ. 147)।</li>
+<li>परिधि और क्षेत्रफल को मिलाकर मत करो: परिधि लंबाई है (cm), क्षेत्रफल cm² में। सूत्र में r की घात देखो - 2πr में r, πr² में r²।</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="note-sec">
+    <h3>1. What perimeter is</h3>
+    <ul>
+<li>Perimeter is the full length of the boundary of a closed figure. The method never changes: add the lengths of all the outer sides. It is measured in cm, m, km, not in the squared units used for area (p118).</li>
+<li>A rectangle has perimeter 2(l + b) and a square 4a. A square's perimeter is fixed by one measurement, its side, because all four sides are equal (p118).</li>
+<li>The same perimeter can belong to different shapes: a 24 cm thread can make a 6x6 square or an 8x4 rectangle. Perimeter alone does not fix a shape (p118).</li>
+<li>A triangle's perimeter is a + b + c, and in any triangle two sides together are longer than the third. If that fails, the three lengths do not make a triangle at all.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. The perimeter of a circle: the C/D ratio</h3>
+    <ul>
+<li>The length of a circle's boundary is its circumference. For every circle, big or small, the ratio of circumference to diameter is the same number (p119).</li>
+<li>That ratio is <b>π</b>, so C = πd = 2πr. The book finds it the practical way: wrap a thread round the circle, measure the diameter with a ruler, divide, and get roughly 3.14 every time (p119).</li>
+<li>In calculations we use π = 22/7 or 3.14. Neither is exact, so every answer that uses π is an approximation and should say so.</li>
+<li>The relation runs backwards too: r = C/(2π). If C = 44 cm then r = 44 x 7/(2 x 22) = 7 cm.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Why π is irrational</h3>
+    <ul>
+<li>π cannot be written as a fraction of two whole numbers, which makes it <b>irrational</b>. 22/7 is a convenience, not an equality (p120-121).</li>
+<li>Archimedes' method: put a regular polygon inside the circle and another outside. The outer perimeter is larger than the circumference and the inner one smaller; as the number of sides grows, both perimeters close in on π (p120).</li>
+<li>History: Āryabhaṭa gave about 3.1416; Zu Chongzhi in China gave 355/113, which is very close; Mādhava in Kerala gave a series for π (4 - 4/3 + 4/5 - 4/7 + ...) that gets closer the more terms you add (p120-121).</li>
+<li>So π has no last digit. Its decimal goes on: 3.14159265358979...</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Arc length and the perimeter of a sector</h3>
+    <ul>
+<li>A whole circle is 360° and its length is 2πr, so 1° of it is 2πr/360 and an arc of θ° has length 2πr x θ/360 (p121-123).</li>
+<li>Shorter form: arc = (θ/360) x circumference. Double the angle and you double the arc, a direct proportion.</li>
+<li>The <b>perimeter of a sector</b> is the arc plus the two radii. Not the arc alone: the two straight edges are part of the boundary, and leaving them out is the most common mistake here (p123).</li>
+<li>For r = 14 cm and 75°, the arc is 2 x (22/7) x 14 x 75/360 = 18.33 cm and the perimeter is 18.33 + 28 = 46.33 cm (our arithmetic).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Perimeter puzzles: adding up arcs</h3>
+    <ul>
+<li>In a mixed shape, split the boundary into parts: straight edges in one list, arcs in another. An arc of angle θ has length πr x θ/180, so a semicircle is πr and a quarter circle πr/2.</li>
+<li>A line drawn inside the figure is not part of the perimeter. Only the outer edge counts (p123-126).</li>
+<li>One surprise worth remembering: several small arcs can add up to the same length as one big arc. Two semicircles on a diameter d have radii d/4 and together give πd/2, exactly what one semicircle on the full diameter d gives. Arc lengths add, so splitting changes nothing.</li>
+<li>That is the source of the "paradoxes" in the book: replace one semicircle by two smaller ones along the same base and the boundary length stays the same while the shape changes (p124-126).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Area: rectangle, parallelogram, triangle</h3>
+    <ul>
+<li>A rectangle's area is l x b, best pictured as rows and columns: b unit squares in each row, l rows (p130).</li>
+<li>A parallelogram's area is base x height, where the height is <b>perpendicular</b> to the base, not the slant side. The idea of the proof: cut a triangle off one end and move it to the other, and the shape becomes a rectangle (p130-132).</li>
+<li>A triangle's area is ½ x base x height, because two copies of it make a parallelogram (p132-136).</li>
+<li>The height can be dropped to the base from any vertex, and to the base extended beyond the figure. That is why the same formula works for an obtuse triangle.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Heron, Brahmagupta, and squaring a rectangle</h3>
+    <ul>
+<li>When no height is available, three sides give the area through <b>Heron's formula</b>: s = (a+b+c)/2 and area = √(s(s-a)(s-b)(s-c)) (p136-138).</li>
+<li>For a cyclic quadrilateral, <b>Brahmagupta's formula</b> extends this: s = (a+b+c+d)/2 and area = √((s-a)(s-b)(s-c)(s-d)). It needs the quadrilateral to be cyclic; it does not hold for every quadrilateral (p138-141).</li>
+<li>"Squaring a rectangle" means building a square with the same area: the square's side is √(l x b), so a 9 x 4 rectangle becomes a 6 x 6 square (p141-142).</li>
+<li>Both formulas need a positive number under the root. If the sides break the triangle inequality then s - a goes negative, which is the algebra telling you no such triangle exists.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>8. Area of a circle and of a sector</h3>
+    <ul>
+<li>A circle's area is πr² (p143-145). The picture: cut the circle into many thin slices and lay them alternately to make a rectangle of base πr (half the circumference) and height r.</li>
+<li>A sector's area is πr² x θ/360, so area and angle are in direct proportion (p145-147).</li>
+<li>A segment is the sector minus the triangle formed by the chord and the two radii; here you need √3/4 x side² or ½ r² sin θ (p147).</li>
+<li>Do not mix circumference and area: one is a length in cm, the other an area in cm². Check the power of r in the formula, r in 2πr and r² in πr².</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Short Notes - Quick Revision" data-hi="Short Notes - Quick Revision" data-en="Short Notes - Quick Revision">Short Notes - Quick Revision</h2></div>
+<div class="lang-block" data-lang="hinglish">
+<div class="shorts-grid"><div class="shorts-card"><h4>Perimeter</h4><p>Boundary ki poori lambai. Rectangle 2(l+b), square 4a, triangle a+b+c (p118).</p></div><div class="shorts-card"><h4>Circle</h4><p>C = πd = 2πr, aur C/d hamesha π. π = 22/7 ya 3.14 - approx (p119).</p></div><div class="shorts-card"><h4>π irrational</h4><p>Do poore numbers ka fraction nahin. Polygons se ghera, 355/113, Mādhava ki series (p120-121).</p></div><div class="shorts-card"><h4>Arc</h4><p>Arc = 2πr x θ/360. Sector ka perimeter = arc + 2r - radii bhoolna sabse badi galti (p123).</p></div><div class="shorts-card"><h4>Area</h4><p>Rectangle l x b, parallelogram base x height (lambavat), triangle ½ x base x height (p130-136).</p></div><div class="shorts-card"><h4>Heron</h4><p>s = (a+b+c)/2, area = √(s(s-a)(s-b)(s-c)). Brahmagupta wahi cyclic quadrilateral ke liye (p136-141).</p></div><div class="shorts-card"><h4>Circle ka area</h4><p>πr². Sector = πr² x θ/360. Segment = sector - triangle (p143-147).</p></div></div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="shorts-grid"><div class="shorts-card"><h4>परिमाप</h4><p>सीमा की पूरी लंबाई। आयत 2(l+b), वर्ग 4a, त्रिभुज a+b+c (पृ. 118)।</p></div><div class="shorts-card"><h4>वृत्त</h4><p>C = πd = 2πr, और C/d हमेशा π। π = 22/7 या 3.14 - लगभग (पृ. 119)।</p></div><div class="shorts-card"><h4>π अपरिमेय</h4><p>दो पूर्ण संख्याओं का भिन्न नहीं। बहुभुजों से घेरा, 355/113, माधव की श्रेणी (पृ. 120-121)।</p></div><div class="shorts-card"><h4>चाप</h4><p>चाप = 2πr x θ/360। त्रिज्यखंड का परिमाप = चाप + 2r - त्रिज्याएँ भूलना सबसे बड़ी गलती (पृ. 123)।</p></div><div class="shorts-card"><h4>क्षेत्रफल</h4><p>आयत l x b, समांतर चतुर्भुज आधार x ऊँचाई (लंब), त्रिभुज ½ x आधार x ऊँचाई (पृ. 130-136)।</p></div><div class="shorts-card"><h4>हीरोन</h4><p>s = (a+b+c)/2, क्षेत्रफल = √(s(s-a)(s-b)(s-c))। ब्रह्मगुप्त वही चक्रीय चतुर्भुज के लिए (पृ. 136-141)।</p></div><div class="shorts-card"><h4>वृत्त का क्षेत्रफल</h4><p>πr²। त्रिज्यखंड = πr² x θ/360। वृत्तखंड = त्रिज्यखंड - त्रिभुज (पृ. 143-147)।</p></div></div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="shorts-grid"><div class="shorts-card"><h4>Perimeter</h4><p>The full length of the boundary. Rectangle 2(l+b), square 4a, triangle a+b+c (p118).</p></div><div class="shorts-card"><h4>Circle</h4><p>C = πd = 2πr, and C/d is always π. Use π = 22/7 or 3.14, both approximations (p119).</p></div><div class="shorts-card"><h4>π is irrational</h4><p>Not a fraction of whole numbers. Bracketed by polygons, 355/113, Mādhava's series (p120-121).</p></div><div class="shorts-card"><h4>Arc</h4><p>Arc = 2πr x θ/360. A sector's perimeter is the arc plus 2r; dropping the radii is the common slip (p123).</p></div><div class="shorts-card"><h4>Area</h4><p>Rectangle l x b, parallelogram base x perpendicular height, triangle ½ x base x height (p130-136).</p></div><div class="shorts-card"><h4>Heron</h4><p>s = (a+b+c)/2, area = √(s(s-a)(s-b)(s-c)). Brahmagupta is the same idea for a cyclic quadrilateral (p136-141).</p></div><div class="shorts-card"><h4>Circle area</h4><p>πr². Sector = πr² x θ/360. Segment = sector minus triangle (p143-147).</p></div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Exercise Sets 6.1 - 6.3: answers</h2><p>Sab answers Hinglish mein, arithmetic hamari.</p></div>
+<div class="note-sec">
+    <h3>Exercise Set 6.1 (p129-130)</h3>
+    <ul>
+<li><b>Q1</b> C = 44 cm. 2πr = 44, to r = 44 x 7/(2 x 22) = <b>7 cm</b>.</li>
+<li><b>Q2</b> Circumference, 3 s.f.: (i) r = 7 cm → 2 x (22/7) x 7 = <b>44.0 cm</b>; (ii) r = 10 cm → 62.857 → <b>62.9 cm</b>; (iii) r = 12 cm → 75.428 → <b>75.4 cm</b>.</li>
+<li><b>Q3</b> Arc = 2πr x θ/360. (i) r = 3.5 cm, 60°: 2πr = 22 cm, to arc = 22/6 = <b>3.67 cm</b> (3 s.f.). (ii) r = 6.3 m, 120°: 2πr = 39.6 m, to arc = 39.6/3 = <b>13.2 m</b>.</li>
+<li><b>Q4</b> r = 14 cm, 75°: arc = 2 x (22/7) x 14 x 75/360 = 18.33 cm; sector ka perimeter = arc + 2r = 18.33 + 28 = <b>46.33 cm</b>.</li>
+<li><b>Q5</b> Fig. 6.14 ke nau shapes (arcs jodkar, π = 22/7). (i) Stadium 80 m x 60 m: do seedhi 80 m + do semicircle radius 30 → 160 + 60π = <b>348.6 m</b>. (ii) Semicircular band, outer radius 6 cm, inner 4 cm: π(6) + π(4) + do seedhi 2 cm = 10π + 4 = <b>35.4 cm</b>. (iii) 10 cm square par chaar overlapping semicircles: 4 x (π x 5) = 20π = <b>62.9 cm</b>. (iv) 12 cm equilateral triangle par teen semicircles: 3 x (π x 6) = 18π = <b>56.6 cm</b>. (v) 14 cm square par chaar semicircles: 4 x (π x 7) = 28π = <b>88.0 cm</b>. (vi) 28 cm base par bada semicircle + do chhote radius 7: 14π + 14π = 28π = <b>88.0 cm</b>. (vii) 8 cm aur 6 cm legs wala right triangle, teenon sides par semicircles: π(4) + π(3) + π(5) = 12π = <b>37.7 cm</b>. (viii) 12 cm base par bada semicircle + teen chhote radius 2: 6π + 6π = 12π = <b>37.7 cm</b>. (ix) 20 cm base par radius 10 ka bada arc, radius 5 ka chhota arc aur 10 cm seedhi: 10π + 5π + 10 = <b>57.1 cm</b>. (Hamari arithmetic; (ix) mein shape figure se padhi gayi hai.)</li>
+<li><b>Q6</b> Tyre ka diameter 56 cm. (i) Ek revolution = πd = (22/7) x 56 = <b>176 cm</b> = 1.76 m. (ii) 10 km = 10,00,000 cm, to revolutions = 10,00,000/176 ≈ <b>5682</b>.</li>
+<li><b>Q7</b> Petals ka perimeter, har arc quarter circle. (i) Square side 14 cm, arcs ki radius 7: 8 arcs x (2π x 7)/4 = 8 x 11 = <b>88 cm</b> (28π). (ii) Hexagon side 42 cm, arcs ki radius 42 aur har arc 60°: 12 arcs x (2π x 42)/6 = 12 x 44 = <b>528 cm</b> (168π).</li>
+<li><b>Q8</b> Perimeter ka ratio 5:4, to C1/C2 = 5/4. C = 2πr, isliye r1/r2 bhi <b>5:4</b> - dono taraf 2π cancel ho jaata hai.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 6.2 (p142-143)</h3>
+    <ul>
+<li><b>Q1</b> Rectangle 10 cm x 8 cm, E side BC par. Triangle ADE ka base AD = 10 cm aur height 8 cm, to area = ½ x 10 x 8 = <b>40 cm²</b> - poore rectangle ka aadha.</li>
+<li><b>Q2</b> Trapezium, parallel sides 40 cm aur 20 cm, dono non-parallel sides 26 cm. Height = √(26² - 10²) = √576 = 24 cm, area = ½(40 + 20) x 24 = <b>720 cm²</b>.</li>
+<li><b>Q3</b> Sides 8 cm, 11 cm, perimeter 32 cm → teesri side 13 cm. s = 16, area = √(16 x 8 x 5 x 3) = √1920 = 8√30 ≈ <b>43.8 cm²</b>.</li>
+<li><b>Q4</b> Ratio 3:5:7, perimeter 300 m → sides 60, 100, 140 m. s = 150, area = √(150 x 90 x 50 x 10) = √67,50,000 = 1500√3 ≈ <b>2598 m²</b>.</li>
+<li><b>Q5</b> Rhombus ke diagonals 2:1, area 128 cm². ½ x d x 2d = d² = 128, to chhota diagonal = √128 = 8√2 ≈ <b>11.3 cm</b> aur bada ≈ 22.6 cm.</li>
+<li><b>Q6</b> P aur Q side AB par, dono triangles ka base CD same aur height bhi same (AB aur CD ke beech ki doori). To area(PCD) : area(QCD) = <b>1:1</b>.</li>
+<li><b>Q7</b> Parallelogram PQRS, O diagonal PR par. Diagonal parallelogram ko do congruent triangles mein baantta hai, isliye Q aur S diagonal PR se barabar door hain. Triangles PSO aur PQO ka base PO same aur height barabar, to <b>area(PSO) = area(PQO)</b>.</li>
+<li><b>Q8</b> Chaturbhuj ke midpoints jodo: ek diagonal khincho, midpoint theorem se chaaron chhote triangles poore ke ¼ hain. Do kinare wale triangles chhodkar beech ka parallelogram bachta hai = <b>poore ka aadha</b>.</li>
+<li><b>Q9</b> Median AD, P AD par. BD = DC hai to area(ABD) = area(ACD), aur area(PBD) = area(PCD). Ghatao: <b>area(ABP) = area(ACP)</b>.</li>
+<li><b>Q10</b> Square ABCD, andar point P. P se AB aur CD ki dooriyan jodkar side a milti hai, to area(PAB) + area(PCD) = ½a²; isi tarah area(PBC) + area(PDA) = ½a². Ratio <b>1:1</b>.</li>
+<li><b>Q11</b> D, AB ka midpoint; CQ ∥ PD. Parallel lines ke beech same base PD par triangles PDC aur PDQ ka area barabar. To area(BPQ) = area(BPD) + area(PDQ) = area(BPD) + area(PDC) = area(BDC) = <b>½ area(ABC)</b>.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 6.3 (p148)</h3>
+    <ul>
+<li><b>Q1</b> Sector r = 7 cm, 60°: area = (22/7) x 49 x 60/360 = 154/6 = <b>25.67 cm²</b>.</li>
+<li><b>Q2</b> Quadrant ki circumference 44 cm → r = 7 cm. Area = ¼ x (22/7) x 49 = <b>38.5 cm²</b>.</li>
+<li><b>Q3</b> Minute hand 7 cm, 10 minute = 60°: area = (22/7) x 49 x 60/360 = <b>25.67 cm²</b>.</li>
+<li><b>Q4</b> r = 10 cm, 90°, π ≈ 3.14. Minor sector = ¼ x 3.14 x 100 = <b>78.5 cm²</b>; major sector = 3 x 78.5 = <b>235.5 cm²</b>.</li>
+<li><b>Q5</b> r = 15 cm, 60°, π ≈ 3.14. Minor sector = (3.14 x 225)/6 = 117.75 cm²; triangle = (√3/4) x 225 ≈ 97.31 cm² (√3 ≈ 1.73). Minor segment = 117.75 - 97.31 = <b>20.44 cm²</b>; major segment = 3.14 x 225 - 20.44 = <b>686.06 cm²</b>.</li>
+<li><b>Q6</b> Do wipers, blade 28 cm, 120°. Ek ka area = (22/7) x 784 x 120/360 = 821.33 cm², dono = <b>1642.67 cm²</b>.</li>
+<li><b>Q7</b> Radius r, 60°: minor segment = πr²/6 - (√3/4)r² = <b>r²(π/6 - √3/4)</b>.</li>
+<li><b>Q8</b> Circle mein equilateral triangle, side = r√3, area = (√3/4)(3r²) = 3√3r²/4. Ratio to πr² = <b>3√3/(4π) ≈ 0.413</b>.</li>
+<li><b>Q9</b> Circle mein square, side = r√2, area = 2r². Ratio = <b>2/π ≈ 0.637</b>.</li>
+<li><b>Q10</b> Circle mein regular hexagon = 6 equilateral triangles of side r, area = (3√3/2)r². Ratio = <b>3√3/(2π) ≈ 0.827</b> - Q8 se theek do guna, kyunki hexagon usi triangle ka 2 guna hai.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Practice - all 27 end-of-chapter questions</h2><p>Pehle khud socho, phir answer dekho. Answers hamare hain, official answer key nahin.</p></div>
+  <div>
+    <div class="jee-q"><span class="qn">Q1</span> Ek area model banao jo (a+b)(a−b) = a² − b² dikhaye, aur ek jo (a+b+c)² dikhaye.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(a+b)(a−b): bhaJa a ka square lo, uske ek kone se b x b ka square kaato, aur bachi hui L-shape ko do rectangles mein kaato - ek (a−b) x b aur ek a x (a−b). Dono ko jodo to (a−b)(a+b) milta hai, aur area a² − b² bhi wahi hai. (a+b+c)²: ek square jiski bhuja a+b+c hai; use 3x3 grid mein kaato - nau rectangles: a², b², c², do ab, do bc, do ca. Jod = a² + b² + c² + 2ab + 2bc + 2ca (p149).</p></details></div>
+    <div class="jee-q"><span class="qn">Q2</span> Isosceles triangle ka perimeter 40 cm hai aur barabar sides 15 cm hain. Area?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Base = 40 − 30 = 10 cm. Height = √(15² − 5²) = √200 = 10√2 ≈ 14.14 cm. Area = ½ x 10 x 10√2 = 50√2 ≈ <b>70.7 cm²</b> (hamari arithmetic).</p></details></div>
+    <div class="jee-q"><span class="qn">Q3</span> Isosceles triangle ka base 10 cm aur area 60 cm² hai. Barabar sides?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>½ x 10 x h = 60 → h = 12 cm. Aadha base 5 cm, to side = √(12² + 5²) = √169 = <b>13 cm</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q4</span> Right triangle ka area 54 cm² hai aur ek leg 12 cm. Perimeter?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>½ x 12 x b = 54 → b = 9 cm. Hypotenuse = √(144 + 81) = 15 cm. Perimeter = 12 + 9 + 15 = <b>36 cm</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q5</span> Triangle ki sides 2:3:4 mein hain, perimeter 45 cm. Area?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Sides 10, 15, 20 cm. s = 22.5. Area = √(22.5 x 12.5 x 7.5 x 2.5) = √5273.4375 ≈ <b>72.62 cm²</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q6</span> Sides 7, 24, 25 wale triangle ka area do tarikon se nikalo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>7² + 24² = 49 + 576 = 625 = 25², to right angle hai aur area = ½ x 7 x 24 = <b>84</b>. Heron se: s = 28, √(28 x 21 x 4 x 3) = √7056 = <b>84</b>. Dono jawab same - yahi cross-check hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q7</span> Cycle ke pahiye ka diameter 60 cm hai. 100 chakkar mein kitni doori?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Ek chakkar = πd = (22/7) x 60 = 188.57 cm. 100 chakkar = 18,857 cm ≈ <b>188.6 m</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q8</span> Ek quadrant ki circumference 66 cm hai. Uska area?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Yahan circumference se matlab circle ki paridhi hai (jaise Set 6.3 Q2 mein). 2πr = 66 → r = 66 x 7/44 = 10.5 cm. Quadrant ka area = ¼ x (22/7) x 10.5² = ¼ x 346.5 = <b>86.625 cm²</b> (hamari arithmetic).</p></details></div>
+    <div class="jee-q"><span class="qn">Q9</span> Car ke pahiye ki radius 28 cm hai. 1 km mein kitne chakkar?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Ek chakkar = 2 x (22/7) x 28 = 176 cm. 1 km = 1,00,000 cm, to chakkar = 1,00,000/176 ≈ <b>568</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q10</span> Do rectangles ka area aur perimeter dono barabar hain. Kya wo congruent hain?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p><b>Haan.</b> Sides l, b ke liye l + b = P/2 aur lb = A, yani l aur b samikaran x² − (P/2)x + A = 0 ke roots hain. Roots ek hi pair hote hain, to dono rectangles ke sides wahi hain - congruent. (Sirf area ya sirf perimeter barabar ho to congruent zaroori nahin, jaise 4x3 aur 6x2.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q11</span> Parallelogram se trapezium ka area nikalo: ½(a+b)h.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Trapezium ki ek aur copy ulti rakh do - base (a+b) aur height h wala parallelogram ban jaata hai. Uska area (a+b)h hai, to ek trapezium = <b>½(a+b)h</b> (p150).</p></details></div>
+    <div class="jee-q"><span class="qn">Q12</span> Trapezium ko ek diagonal se do triangles mein baanto aur area ka formula nikalo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Parallel sides a aur b, height h. Diagonal dono triangles ki height h deta hai, base a aur b. Area = ½ah + ½bh = <b>½(a+b)h</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q13</span> Trapezium ki do copies milakar parallelogram banao - area kaise dikhega?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Doosri copy ko 180° ghumakar jodo: base (a+b), height h ka parallelogram. Uska area (a+b)h, to trapezium ka aadha - <b>½(a+b)h</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q14</span> Kite ka area = ½ x d1 x d2 - algebra aur geometry dono se dikhao.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Diagonals ek doosre ko lambavat kaatti hain. Bada diagonal kite ko do triangles mein baantta hai, dono ki base d1 aur heights d2 ke do hisse h1, h2 (h1 + h2 = d2). Area = ½d1h1 + ½d1h2 = ½d1(h1+h2) = <b>½d1d2</b>. Yahi algebra hai; geometry mein dono triangles ko jodkar rectangle ½d1 x d2 banta hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q15</span> (i) 2a x 2b wale PQRS mein 4 copies, (ii) sides 2a, 2b, 2c wale triangle mein 4 copies, (iii) 3a, 3b, 3c wale mein 9 copies - kya fit hoti hain?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Area 4 guna hai aur chaar copies 2x2 mein sach mein fit ho jaati hain - haan. (ii) Area 4 guna hai (scale 2 se area 4x), par chaar copies rakhne se shape nahin banti - copies same shape ki nahin, bade triangle ki. (iii) Area 9 guna, par 9 copies bhi nahin fit hoti, wahi wajah. Yani area ka guna hona copies ka fit hona nahin hai (p151).</p></details></div>
+    <div class="jee-q"><span class="qn">Q16</span> (Fig. 6.43) Triangle ka kitna hissa shaded hai? (Fig. 6.44) Square ka kitna hissa?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Fig. 6.43: shaded parallelogram ke corners sides ke midpoints hain. Midpoints jodne se triangle chaar barabar triangles mein bantta hai aur beech ka parallelogram unme se do se banta hai - to <b>½</b>. Fig. 6.44: har corner ko opposite side ke midpoint se joda gaya hai; is "pinwheel" mein beech ka chhota square poore ka <b>1/5</b> hota hai (chaaron corner triangles milkar 4/5 lete hain). (Fig. 6.44 ka answer figure padhkar diya gaya hai.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q17</span> (Fig. 6.45, 6.46) Rectangle ka kitna hissa circles se dhaka hai?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Dono mein circles rectangle ko theek theek bharte hain: height = 2r, width = 2nr. Rectangle ka area 4nr², circles ka nπr². Fraction = <b>π/4 ≈ 0.785</b> - dono figures mein same.</p></details></div>
+    <div class="jee-q"><span class="qn">Q18</span> Upar se conjecture banao, 10, 20, 50 circles par test karo, phir siddh karo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Conjecture: ek row mein fit circles rectangle ka hamesha <b>π/4 ≈ 78.5%</b> bharte hain, circles ki sankhya se farq nahin. Test: n = 10 → 10πr²/40r² = π/4; n = 20 → π/4; n = 50 → π/4. Proof: width 2nr, height 2r, area 4nr²; circles ka area nπr²; ratio = nπr²/4nr² = π/4.</p></details></div>
+    <div class="jee-q"><span class="qn">Q19</span> (Fig. 6.47) Nau barabar rectangles milkar 72 cm² ka bada rectangle banate hain. Chhote ka perimeter?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Har chhota rectangle = 72/9 = 8 cm². Figure se lambi bhuja chhoti ki do guna hai (a = 2b), to 2b² = 8, b = 2 cm, a = 4 cm. Perimeter = 2(4 + 2) = <b>12 cm</b>. (a = 2b figure se padha gaya hai.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q20</span> (Fig. 6.48) Blue aur red triangle barabar area ke hain - siddh karo, aur blue ko kaat kar red par rakho.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Dono triangles ka apex ek hi vertex hai aur bases ek hi line (opposite side) par hain, har base ⅓ hai. Same apex aur same line par bases wale triangles ka area base ke proportion mein hota hai, to dono = ⅓ x poora area - <b>barabar</b>. Kaatne ka tarika: blue triangle ko uske apex se base ke ⅓ point tak do hisson mein kaato aur ulta karke red par rakho - dono ek doosre ko theek theek dhak lete hain (p152).</p></details></div>
+    <div class="jee-q"><span class="qn">Q21</span> (Fig. 6.49) Square mein quarter circle aur do semicircles - dikhao ki A = B.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Square ki side a lo. Quarter circle ka area πa²/4. Do semicircles (diameter a) ka jod = 2 x (πa²/8) = πa²/4. Dono barabar hain, aur A aur B dono inhi do totals mein se ek hi common hissa (square ka bacha hua region) hatakar milte hain - isliye <b>A = B</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q22</span> (Fig. 6.50) Side 2 wale square mein chaar semicircles se 4-petalled flower. Perimeter aur area?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Har semicircle ki radius 1, centre side ka midpoint. Ek petal do 90° arcs se banta hai, har arc ki lambai π/2, to ek petal π. Chaar petals ka perimeter = <b>4π ≈ 12.57</b>. Area: ek petal = do quarter circles (radius 1) minus 1x1 square = 2(π/4) − 1 = π/2 − 1 ≈ 0.571, chaar petals = <b>2π − 4 ≈ 2.28</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q23</span> (Fig. 6.51) Bade circle ki chord BC chhote circle ko A par touch karti hai, BC = l. Green region = ¼πl².<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Bada radius R, chhota r. A par touch karne wali chord centre se lambavat hoti hai, to OA ⊥ BC aur A, BC ka midpoint hai - yani BA = l/2. Right triangle OAB mein R² = r² + (l/2)², to R² − r² = l²/4. Green region = πR² − πr² = π(R² − r²) = <b>πl²/4</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q24</span> (Fig. 6.52) Right triangle ki teenon sides par semicircles - dikhao Area(A) + Area(B) = Area(C).<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Sides a, b aur hypotenuse c. Har semicircle ka area ½π(side/2)² = (π/8) x side². To A + B = (π/8)(a² + b²) aur C = (π/8)c². Pythagoras se a² + b² = c², isliye <b>A + B = C</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q25</span> (Fig. 6.53) Do barabar circles ek doosre ke centre se guzarte hain. Overlap ka area, radius r mein?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Centres ke beech ki doori r hai, isliye har circle ka doosre ke andar wala hissa ek 120° sector minus ek triangle hai: πr²/3 − (√3/4)r². Lens do aise hisson se banta hai, to overlap = 2(πr²/3 − √3r²/4) = <b>2πr²/3 − (√3/2)r² ≈ 1.23r²</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q26</span> (Fig. 6.54) Rectangle ke andar teen triangles A, B, C. Dikhao ki rectangle ka area = 2(A+C)(B+C)/C.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Rectangle ki width w aur height h lo. Do points figure mein hain: top side par ek point jo top ko p aur (w − p) mein baantta hai, aur right side par ek point jo right side ko q aur (h − q) mein baantta hai. Teenon triangles ko ½ x base x height se likho (base aur height rectangle ki sides ke along), phir 2(A+C)(B+C)/C mein rakho - expansion ke baad C cancel hokar wh bachta hai. Yani rectangle ka area = <b>2(A+C)(B+C)/C</b>. (Yeh challenge question hai; humne labelling aur tarika diya hai, poora expansion nahin likha - figure ke points print par theek se padhna mushkil tha.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q27</span> (Fig. 6.55) Quarter circle, semicircle aur triangle se bane do shaded regions barabar hain - siddh karo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>OB = a lo. Quarter circle (centre O, radius a) ka area πa²/4. Semicircle ka diameter AB hai; AB = a√2 (right triangle AOB mein), to uski radius a√2/2 aur area ½π(a√2/2)² = πa²/4. Dono totals barabar hain, aur dono shaded regions inhi totals mein se wahi ek common hissa (triangle aur bache hue hisse) hatakar milte hain - isliye <b>dono barabar</b>.</p></details></div>
+  </div>
+    <div class="tip-box"><b>Coverage: kya shamil nahin hai?</b><p>Exercise Set 6.1 se 6.3 ke saare answers aur end-of-chapter ke saare 27 questions yahan hain. Figures (Fig. 6.1 se 6.55) reproduce nahin kiye - har figure ka kaam shabdon mein likha hai. Jin questions mein figure se naapna zaroori tha (Set 6.1 Q5, Q7; EOC Q16, Q19) wahan figure se padhi gayi baat alag se likhi hai. EOC Q26 challenge question hai: humne labelling aur tarika diya, poora expansion nahin - figure ke points print par theek se padhna mushkil tha. Is book ke peeche official answer key nahin hai, isliye har answer hamara hai (hamari arithmetic).</p></div>
+</section>
+<section class="roadmap">
+  <div class="tip-box"><a href="/src/site/class-9/maths-2026/">Class 9 Maths (2026 book) index</a> | <a href="/src/site/class-9/maths-2026/ch-5/">Chapter 5</a> | <a href="https://ncert.nic.in/textbook/pdf/iemh106.pdf" target="_blank" rel="noopener">Source: iemh106 (2026)</a></div>
+</section>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="logo"><span class="logo-deva">मईडा</span><span class="logo-en">MAIDA</span></div>
+    <p>Free NCERT/CBSE Learning Resources - Class 6-12</p>
+    <p>Long notes, short notes aur text-box walkthrough - Hindi, English, Hinglish mein.</p>
+    <p class="foot-note">Made for students • Free forever</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=opt-2026-12-14"></script>
+</body>
+  </html>
