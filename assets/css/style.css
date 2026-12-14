@@ -116,6 +116,8 @@ section{max-width:1080px;margin:0 auto;padding:44px 20px}
 .crumb a{color:var(--navy)}
 .ch-hero h1{font-size:clamp(1.5rem,3.2vw,2.1rem)}
 .ch-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* Long source pills: keep the tag readable at phone width (a 999px radius on a tall box cuts through the text) */
+.ch-tags .pill{border-radius:14px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 
 /* ---------- notes ---------- */
 .note-sec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
