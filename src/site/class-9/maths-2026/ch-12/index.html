@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 12 - Quadrilaterals | Class 9 Maths 2026 | मईडा Maida</title>
+<meta name="description" content="Class 9 Maths Chapter 12 (NCERT Ganita Manjari, 2026 edition, Part II): the precise definition of a quadrilateral, convex and non-convex, the four converse tests for a parallelogram, the Midpoint Theorem and its converse, the centroid 2:1 rule, Varignon’s theorem and tiling the plane with any 4-gon - notes in Hinglish, Hindi and English, Exercise Sets 12.1-12.4 and all 24 end-of-chapter questions answered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231a4480'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css?v=opt-2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>Free NCERT/CBSE Learning Resources</b> - Class 6-12</span>
+    <span>Notes + Text-box Walkthrough - Hindi, English, Hinglish</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="emblem">म</span>
+    <a href="/src/site/" class="logo"><span class="logo-deva">मईडा</span> <span class="logo-en">Maida Learning Portal</span></a>
+    <span class="tagline">Edition-labelled study notes<br>Class 6-12 • Free forever</span>
+  </div>
+</div>
+<header class="nav">
+  <div class="nav-inner">
+    <nav>
+      <a href="/src/site/">Home</a>
+      <a href="/src/site/class-9/">Class 9</a>
+      <a href="/src/site/class-11/">Class 11</a>
+      <a href="/src/site/class-12/">Class 12</a>
+      <a href="/src/site/#classes">All Classes</a>
+      <a href="/src/site/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ch-hero">
+  <p class="crumb"><a href="/src/site/">Home</a> / <a href="/src/site/class-9/">Class 9</a> / <a href="/src/site/class-9/maths-2026/">Maths (2026 book)</a> / Chapter 12</p>
+  <h1>Quadrilaterals</h1>
+  <p style="color:var(--saffron);margin-top:4px;font-weight:600">चतुर्भुज</p>
+  <p style="color:var(--muted);margin-top:6px">Parallelogram tests, midpoints, medians and tiling the plane</p>
+  <div class="ch-tags">
+    <span class="pill">Long + Short notes</span>
+    <span class="pill">Hindi • English • Hinglish</span>
+    <span class="pill">NCERT Class 9 Maths, new edition (Ganita Manjari), Part II, chapter file iemh204, printed pp51-84. Exercise Sets 12.1-12.4 and all 24 end-of-chapter questions answered in Hinglish; figures not reproduced, no video.</span>
+  </div>
+</section>
+<section class="roadmap"><div class="tip-box"><h2>Yeh chapter kis baare mein hai</h2><p>Quadrilateral ki ek precise definition (kyun "chaar bhujaaon wali figure" kaafi nahin), convex aur non-convex ka test, phir parallelogram: Theorem 1 ki teen properties aur unke chaar converse (jo parallelogram pehchanne ke test ban jaate hain). Uske baad Midpoint Theorem aur uska converse, medians ka 2 : 1 centroid rule, Varignon ka theorem (kisi bhi 4-gon ke midpoints parallelogram banate hain), aur aakhir mein - koi bhi 4-gon plane ko tile karta hai. Exercise Set 12.1 se 12.4 ke saare answers aur end-of-chapter ke 24 questions niche hain. Figures reproduce nahin kiye; jahan figure zaroori thi wahan hamne coordinates/PDF se value check karke likha hai. Is book ke peeche answer key nahin hai, isliye har answer hamara hai.</p></div></section>
+<section id="notes">
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Long Notes - Chapter Concepts" data-hi="Long Notes - अध्याय की अवधारणाएँ" data-en="Long Notes - Chapter Concepts">Long Notes - Chapter Concepts</h2><p class="lang-sub" data-hinglish="Concept pakka karne ke liye - aaram se padho" data-hi="Concept pakka karne ke liye - aaram se padho" data-en="Read slowly - this builds the concept solidly">Concept pakka karne ke liye - aaram se padho</p></div>
+  <div class="lang-switch" role="group" aria-label="Notes language">
+  <span class="lang-label">Notes language:</span><button class="lang-btn" data-lang="hinglish">Hinglish</button><button class="lang-btn" data-lang="hi">हिंदी</button><button class="lang-btn" data-lang="en">English</button>
+</div>
+<div class="lang-block" data-lang="hinglish">
+<div class="note-sec">
+    <h3>1. Quadrilateral ki precise definition</h3>
+    <ul>
+<li>Rozmarra mein quadrilateral = "chaar seedhi bhujaaon wali figure". Par yeh kaafi nahin hai - book teen sawaal uthaati hai (p51-53).</li>
+<li>Pehle triangle ki tarah socho: A, B, C non-collinear hon to hi AB, BC, CA se triangle banta hai; warna sirf ek line segment bachta hai (Fig. 12.3) (p53).</li>
+<li>Chaar points A, B, C, D lo. (a) NOPE aur SILY se bachne ke liye koi teen vertices collinear nahin hone chahiye. (b) BENT se bachne ke liye chaaron points ek hi plane mein hone chahiye (warna non-planar quadrilateral). (c) CUTS (self-intersecting) ko bahar rakhne ke liye har point vertices ke alawa theek ek hi bhujaa par ho (p53).</li>
+<li><b>Definition 1:</b> Ek plane mein chaar distinct points A, B, C, D ke liye, segments AB, BC, CD, DA ke saare points quadrilateral ABCD banate hain agar A, B, C, D ke alawa har point in chaar segments mein se theek ek par ho (p53).</li>
+<li>Naam: vertices A, B, C, D; sides AB, BC, CD, DA; diagonals AC aur BD. Do sides jinka endpoint common ho = adjacent sides. Ek vertex par do adjacent sides se bana angle = internal angle. (p54)</li>
+<li>Quadrilateral ko ABCD, BCDA, CDAB, DABC, DCBA, ADCB, BADC likh sakte hain - baaki koi bhi order nahin, kyunki usme sides jump kar jaati hain (p54).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Convex aur non-convex</h3>
+    <ul>
+<li>DART jaise "dent" wale figure ko non-convex quadrilateral kehte hain. Precise test: convex = saare internal angles 180° se kam. DART mein vertex D ka angle 180° se zyada hai (Fig. 12.4) (p54).</li>
+<li>Doosra test: convex quadrilateral ke dono diagonals ek doosre ko kaatte hain; non-convex mein nahin kaatte (Fig. 12.5) (p54).</li>
+<li>Self-intersecting 4-gon bekaar nahin hain - 4-bar linkages (machines) mein yeh asli mein aate hain, isliye engineers ko inhe bhi dekhna padta hai (p55).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Parallelogram ki properties (Theorem 1)</h3>
+    <ul>
+<li>Parallelogram = wo quadrilateral jiski opposite sides parallel hon. Rhombus, rectangle aur square iske hi khaas cases hain (p56).</li>
+<li><b>Theorem 1:</b> (a) opposite sides barabar hoti hain, (b) opposite angles barabar hote hain, (c) diagonals ek doosre ko bisect karte hain (p56).</li>
+<li>(a) ka proof: parallelogram ABCD mein AC transversal hai AB ‖ DC aur AD ‖ BC ke liye, isliye ∆ACD ≅ ∆CAB (ASA) - to AB = DC aur AD = BC (p57).</li>
+<li>(b) ka proof: BC ‖ AD aur AB transversal, to ∠A + ∠B = 180°. Isi tarah har adjacent jodi 180° - algebra se ∠A = ∠C aur ∠B = ∠D (p57).</li>
+<li>(c) ka proof: diagonals ka intersection E lo. (a) se ∆AED ≅ ∆CEB (ASA ya AAS), to EA = EC aur EB = ED - E dono diagonals ka midpoint hai (p58).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Converses - parallelogram test karne ke tarike</h3>
+    <ul>
+<li>Theorem ka converse hamesha sach nahin hota (jaise "x = y se x² = y²" ka ulta galat hai: 3 aur -3) - par yahan teeno converse sach hain (p58).</li>
+<li><b>Theorem 2 (converse of a):</b> opposite sides barabar hon to parallelogram. Proof: ∆ACD ≅ ∆CAB (SSS), corresponding angles barabar, transversal AC se AB ‖ DC aur AD ‖ BC (p58).</li>
+<li><b>Theorem 3 (converse of b):</b> opposite angles barabar hon to parallelogram. 360° = 2(∠A + ∠B) = 2(∠B + ∠C), to ∠A + ∠B = ∠B + ∠C = 180°, aur yeh consecutive interior angles hain - isliye BC ‖ AD aur AB ‖ DC (p58-59).</li>
+<li><b>Theorem 4 (converse of c):</b> diagonals ek doosre ko bisect karein to parallelogram. EA = EC, EB = ED se ∆AED ≅ ∆CEB (SAS), ∠DAE = ∠ECB se AD ‖ BC; isi tarah AB ‖ DC (p59).</li>
+<li><b>Theorem 5 (equal parallel sides test):</b> ek jodi opposite sides barabar aur parallel ho to parallelogram. Diagonals E par milti hain, ∆EAB ≅ ∆ECD (ASA) se diagonals bisect, phir Theorem 4 (p59).</li>
+<li>Proof ko ulta chalane ki trick ("backward retracing") yahan kaam karti hai - par har step ka justification dena zaroori hai (p58).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Midpoint Theorem aur uska converse</h3>
+    <ul>
+<li>Paper par triangle kaatkar midpoints jodo: chaar chhote triangle banate hain aur chaaron original ke congruent lagte hain (Fig. 12.12) (p61).</li>
+<li><b>Theorem 6 (Midpoint Theorem):</b> triangle ki do sides ke midpoints ko jodne wala segment teesri side ke parallel hota hai aur uski aadhi lambai ka hota hai (p63).</li>
+<li>Proof ka idea: P (AB ka midpoint) aur Q (AC ka midpoint) lo, C se BA ke parallel line l kheencho jo PQ ko R par mile. ∆APQ ≅ ∆CRQ (AAS: AQ = CQ, vertically opposite angle, alternate angle). To PQ = QR aur CR = AP = BP, isliye BCRP parallelogram (Theorem 5) - PQ ‖ BC aur PQ = BC/2 (p62-63).</li>
+<li>Yeh "magic" line kheenchna auxiliary construction hai - experience se aata hai, ghabraana nahin (p63).</li>
+<li><b>Theorem 7 (converse):</b> ek side ke midpoint se doosri side ke parallel kheenchi gayi line teesri side ko bisect karti hai (aur bacha segment parallel side ka aadha hota hai) (p64).</li>
+<li>Theorem 7 ka doosra (chhota) proof: AC ka midpoint M lo; Midpoint Theorem se PM ‖ BC; par P se BC ke parallel sirf ek hi line ja sakti hai, isliye line PM = line PQ aur M = Q (p64). Yani theorem se uske converse ko sabit kiya - kyunki "unique parallel line" wala naya point use hua.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Medians ka 2:1 rule aur Varignon</h3>
+    <ul>
+<li>Median = vertex ko opposite side ke midpoint se jodne wala segment. Teen medians hamesha ek hi point par milti hain (concurrent) (p65).</li>
+<li><b>Theorem 8 (Centroid Theorem):</b> teen medians ek common point par milti hain jo har median ko 2 : 1 mein baantta hai, lamba hissa vertex ki taraf. Us point ko centroid kehte hain (p66).</li>
+<li>Proof ka idea: CP aur BQ medians M par milti hain. CM ka midpoint Y aur BM ka midpoint X lo. Midpoint Theorem se PQ ‖ BC aur XY ‖ BC, aur PQ = XY = BC/2. To ∆MPQ ≅ ∆MYX (ASA), isliye MQ = MX = XB aur MP = MY = YC - yani CM : MP = 2 : 1 (p65-66).</li>
+<li>Teesri median AR ke liye wahi argument dohraao (N point), to BN : NQ = 2 : 1 bhi - aur ek segment ko diye ratio mein baantne wala point ek hi hota hai, isliye M = N (p66).</li>
+<li><b>Theorem 9 (Varignon):</b> kisi bhi quadrilateral ki chaar sides ke midpoints ek parallelogram banate hain (p67). Proof: ∆ABC aur ∆ADC mein Midpoint Theorem se PQ ‖ AC aur SR ‖ AC, to PQ ‖ SR; isi tarah QR ‖ PS (p67).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Kisi bhi 4-gon se plane tiling</h3>
+    <ul>
+<li>Shuru mein dekha: kisi bhi parallelogram se plane tile hota hai (grid ko "dhakka" do to bhi parallel lines parallel rehti hain) (p51-52).</li>
+<li>Aage: kisi bhi 4-gon se plane tile hota hai. Idea: chaar copies ko ek common point ke aas paas lagao taaki chaaron angles (1, 2, 3, 4) ek baar aayein - unka jod 360° hai (p70).</li>
+<li><b>Method 1:</b> do copies ek ke upar ek rakho, upar wali ko OM ke midpoint ke around 180° ghumao - wo neeche wali se perfectly mil jaati hai. Har nayi copy ke har edge par yahi dohraao (Fig. 12.29-12.30) (p71).</li>
+<li><b>Method 2:</b> har copy mein uska Varignon parallelogram banao - yeh ek grid banate hain. Us grid par 9 copies rakho, gaps mein apne aap 4 aur copies ban jaati hain (Fig. 12.31-12.32) (p72-73).</li>
+<li>Aperiodic tilings (jaise 2023 mein mile "hat" shape) quasicrystals samjhane mein kaam aaye; Dan Shechtman ko 2011 ka chemistry Nobel mila (p73-74).</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="note-sec">
+    <h3>1. चतुर्भुज की सटीक परिभाषा</h3>
+    <ul>
+<li>बोलचाल में चतुर्भुज = "चार सीधी भुजाओं वाली आकृति"। पर यह काफ़ी नहीं है - किताब तीन सवाल उठाती है (पृ. 51-53)।</li>
+<li>पहले त्रिभुज की तरह सोचो: A, B, C असंरेख हों तभी AB, BC, CA से त्रिभुज बनता है; वरना केवल एक रेखाखंड बचता है (चित्र 12.3) (पृ. 53)।</li>
+<li>चार बिंदु A, B, C, D लो। (क) NOPE और SILY से बचने के लिए कोई तीन शीर्ष संरेख न हों। (ख) BENT से बचने के लिए चारों बिंदु एक ही तल में हों (वरना असमतलीय चतुर्भुज)। (ग) CUTS (स्व-प्रतिच्छेदी) को बाहर रखने के लिए शीर्षों के अलावा हर बिंदु ठीक एक ही भुजा पर हो (पृ. 53)।</li>
+<li><b>परिभाषा 1:</b> एक तल में चार भिन्न बिंदुओं A, B, C, D के लिए, खंडों AB, BC, CD, DA के सारे बिंदु चतुर्भुज ABCD बनाते हैं यदि A, B, C, D के अलावा हर बिंदु इन चार खंडों में से ठीक एक पर हो (पृ. 53)।</li>
+<li>शब्दावली: शीर्ष A, B, C, D; भुजाएँ AB, BC, CD, DA; विकर्ण AC और BD। जिन दो भुजाओं का एक सिरा साझा हो वे संलग्न भुजाएँ, और एक शीर्ष पर संलग्न भुजाओं से बना कोण अंतःकोण कहलाता है (पृ. 54)।</li>
+<li>ABCD को BCDA, CDAB, DABC, DCBA, ADCB, BADC भी लिख सकते हैं - कोई और क्रम नहीं, क्योंकि उसमें भुजाएँ छूट जाती हैं (पृ. 54)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. उन्नतोदर और अवतल चतुर्भुज</h3>
+    <ul>
+<li>DART जैसे "गड्ढे" वाले चित्र को अवतल (non-convex) चतुर्भुज कहते हैं। सटीक जाँच: उन्नतोदर का अर्थ है सभी अंतःकोण 180° से कम; DART में शीर्ष D का कोण 180° से अधिक है (चित्र 12.4) (पृ. 54)।</li>
+<li>दूसरी जाँच: उन्नतोदर चतुर्भुज के विकर्ण एक-दूसरे को काटते हैं, अवतल के नहीं (चित्र 12.5) (पृ. 54)।</li>
+<li>स्व-प्रतिच्छेदी 4-भुजाएँ बेकार नहीं - 4-बार लिंकेज (मशीनों) में वे वास्तव में आती हैं, इसलिए अभियंताओं को इन्हें भी देखना पड़ता है (पृ. 55)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. समांतर चतुर्भुज के गुण (प्रमेय 1)</h3>
+    <ul>
+<li>समांतर चतुर्भुज = वह चतुर्भुज जिसकी सम्मुख भुजाएँ समांतर हों। समचतुर्भुज, आयत और वर्ग इसके विशेष रूप हैं (पृ. 56)।</li>
+<li><b>प्रमेय 1:</b> (क) सम्मुख भुजाएँ बराबर, (ख) सम्मुख कोण बराबर, (ग) विकर्ण एक-दूसरे को समद्विभाजित करते हैं (पृ. 56)।</li>
+<li>(क) का प्रमाण: ABCD में AC दोनों समांतर जोड़ों के लिए तिर्यक रेखा है, इसलिए ∆ACD ≅ ∆CAB (ASA) और AB = DC, AD = BC (पृ. 57)।</li>
+<li>(ख) का प्रमाण: BC ‖ AD और AB तिर्यक, तो ∠A + ∠B = 180°; इसी तरह हर संलग्न जोड़ा 180° - बीजगणित से ∠A = ∠C और ∠B = ∠D (पृ. 57)।</li>
+<li>(ग) का प्रमाण: विकर्णों का प्रतिच्छेद E लो। (क) से ∆AED ≅ ∆CEB (ASA या AAS), तो EA = EC और EB = ED - E दोनों विकर्णों का मध्यबिंदु है (पृ. 58)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. विलोम - समांतर चतुर्भुज की जाँच</h3>
+    <ul>
+<li>विलोम हमेशा सत्य नहीं होता (जैसे "x = y से x² = y²" का उल्टा ग़लत है: 3 और -3) - पर यहाँ तीनों विलोम सत्य हैं (पृ. 58)।</li>
+<li><b>प्रमेय 2 (क का विलोम):</b> सम्मुख भुजाएँ बराबर हों तो समांतर चतुर्भुज। प्रमाण: ∆ACD ≅ ∆CAB (SSS), संगत कोण बराबर, तिर्यक AC से AB ‖ DC और AD ‖ BC (पृ. 58)।</li>
+<li><b>प्रमेय 3 (ख का विलोम):</b> सम्मुख कोण बराबर हों तो समांतर चतुर्भुज। 360° = 2(∠A + ∠B) = 2(∠B + ∠C), इसलिए ∠A + ∠B = ∠B + ∠C = 180°, और ये तिर्यक के एक ही ओर के अंतःकोण हैं - अतः BC ‖ AD और AB ‖ DC (पृ. 58-59)।</li>
+<li><b>प्रमेय 4 (ग का विलोम):</b> विकर्ण एक-दूसरे को समद्विभाजित करें तो समांतर चतुर्भुज। EA = EC, EB = ED से ∆AED ≅ ∆CEB (SAS), ∠DAE = ∠ECB से AD ‖ BC; इसी तरह AB ‖ DC (पृ. 59)।</li>
+<li><b>प्रमेय 5 (बराबर और समांतर भुजा की जाँच):</b> सम्मुख भुजाओं का एक जोड़ा बराबर और समांतर हो तो समांतर चतुर्भुज। ∆EAB ≅ ∆ECD (ASA) से विकर्ण समद्विभाजित, फिर प्रमेय 4 (पृ. 59)।</li>
+<li>यहाँ "प्रमाण को उल्टा चलाने" की रणनीति काम करती है - पर उल्टी दिशा में हर चरण का औचित्य देना ज़रूरी है (पृ. 58)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. मध्यबिंदु प्रमेय और उसका विलोम</h3>
+    <ul>
+<li>काग़ज़ पर त्रिभुज काटकर मध्यबिंदु जोड़ो: चार छोटे त्रिभुज बनते हैं और चारों मूल के सर्वांगसम लगते हैं (चित्र 12.12) (पृ. 61)।</li>
+<li><b>प्रमेय 6 (मध्यबिंदु प्रमेय):</b> त्रिभुज की दो भुजाओं के मध्यबिंदुओं को जोड़ने वाला खंड तीसरी भुजा के समांतर और उसकी आधी लंबाई का होता है (पृ. 63)।</li>
+<li>प्रमाण का विचार: P (AB का मध्यबिंदु) और Q (AC का मध्यबिंदु) लो, C से BA के समांतर रेखा l खींचो जो PQ को R पर मिले। ∆APQ ≅ ∆CRQ (AAS: AQ = CQ, शीर्षाभिमुख कोण, एकांतर कोण)। तो PQ = QR और CR = AP = BP, इसलिए BCRP समांतर चतुर्भुज (प्रमेय 5) - PQ ‖ BC और PQ = BC/2 (पृ. 62-63)।</li>
+<li>यह "जादुई" रेखा सहायक रचना (auxiliary construction) है - अनुभव से आती है, घबराना नहीं (पृ. 63)।</li>
+<li><b>प्रमेय 7 (विलोम):</b> एक भुजा के मध्यबिंदु से दूसरी भुजा के समांतर खींची रेखा तीसरी भुजा को समद्विभाजित करती है (और बचा खंड समांतर भुजा का आधा होता है) (पृ. 64)।</li>
+<li>प्रमेय 7 का दूसरा (छोटा) प्रमाण: AC का मध्यबिंदु M लो; मध्यबिंदु प्रमेय से PM ‖ BC; पर P से BC के समांतर केवल एक ही रेखा जा सकती है, इसलिए रेखा PM = रेखा PQ और M = Q (पृ. 64)। यानी प्रमेय से उसका विलोम सिद्ध हुआ - क्योंकि "अद्वितीय समांतर रेखा" वाला नया तथ्य इस्तेमाल हुआ।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. माध्यिकाओं का 2:1 नियम और वरिग्नॉन</h3>
+    <ul>
+<li>माध्यिका = शीर्ष को सम्मुख भुजा के मध्यबिंदु से जोड़ने वाला खंड। तीनों माध्यिकाएँ सदा एक ही बिंदु से गुज़रती हैं (संगामी) (पृ. 65)।</li>
+<li><b>प्रमेय 8 (केंद्रक प्रमेय):</b> तीनों माध्यिकाएँ एक बिंदु पर मिलती हैं जो हर माध्यिका को 2 : 1 में बाँटता है, बड़ा भाग शीर्ष की ओर। उस बिंदु को केंद्रक (centroid) कहते हैं (पृ. 66)।</li>
+<li>प्रमाण का विचार: CP और BQ माध्यिकाएँ M पर मिलें; CM का मध्यबिंदु Y और BM का मध्यबिंदु X लो। ∆ABC और ∆MBC में मध्यबिंदु प्रमेय से PQ ‖ BC और XY ‖ BC, तथा PQ = XY = BC/2, इसलिए ∆MPQ ≅ ∆MYX (ASA) और MQ = MX = XB, MP = MY = YC - यानी CM : MP = 2 : 1 (पृ. 65-66)।</li>
+<li>तीसरी माध्यिका AR के लिए वही तर्क दोहराओ (बिंदु N), तो BN : NQ = 2 : 1 भी; और किसी खंड को दिए अनुपात में बाँटने वाला बिंदु एक ही होता है, इसलिए M = N (पृ. 66)।</li>
+<li><b>प्रमेय 9 (वरिग्नॉन):</b> किसी भी चतुर्भुज की चारों भुजाओं के मध्यबिंदु एक समांतर चतुर्भुज बनाते हैं (पृ. 67)। प्रमाण: ∆ABC और ∆ADC में मध्यबिंदु प्रमेय से PQ ‖ AC और SR ‖ AC, तो PQ ‖ SR; इसी तरह QR ‖ PS (पृ. 67)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. किसी भी 4-भुजा से तल की टाइलिंग</h3>
+    <ul>
+<li>शुरुआत में आसान बात: किसी भी समांतर चतुर्भुज से तल भरा जा सकता है - पिन किए ग्रिड को धक्का दो, दोनों समांतर रेखा-समूह समांतर रहते हैं (पृ. 51-52)।</li>
+<li>फिर चौंकाने वाली बात: किसी भी 4-भुजा से तल भरा जा सकता है। बीज विचार: चारों कोणों का योग 360° है, इसलिए चार प्रतियाँ एक बिंदु के चारों ओर बैठ सकती हैं (पृ. 70)।</li>
+<li><b>विधि 1:</b> दो प्रतियाँ एक के ऊपर एक रखो; ऊपर वाली को साझा भुजा OM के मध्यबिंदु के चारों ओर 180° घुमाओ - वह नीचे वाली से पूरी मिल जाती है। हर नई प्रति की हर भुजा पर यही दोहराओ (चित्र 12.29-12.30) (पृ. 71)।</li>
+<li><b>विधि 2:</b> हर प्रति में उसका वरिग्नॉन समांतर चतुर्भुज बनाओ - ये एक ग्रिड बनाते हैं। उस ग्रिड पर 9 प्रतियाँ रखो, खाली जगहों में अपने आप चार और प्रतियाँ बन जाती हैं (चित्र 12.31-12.32) (पृ. 72-73)।</li>
+<li>अनावर्ती (aperiodic) टाइलिंग, जैसे 2023 में मिली "हैट" आकृति, क्वासिक्रिस्टल समझाने में काम आईं; डैन शेख़्टमैन को 2011 का रसायन नोबेल मिला (पृ. 73-74)।</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="note-sec">
+    <h3>1. A precise definition of a quadrilateral</h3>
+    <ul>
+<li>Informally a quadrilateral is "a figure with four straight sides", but that is not enough - the chapter raises three problems with it (p51-53).</li>
+<li>Start from the triangle: for points A, B, C, the segments AB, BC, CA form a triangle only when the points are non-collinear; otherwise you just get a line segment (Fig. 12.3) (p53).</li>
+<li>For four points A, B, C, D: (a) no three vertices may be collinear, which rules out NOPE and SILY; (b) all four points must lie in one plane, which rules out BENT (a non-planar quadrilateral); (c) to exclude the self-intersecting CUTS, every point other than the vertices must lie on exactly one side (p53).</li>
+<li><b>Definition 1:</b> for four distinct points A, B, C, D in a plane, the points on segments AB, BC, CD, DA form quadrilateral ABCD if every point other than A, B, C, D lies on exactly one of these four segments (p53).</li>
+<li>Vocabulary: A, B, C, D are vertices; AB, BC, CD, DA are sides; AC and BD are diagonals. Sides with a common endpoint are adjacent, and the internal angle at a vertex is formed by its two adjacent sides (p54).</li>
+<li>ABCD can also be written BCDA, CDAB, DABC, DCBA, ADCB or BADC - no other order, because those jump between sides (p54).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Convex and non-convex quadrilaterals</h3>
+    <ul>
+<li>A figure with a dent, like DART, is called non-convex. The precise test: convex means every internal angle is less than 180°; at the dent vertex D of DART the angle is more than 180° (Fig. 12.4) (p54).</li>
+<li>Equivalent test: the diagonals of a convex quadrilateral intersect, those of a non-convex one do not (Fig. 12.5) (p54).</li>
+<li>Self-intersecting 4-gons are not idle curiosities - 4-bar linkages reach exactly such configurations, so engineers have to account for them (p55).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. Properties of a parallelogram (Theorem 1)</h3>
+    <ul>
+<li>A parallelogram is a quadrilateral whose opposite sides are parallel; rhombuses, rectangles and squares are special cases (p56).</li>
+<li><b>Theorem 1:</b> (a) opposite sides are equal, (b) opposite angles are equal, (c) the diagonals bisect each other (p56).</li>
+<li>Proof of (a): in parallelogram ABCD, AC is a transversal for both pairs of parallel sides, so ∆ACD ≅ ∆CAB by ASA and AB = DC, AD = BC (p57).</li>
+<li>Proof of (b): BC ‖ AD with AB a transversal gives ∠A + ∠B = 180°; the same holds for every adjacent pair, and algebra gives ∠A = ∠C and ∠B = ∠D (p57).</li>
+<li>Proof of (c): let E be the intersection of the diagonals. By (a), ∆AED ≅ ∆CEB (ASA or AAS), so EA = EC and EB = ED - E is the midpoint of both diagonals (p58).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Converses: tests for a parallelogram</h3>
+    <ul>
+<li>A converse is not automatic: "x = y implies x² = y²" cannot be reversed, since 3 and -3 both square to 9. Here, though, all three converses are true (p58).</li>
+<li><b>Theorem 2 (converse of a):</b> equal opposite sides give a parallelogram. Proof: ∆ACD ≅ ∆CAB by SSS, so corresponding angles are equal, and transversal AC gives AB ‖ DC and AD ‖ BC (p58).</li>
+<li><b>Theorem 3 (converse of b):</b> equal opposite angles give a parallelogram. Since 360° = 2(∠A + ∠B) = 2(∠B + ∠C), we get ∠A + ∠B = ∠B + ∠C = 180°, and these are interior angles on the same side of a transversal, so BC ‖ AD and AB ‖ DC (p58-59).</li>
+<li><b>Theorem 4 (converse of c):</b> diagonals that bisect each other give a parallelogram. EA = EC and EB = ED give ∆AED ≅ ∆CEB by SAS, so ∠DAE = ∠ECB and AD ‖ BC; similarly AB ‖ DC (p59).</li>
+<li><b>Theorem 5 (equal parallel sides test):</b> one pair of opposite sides equal and parallel gives a parallelogram. ∆EAB ≅ ∆ECD by ASA makes the diagonals bisect each other, then Theorem 4 applies (p59).</li>
+<li>The strategy on show is "backward retracing" - running the original proof in reverse - with every step justified on the way back (p58).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. The Midpoint Theorem and its converse</h3>
+    <ul>
+<li>Cut out a triangle, mark the midpoints and join them: you get four smaller triangles, and all four look congruent to the original (Fig. 12.12) (p61).</li>
+<li><b>Theorem 6 (Midpoint Theorem):</b> the segment joining the midpoints of two sides of a triangle is parallel to the third side and half its length (p63).</li>
+<li>Idea of the proof: with P the midpoint of AB and Q of AC, draw through C the line l parallel to BA, meeting line PQ at R. Then ∆APQ ≅ ∆CRQ by AAS (AQ = CQ, vertically opposite angles, alternate angles), so PQ = QR and CR = AP = BP; hence BCRP is a parallelogram by Theorem 5, giving PQ ‖ BC and PQ = BC/2 (p62-63).</li>
+<li>That auxiliary line looks like magic; the book says so and notes it is a standard trick learned with experience (p63).</li>
+<li><b>Theorem 7 (converse):</b> the line through the midpoint of one side parallel to another side bisects the third side, and the segment cut off is half the parallel side (p64).</li>
+<li>A shorter proof of Theorem 7: let M be the midpoint of AC; the Midpoint Theorem gives PM ‖ BC, and through P there is only one line parallel to BC, so line PM = line PQ and M = Q (p64). A theorem proved its own converse here, thanks to the uniqueness of the parallel line.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. The 2:1 rule for medians, and Varignon</h3>
+    <ul>
+<li>A median joins a vertex to the midpoint of the opposite side; the three medians always pass through one point - they are concurrent (p65).</li>
+<li><b>Theorem 8 (Centroid Theorem):</b> the three medians meet at a point that divides each of them in the ratio 2 : 1, the longer part towards the vertex. That point is the centroid (p66).</li>
+<li>Idea of the proof: let medians CP and BQ meet at M, and take Y the midpoint of CM and X the midpoint of BM. The Midpoint Theorem in ∆ABC and ∆MBC gives PQ ‖ BC and XY ‖ BC with PQ = XY = BC/2, so ∆MPQ ≅ ∆MYX by ASA and MQ = MX = XB, MP = MY = YC, i.e. CM : MP = 2 : 1 (p65-66).</li>
+<li>Repeating the argument for medians AR and BQ gives BN : NQ = 2 : 1 as well; since only one point divides BQ in a given ratio, M = N (p66).</li>
+<li><b>Theorem 9 (Varignon):</b> the midpoints of the four sides of any quadrilateral are the vertices of a parallelogram (p67). Proof: the Midpoint Theorem in ∆ABC and ∆ADC gives PQ ‖ AC and SR ‖ AC, so PQ ‖ SR; likewise QR ‖ PS (p67).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>7. Tiling the plane with any 4-gon</h3>
+    <ul>
+<li>The chapter opens with the easy case: any parallelogram tiles the plane - push a pinned grid sideways and the two families of parallels stay parallel (p51-52).</li>
+<li>Then the surprise: any 4-gon tiles the plane. The seed of the idea is that the four angles add to 360°, so four copies can sit around one point, each angle used once (p70).</li>
+<li><b>Method 1:</b> start with two copies, one directly above the other; rotate the top one by 180° about the midpoint of the shared edge OM and it matches the lower copy exactly. Repeat at every edge of every new copy (Fig. 12.29-12.30) (p71).</li>
+<li><b>Method 2:</b> draw the Varignon parallelogram inside every copy; these form a parallelogram grid. Place 9 copies on that grid and the gaps fill automatically with four more copies (Fig. 12.31-12.32) (p72-73).</li>
+<li>Aperiodic tilings, such as the "hat" found in 2023, turned out to describe quasicrystals; Dan Shechtman won the 2011 chemistry Nobel for discovering them (p73-74).</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Short Notes - Quick Revision" data-hi="Short Notes - Quick Revision" data-en="Short Notes - Quick Revision">Short Notes - Quick Revision</h2></div>
+<div class="lang-block" data-lang="hinglish">
+<div class="shorts-grid"><div class="shorts-card"><h4>Quadrilateral</h4><p>4 distinct points, koi teen collinear nahin, sab ek plane mein, aur har point theek ek side par (p53).</p></div><div class="shorts-card"><h4>Convex</h4><p>Saare internal angles 180° se kam; ya diagonals ek doosre ko kaatte hain (p54).</p></div><div class="shorts-card"><h4>Parallelogram (Thm 1)</h4><p>Opposite sides barabar, opposite angles barabar, diagonals bisect (p56).</p></div><div class="shorts-card"><h4>Chaar converse</h4><p>Equal opposite sides / equal opposite angles / bisecting diagonals / ek jodi equal+parallel - chaaron parallelogram dete hain (p58-59).</p></div><div class="shorts-card"><h4>Midpoint Theorem</h4><p>Do sides ke midpoints jodo: teesri side ke parallel, aadhi lambai (p63).</p></div><div class="shorts-card"><h4>Uska converse</h4><p>Midpoint se parallel line teesri side ko bisect karti hai (p64).</p></div><div class="shorts-card"><h4>Centroid</h4><p>Teen medians ek point par; wahan se har median 2 : 1 mein bantti hai, lamba hissa vertex ki taraf (p66).</p></div><div class="shorts-card"><h4>Varignon</h4><p>Kisi bhi 4-gon ki chaar sides ke midpoints ek parallelogram banate hain (p67).</p></div><div class="shorts-card"><h4>Tiling</h4><p>Koi bhi 4-gon plane tile karta hai - chaar angles ka jod 360° (p70-71).</p></div></div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="shorts-grid"><div class="shorts-card"><h4>चतुर्भुज</h4><p>4 भिन्न बिंदु, कोई तीन संरेख नहीं, सब एक तल में, और हर बिंदु ठीक एक भुजा पर (पृ. 53)।</p></div><div class="shorts-card"><h4>उन्नतोदर</h4><p>सभी अंतःकोण 180° से कम; या विकर्ण एक-दूसरे को काटते हैं (पृ. 54)।</p></div><div class="shorts-card"><h4>समांतर चतुर्भुज (प्रमेय 1)</h4><p>सम्मुख भुजाएँ बराबर, सम्मुख कोण बराबर, विकर्ण समद्विभाजित (पृ. 56)।</p></div><div class="shorts-card"><h4>चार विलोम</h4><p>बराबर सम्मुख भुजाएँ / बराबर सम्मुख कोण / समद्विभाजक विकर्ण / एक जोड़ा बराबर+समांतर - चारों समांतर चतुर्भुज देते हैं (पृ. 58-59)।</p></div><div class="shorts-card"><h4>मध्यबिंदु प्रमेय</h4><p>दो भुजाओं के मध्यबिंदु जोड़ो: तीसरी भुजा के समांतर, आधी लंबाई (पृ. 63)।</p></div><div class="shorts-card"><h4>उसका विलोम</h4><p>मध्यबिंदु से समांतर रेखा तीसरी भुजा को समद्विभाजित करती है (पृ. 64)।</p></div><div class="shorts-card"><h4>केंद्रक</h4><p>तीनों माध्यिकाएँ एक बिंदु पर; वहाँ से हर माध्यिका 2 : 1 में, बड़ा भाग शीर्ष की ओर (पृ. 66)।</p></div><div class="shorts-card"><h4>वरिग्नॉन</h4><p>किसी भी 4-भुजा की चारों भुजाओं के मध्यबिंदु समांतर चतुर्भुज बनाते हैं (पृ. 67)।</p></div><div class="shorts-card"><h4>टाइलिंग</h4><p>कोई भी 4-भुजा तल भर सकती है - चारों कोणों का योग 360° (पृ. 70-71)।</p></div></div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="shorts-grid"><div class="shorts-card"><h4>Quadrilateral</h4><p>4 distinct points, no three collinear, all in one plane, every point on exactly one side (p53).</p></div><div class="shorts-card"><h4>Convex</h4><p>All internal angles below 180°, equivalently the diagonals intersect (p54).</p></div><div class="shorts-card"><h4>Parallelogram (Thm 1)</h4><p>Opposite sides equal, opposite angles equal, diagonals bisect each other (p56).</p></div><div class="shorts-card"><h4>Four converses</h4><p>Equal opposite sides / equal opposite angles / bisecting diagonals / one equal-and-parallel pair - each forces a parallelogram (p58-59).</p></div><div class="shorts-card"><h4>Midpoint Theorem</h4><p>The segment joining two midpoints is parallel to the third side and half its length (p63).</p></div><div class="shorts-card"><h4>Its converse</h4><p>The line through a midpoint parallel to another side bisects the third side (p64).</p></div><div class="shorts-card"><h4>Centroid</h4><p>The three medians meet at one point and each is divided 2 : 1, longer part to the vertex (p66).</p></div><div class="shorts-card"><h4>Varignon</h4><p>The midpoints of any 4-gon's sides form a parallelogram (p67).</p></div><div class="shorts-card"><h4>Tiling</h4><p>Any 4-gon tiles the plane, because its four angles add to 360° (p70-71).</p></div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Exercise Sets 12.1 - 12.4: answers</h2><p>Sab answers Hinglish mein; jahan coordinates se check kiya gaya hai wahan likha hai.</p></div>
+<div class="note-sec">
+    <h3>Exercise Set 12.1 (p55-56)</h3>
+    <ul>
+<li><b>Q1(i)</b> AB ke adjacent sides: <b>AD aur BC</b> (A aur B par milti hain). AB ke opposite: <b>DC</b>.</li>
+<li><b>Q1(ii)</b> &ang;A ke adjacent angles: <b>&ang;B aur &ang;D</b>. Opposite: <b>&ang;C</b>.</li>
+<li><b>Q1(iii)</b> Opposite sides ki definition (vertices ke naam bina): "wo do bhujayein jinka koi common endpoint na ho (adjacent na hon)". Opposite angles: "wo do angles jinke vertices kisi ek hi bhujaa ke endpoints na hon" - yani vertices adjacent na hon.</li>
+<li><b>Q2</b> (starred) Internal angle at A ki precise definition: A par rays AB aur AD se bane do angles mein se wo wala jo <b>opposite vertex C ko apne andar</b> le (yani jisme quadrilateral ka baaki hissa ho). Convex mein yeh chhota angle hai; non-convex mein dent wale vertex par yeh 180&deg; se bada (reflex) angle hota hai. Isi liye "opposite vertex" ki zaroorat hai - sirf "chhota angle" kehne se non-convex mein galat angle chun liya jaayega.</li>
+<li><b>Q3</b> (i) AB &#8214; DC ho to ABCD <b>non-convex nahin</b> ho sakta - ek jodi opposite sides parallel hon to figure trapezium jaisa banta hai aur dent ke liye jagah hi nahin bachti (hamara reasoning). (ii) Sirf AB = CD (parallel nahin) ho to <b>haan, non-convex ho sakta hai</b>: A(0,0), B(6,0), C(3,8), D(3,2) mein AB = CD = 6, aur D par dent hai (coordinates se check kiya). (iii) &ang;A = &ang;C ho to bhi <b>haan</b>: A(0,0), B(6,0), C(2,4), D(3.5,1.1) lo - &ang;A = 17.45&deg; aur &ang;C = 17.65&deg; (lagbhag barabar), par &ang;D = 279.9&deg; reflex hai, yani D par dent - quadrilateral non-convex (coordinates se check kiya).</li>
+<li><b>Q4</b> Teen lines AB, BC, CA plane ko 7 regions mein baantti hain. Hamare coordinates se check kiya (A(0,0), B(4,0), C(0,4), quadrilateral ABCD): (a) <b>Triangle ke andar</b> D ho to ABCD <b>non-convex</b> (D dent ban jaata hai). (b) <b>Teen vertex-cones</b> (A, B, C ke saamne wale kshetra) mein D ho to bhi <b>non-convex</b>. (c) <b>Side AB ke paar</b> (AB ke opposite kshetra) aur <b>BC ke paar</b> wale kshetra mein D ho to ABCD <b>self-intersecting</b>. (d) <b>CA ke paar</b> wale kshetra mein D ho to ABCD <b>convex</b> rehta hai - kyunki D, A aur C ke beech hi baithta hai aur CD ya DA kisi side ko nahin kaatti. Dhyaan do: ABCD mein D, C aur A ke beech hota hai, isliye CA wala kshetra baaki do se alag bartav karta hai.</li>
+<li><b>Q5</b> <b>Nahin</b> - quadrilateral ek saath self-intersecting aur non-planar nahin ho sakta. Kyunki agar do non-adjacent sides ek doosre ko kaatten (ya do sides ka koi common point ho), to wo do lines ek plane banati hain, aur chaaron vertices usi plane mein aa jaate hain - yani figure planar hai. Isliye self-intersection ke liye planar hona zaroori hai.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 12.2 (p60)</h3>
+    <ul>
+<li><b>Q1(i)</b> <b>Sahi</b> - parallelogram ka ek angle 90&deg; ho to adjacent angle bhi 180&deg; &minus; 90&deg; = 90&deg;, isliye saare 90&deg; - rectangle.</li>
+<li><b>Q1(ii)</b> <b>Galat</b> - har rhombus ke diagonals perpendicular hote hain, isliye yeh condition kuch naya nahin batati. Square ke liye extra condition: diagonals barabar hon (ya ek angle 90&deg;).</li>
+<li><b>Q1(iii)</b> <b>Sahi</b> - parallelogram ke barabar diagonals ho to wo rectangle hai (diagonals ke do triangles congruent hote hain aur adjacent angles 90&deg; nikalte hain).</li>
+<li><b>Q2</b> Diagonals AC, &ang;A ko bisect kare: &ang;DAC = &ang;BAC. AD &#8214; BC aur AC transversal se &ang;DAC = &ang;BCA (alternate). AB &#8214; DC se &ang;BAC = &ang;DCA (alternate). To &ang;BCA = &ang;DCA - yani AC, &ang;C ko bhi bisect karta hai. Phir &Delta;ABC mein &ang;BAC = &ang;BCA, isliye BC = AB. Parallelogram ki adjacent sides barabar - <b>ABCD rhombus hai</b>.</li>
+<li><b>Q3(i)</b> <b>Haan</b> - agar dono diagonals saare angles ko bisect karein to chaar sides barabar nikal aati hain (har diagonal do congruent triangles banata hai), yani rhombus.</li>
+<li><b>Q3(ii)</b> <b>Haan</b> - diagonals ek doosre ko right angles par bisect karein to chaar triangles congruent (SAS) hote hain, chaar sides barabar - rhombus.</li>
+<li><b>Q3(iii)</b> <b>Nahin</b> - barabar diagonals wala samalamb (isosceles trapezium) bhi hota hai, jo rectangle nahin. Extra condition: <b>quadrilateral parallelogram ho</b> - tab haan, rectangle.</li>
+<li><b>Q4</b> Parallelogram mein adjacent angles ka jod 180&deg; hota hai, isliye har angle ke bisectors (do alag vertices ke) 90&deg; par milte hain - in char intersection points ke angles 90&deg; nikalte hain, isliye woh rectangle banate hain. <b>AB &ne; BC kyun:</b> agar AB = BC ho (rhombus) to charon bisectors ek hi point (diagonals ka intersection) se guzarte hain aur "rectangle" ek point mein simat jaata hai - isliye degenerate case hataane ke liye AB &ne; BC maana gaya.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 12.3 (p67-69)</h3>
+    <ul>
+<li><b>Q1(i)</b> P, Q, R midpoints of AB, AC, BC. Midpoint Theorem se: PQ = BC/2, QR = AB/2, PR = AC/2. To &Delta;PQR ki teeno sides a/2, b/2, c/2 hain (AB = c, BC = a, CA = b maan lo). Ab &Delta;QPA ki sides: QP = a/2, PA = c/2, AQ = b/2 - teeno barabar, isliye &Delta;PQR &cong; &Delta;QPA (SSS). Baaki do: <b>&Delta;PBR</b> (PB = c/2, BR = a/2, PR = b/2) aur <b>&Delta;QRC</b> (QC = b/2, CR = a/2, QR = c/2). Charon chhote triangles congruent.</li>
+<li><b>Q1(ii)</b> Haan - &Delta;PQR hi "medial triangle" hai aur usse original nikal aata hai: P, Q, R se teen lines kheencho - P se QR ke parallel, Q se PR ke parallel, R se PQ ke parallel. Ye teen lines jahan milti hain wahi A, B, C hain (yani P, Q, R original ke midpoints ban jaate hain). Kyunki har line apne vertex se guzarti hai aur midpoint se hokar jaati hai, P phir AB ka midpoint hai - isliye construction unique hai.</li>
+<li><b>Q2</b> M, N midpoints of AB, AC; D, BC par koi point. Midpoint Theorem se MN &#8214; BC, yani MN &#8214; BD. &Delta;ABD mein M, AB ka midpoint hai aur MN, BD ke parallel - <b>converse of Midpoint Theorem</b> se MN, AD ko bisect karta hai. Bas.</li>
+<li><b>Q3</b> AB &#8214; DC, AB &ne; CD, G aur H midpoints of AC aur BD. AD ka midpoint M lo. &Delta;ABD mein H (BD ka midpoint) aur M (AD ka midpoint) - Midpoint Theorem se HM &#8214; AB. &Delta;ADC mein M (AD) aur G (AC) - MG &#8214; DC, aur DC &#8214; AB, to MG &#8214; AB. M se AB ke parallel sirf ek line ja sakti hai, isliye H, M, G ek hi line par hain - yani <b>GH &#8214; AB</b>. <b>AB &ne; CD kyun:</b> agar AB = CD ho (parallelogram) to diagonals ek doosre ko bisect karte hain, yani G = H - tab GH ek point hai, line nahin.</li>
+<li><b>Q4(i)</b> PQRS Varignon parallelogram hai (Theorem 9), aur parallelogram ke diagonals ek doosre ko bisect karte hain - isliye PR aur QS ek doosre ko bisect karte hain.</li>
+<li><b>Q4(ii)</b> Vectors se saaf ho jaata hai: P = (A+B)/2, R = (C+D)/2, to PR &#8733; (C &minus; A) + (D &minus; B) = AC + BD; aur Q = (B+C)/2, S = (D+A)/2, to QS &#8733; (D &minus; B) &minus; (C &minus; A) = BD &minus; AC. In dono ka dot product = |BD|&sup2; &minus; |AC|&sup2;. To AC = BD ho to PR &#8869; QS. <b>Converse bhi sach hai</b>: PR &#8869; QS ho to wahi dot product 0 hai, yani |AC| = |BD|.</li>
+<li><b>Q5(i)</b> Sirf PQRS se ABCD dobara banane ka tarika: koi bhi point A&prime; chuno, phir <b>B&prime; = P ka A&prime; ke baare mein reflection</b> (yani B&prime; = 2P &minus; A&prime;), C&prime; = 2Q &minus; B&prime;, D&prime; = 2R &minus; C&prime;. Aakhir mein 2S &minus; D&prime; apne aap A&prime; ke barabar aa jaata hai, kyunki S &minus; R + Q &minus; P = 0 (PQRS parallelogram hai) - isliye figure band ho jaata hai aur A&prime;, P, B&prime; ek line par hote hain.</li>
+<li><b>Q5(ii)</b> Yeh copy congruent hai kyunki har step ek aadha ghumaav (half-turn) hai, jo lambaiyan aur angles nahin badalta; sides A&prime;B&prime; = 2PB&prime;... iske bajaye seedha: &Delta;SDR &cong; &Delta;SD&prime;R (S, R fixed, SD = SD&prime;, DR = D&prime;R) - isliye S, A&prime;, D&prime; collinear hain aur A&prime;D&prime; = AD. Isi tarah baaki vertices par; teeno side-lambaiyan aur angles same, to ABCD &cong; A&prime;B&prime;C&prime;D&prime;.</li>
+<li><b>Q5(iii)</b> PQRS square ho to uske diagonals barabar aur perpendicular hote hain: PR &#8869; QS aur |PR| = |QS|. Upar wale relations se PR &#8869; QS &hArr; |AC| = |BD|, aur |PR| = |QS| &hArr; |AC + BD| = |BD &minus; AC| &hArr; AC &middot; BD = 0 &hArr; AC &#8869; BD. To square &rArr; AC &#8869; BD aur barabar; <b>converse bhi sach</b> (wahi do identities ulti direction mein).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 12.4 (p74-75)</h3>
+    <ul>
+<li><b>Q1</b> Regular pentagon ka har internal angle (5 &minus; 2) &times; 180&deg; / 5 = <b>108&deg;</b> hota hai. Kisi bhi vertex par tiling ke liye kuch copies ke angles ka jod theek 360&deg; hona chahiye. Par 108 ka koi bhi multiple 360 nahin hota (108 &times; 3 = 324, 108 &times; 4 = 432) - yani na 3 se poora bharta hai na 4 se; gap ya overlap bach hi jaata hai. Isliye regular pentagon se plane tile nahin hota.</li>
+<li><b>Q2</b> Non-convex DART bhi tile hota hai - dono methods chalte hain, kyunki dono ki jaanch sirf do cheezon par tiki hai: (a) chaar angles ka jod 360&deg; (jo har 4-gon mein hota hai, convex ho ya non-convex), aur (b) har edge ka apne jode ke saath poora milna (180&deg; rotation ya Varignon grid se). <b>Method 1</b> zyada aasan lagta hai: DART ki ek copy lo, uske kisi edge ke midpoint ke around 180&deg; ghuma kar doosri copy lagao (wo edge perfectly match karegi), aur har nayi copy ke har edge par dohraao. Non-convex hone se sirf yeh hota hai ki copies "dent mein dent" daal kar baithti hain - coverage aur overlap par koi asar nahin.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Practice - all 24 end-of-chapter questions</h2><p>Pehle khud socho, phir answer dekho. Answers hamare hain, official answer key nahin.</p></div>
+  <div>
+    <div class="jee-q"><span class="qn">Q1</span> Parallelogram ki kisi property se dikhao ki kisi bhi triangle se plane tile hota hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Triangle ABC ki do copies lo. Ek copy ko kisi side ke midpoint ke around 180&deg; ghuma kar doosri ke saath jodo - dono milkar ek <b>parallelogram</b> ban jaate hain (opposite sides barabar aur parallel). Ab parallelograms se plane tile karna aasan hai (chapter ki shuruaat wala grid). Isliye har parallelogram do triangles ka jod hai - <b>triangle se bhi plane tile hota hai</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q2</span> Ruled paper par ek segment khincha hai, horizontal lines barabar doori par hain. Us segment ka midpoint kaise mark karoge?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Barabar doori par khinchi parallel lines kisi bhi transversal ko <b>barabar hisson</b> mein kaatti hain (intercept theorem; n = 2 wala case hi Midpoint Theorem hai). To segment jin ruled lines ko kaatta hai, unke crossing points segment ko barabar tukdon mein baant dete hain. Ab gino: agar tukde even hain to beech ka crossing point hi midpoint hai; agar odd hain to beech ke tukde ka aadha - dono taraf barabar ginti karke mark kar do. Koi naapne ki zaroorat nahin.</p></details></div>
+    <div class="jee-q"><span class="qn">Q3</span> Self-intersecting quadrilateral ABCD mein AB aur CD, E par milte hain. Dikhao ki &ang;A + &ang;B + &ang;C + &ang;D &lt; 360&deg;. Kya aisa ABCD bana sakte ho jisme yeh jod 2&deg; ho?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>E, AB par hai isliye ray AE = ray AB, to &Delta;AED mein &ang;EAD = &ang;A; aur E, CD par hai isliye &ang;EDA = &ang;D. To <b>&ang;A + &ang;D = 180&deg; &minus; &ang;AED</b>. Isi tarah &Delta;BEC mein <b>&ang;B + &ang;C = 180&deg; &minus; &ang;BEC</b>. Dono jodo: &ang;A + &ang;B + &ang;C + &ang;D = 360&deg; &minus; (&ang;AED + &ang;BEC). Aur &ang;AED, &ang;BEC shirshabhimukh (vertically opposite) hain aur dono dhanatmak - isliye jod <b>360&deg; se kam</b>. <b>2&deg; banana:</b> haan - &ang;AED ko 179&deg; ke bahut paas rakho, to &ang;AED + &ang;BEC = 358&deg; aur jod 2&deg; ke barabar ho jaata hai (E par do lines ko lagbhag seedha rakho).</p></details></div>
+    <div class="jee-q"><span class="qn">Q4</span> Parallelogram ABCD ke diagonal BD par P aur Q aise hain ki DP = BQ. Dikhao ki APCQ parallelogram hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>AC aur BD ek doosre ko O par bisect karte hain (Theorem 1c), to OA = OC aur OB = OD. Ab P aur Q, BD par hain aur DP = BQ, isliye OP = OD &minus; DP aur OQ = OB &minus; BQ barabar hain (dono taraf same ghataya). Yani quadrilateral APCQ ke diagonals AC aur PQ ek doosre ko O par bisect karte hain - <b>Theorem 4 se APCQ parallelogram hai</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q5</span> Right-triangle cutout ko aise moda gaya ki A, B par aa jaaye (Fig. 12.35). Dikhao ki crease line se AB ka bhi midpoint milta hai aur AC ka bhi.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>A ke B par aane ka matlab: crease, AB ka <b>perpendicular bisector</b> hai - to wahan AB ka midpoint mil gaya. Ab B par right angle hai (Fig. 12.35 mein AB &#8869; BC), isliye crease (jo AB ke lambavat hai) <b>BC ke parallel</b> hai. AB ke midpoint se BC ke parallel jaane wali line, converse of Midpoint Theorem se, AC ko bisect karti hai - to crease jahan AC ko kaatti hai, wahi AC ka midpoint hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q6</span> Medians AP, BQ, CR ek point M par milti hain; medians par kaatne se 6 tukde bante hain. (i) In 6 tukdon ko 3 congruent triangles mein jodo - dikhao ki triangle banta hai aur uski sides kya hain. (ii) Wahi kriya teeno par dohraao: 9 triangles ki sides AB/3, BC/3, AC/3 aati hain. (iii) Kya triangle ko kaat kar 2 congruent triangles mein joda ja sakta hai?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) &Delta;MPB aur &Delta;MPC ko PB = PC par jodo (P ko P se, B ko C se milao). B, P, C ek line par hain, isliye &ang;MPB + &ang;MPC = 180&deg; - chipakne ke baad M, P, M ek hi line par aa jaate hain, yani <b>ek triangle</b> banta hai. Uski sides: MM = 2MP, BM aur CM. M centroid hai, isliye MP = m<sub>a</sub>/3, BM = 2m<sub>b</sub>/3, CM = 2m<sub>c</sub>/3 (m<sub>a</sub>, m<sub>b</sub>, m<sub>c</sub> = teen medians). To sides = <b>2m<sub>a</sub>/3, 2m<sub>b</sub>/3, 2m<sub>c</sub>/3</b> - aur teeno assembled triangles congruent.<br>(ii) Isi kriya ko sides 2m<sub>a</sub>/3, 2m<sub>b</sub>/3, 2m<sub>c</sub>/3 wale triangle par dohraao: naye 9 triangles ki sides <b>a/3, b/3, c/3</b> aati hain (hamari jaanch: 3-4-5 triangle par medians 4.272, 3.606, 2.5, assembled sides 2.848, 2.404, 1.667, unke medians 1.5, 2.0, 2.5, aur unke assembled sides 1.0, 1.333, 1.667 - theek a/3, b/3, c/3). Yahi Sallows ka 2014 ka result hai.<br>(iii) Haan: median AP kheencho, phir &Delta;APB ki median (P se AB ke midpoint tak) - inse triangle do congruent triangles mein kat jaata hai (medians ka 2:1 rule istemal hota hai).</p></details></div>
+    <div class="jee-q"><span class="qn">Q7</span> Trapezium ABCD (AB &#8214; DC) mein E, AD ka midpoint hai aur E se jaane wali line BC ko F par milti hai. (i) Agar EF &#8214; AB ho to dikhao F, BC ka midpoint hai aur EF = (AB + CD)/2. (ii) Agar F, BC ka midpoint ho to dikhao EF &#8214; AB.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Diagonal AC lo, maan lo EF usse G par milta hai. &Delta;ADC mein E, AD ka midpoint hai aur EG &#8214; DC, to G, AC ka midpoint hai aur EG = CD/2. &Delta;CAB mein G, AC ka midpoint hai aur GF &#8214; AB, to F, BC ka midpoint hai aur GF = AB/2. Isliye <b>EF = EG + GF = (CD + AB)/2</b>.<br>(ii) BD ka midpoint M lo. &Delta;ABD mein E (AD ka mid) aur M (BD ka mid) - Midpoint Theorem se EM &#8214; AB aur EM = AB/2. &Delta;BCD mein M (BD ka mid) aur F (BC ka mid) - MF &#8214; DC, aur DC &#8214; AB, to MF &#8214; AB. M se AB ke parallel ek hi line hai, isliye E, M, F ek line par hain - <b>EF &#8214; AB</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q8</span> Parallelogram ABCD ke diagonals O par milte hain. O se jaane wali line AB ko P par aur CD ko Q par milti hai. Dikhao ki O, PQ ka midpoint hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>&Delta;AOP aur &Delta;COQ mein: OA = OC (diagonals bisect karte hain), &ang;AOP = &ang;COQ (shirshabhimukh), aur &ang;OAP = &ang;OCQ (AB &#8214; CD, AC transversal, ekantar). To dono triangles <b>ASA se congruent</b> - isliye <b>OP = OQ</b>, yani O, PQ ka midpoint hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q9</span> Trapezium ABCD mein AD = 3 cm aur BC = 5 cm parallel hain; E, F non-parallel sides ke midpoints hain. AEFD aur EBCF ke areas ka ratio?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>EF midline hai, isliye EF = (3 + 5)/2 = <b>4 cm</b>, aur dono pattis ki unchai barabar (h/2). Area AEFD = (3 + 4)/2 &times; h/2, area EBCF = (4 + 5)/2 &times; h/2. Ratio = 7 : 9, yani <b>7 : 9</b> (dono ka h/2 cancel ho jaata hai).</p></details></div>
+    <div class="jee-q"><span class="qn">Q10</span> Chaar points A, B, C, D (koi teen collinear nahin). (i) Kitne alag quadrilaterals banate hain (self-intersecting/non-convex bhi gin kar)? (ii) Unme se kitne self-intersecting aur kitne convex hain?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Chaar points ko ghuma-phira kar jo alag cyclic orders bante hain wahi alag quadrilaterals hain: ABCD, ABDC, ACBD - yani <b>3</b>.<br>(ii) Yeh points ki position par depend karta hai. Agar chaaron ek convex position mein hain (koi ek doosre ke triangle ke andar nahin), to un 3 mein <b>1 convex aur 2 self-intersecting</b> hote hain. Agar ek point baaki teen ke triangle ke andar hai, to teeno <b>non-convex</b> hote hain aur koi self-intersecting nahin.</p></details></div>
+    <div class="jee-q"><span class="qn">Q11</span> &Delta;ABC mein P, AB par hai aur P se BC ke parallel line AC ko Q par milti hai; AP = 1, AQ = &radic;5. (i) PB = 2 ho to QC? (ii) PB = 1/3 ho to QC? (iii) PB = 2/3 ho to QC? (iv) Dikhao: agar AP/PB rational ho to AP/PB = AQ/QC.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>PQ &#8214; BC hone se AP/PB = AQ/QC (aage Grade 10 mein aayega; yahan chhote hisson mein baant kar Midpoint Theorem se sabit hota hai).<br>(i) AP/PB = 1/2, to QC = 2 &times; AQ = <b>2&radic;5 &asymp; 4.47</b>.<br>(ii) AP/PB = 3, to QC = AQ/3 = <b>&radic;5/3 &asymp; 0.75</b>.<br>(iii) AP/PB = 3/2, to QC = 2AQ/3 = <b>2&radic;5/3 &asymp; 1.49</b>.<br>(iv) AP/PB = m/n (m, n natural) lo. AP ko m barabar hisson mein aur PB ko n barabar hisson mein baanto - ab AB par m + n barabar hisse hain. Har division point se BC ke parallel lines kheencho; woh AC ko bhi m + n barabar hisson mein baantengi (Midpoint Theorem, baar baar lagaya). AQ mein m hisse, QC mein n hisse - isliye <b>AQ/QC = m/n = AP/PB</b>.</p></details></div>
+    <div class="jee-q"><span class="qn">Q12</span> Parallelogram ABCD mein M, N, AB aur CD ke midpoints hain. (i) Dikhao ki DM aur BN, AC ko teen barabar hisson mein baantte hain. (ii) Isi se kisi bhi segment PQ ko trisect karne ka tarika batao, aur do aur tarike bhi.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) MB &#8214; DN aur MB = DN (AB = CD ke aadhe), isliye MBND parallelogram hai - yani DM &#8214; BN. Maan lo DM, AC ko X par aur BN, AC ko Y par milta hai. &Delta;ABY mein M, AB ka midpoint hai aur MX &#8214; BY, to converse of Midpoint Theorem se <b>X, AY ka midpoint</b> - yani AX = XY. Isi tarah &Delta;CDX mein N, CD ka midpoint hai aur NY &#8214; DX, to <b>Y, CX ka midpoint</b> - XY = YC. Isliye AX = XY = YC.<br>(ii) <b>Tarika 1:</b> PQ ko parallelogram ka diagonal banao (A = P, C = Q), AB aur CD ke midpoints M, N mark karo, DM aur BN kheencho - AC par trisection points mil jaate hain. <b>Tarika 2:</b> P se ek ray kheencho, uspar compass se 3 barabar hisse kaato; teesre point ko Q se milao aur baaki do points se us line ke parallel kheencho - PQ teen barabar hisson mein bat jaata hai. <b>Tarika 3:</b> PQ ko kisi triangle ki median banao; centroid us median ko 2 : 1 par baantta hai - wahan se ek trisection point mil gaya, aur P se centroid tak ke hisse ka midpoint doosra.</p></details></div>
+    <div class="jee-q"><span class="qn">Q13</span> Theorem 9 (midpoints se bana 4-gon parallelogram) non-convex 4-gon ke liye sach hai? Self-intersecting ke liye? (i) Aisa kyun hai? (ii) Ek khaas case mein Varignon parallelogram ek hi segment ban jaata hai - kab? (iii) Kya non-planar 4-gon par bhi tark chalta hai?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Haan - <b>non-convex aur self-intersecting dono</b> ke liye sach hai, kyunki proof mein sirf triangles ABC aur ADC (aur BCD, BAD) par Midpoint Theorem lagta hai, aur woh har triangle ke liye chalta hai; convexity kahin use nahin hoti. (i) Yahi wajah hai. (ii) Varignon parallelogram ek <b>segment</b> tab ban jaata hai jab uske dono side-directions ek hi line par aa jaayein, yani jab <b>diagonals AC aur BD parallel</b> hon (aisa self-intersecting 4-gon mein hota hai, jaise A(0,0), B(0,1), C(4,0), D(4,1)) - tab chaaron midpoints ek hi line par hote hain. (iii) Haan - non-planar 4-gon mein bhi har triangle planar hota hai, isliye wahi tark chalta hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q14</span> ABCD ki sides AB, BC, CD, DA par P, Q, R, S aise hain ki PQRS parallelogram hai. Kya P, Q, R, S midpoints hone hi chahiye?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p><b>Nahin.</b> Udaharan: unit square ABCD (A(0,0), B(1,0), C(1,1), D(0,1)) aur koi bhi t le kar P = (t, 0), Q = (1, t), R = (1&minus;t, 1), S = (0, 1&minus;t). Tab PQ = (1&minus;t, t) aur SR = (1&minus;t, t) - barabar aur parallel, isliye PQRS parallelogram hai. Par t = 1/4 lo to chaaron midpoints nahin hain (midpoint t = 1/2 par milta hai). To Theorem 9 ka converse galat hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q15</span> (i) Midpoint Theorem ka proof poora karo: PQ ko Q se aage S tak badhao (kitna?), aur dikhao &Delta;APQ &cong; &Delta;CSQ. (ii) Isi tarah Theorem 7 (converse) ka proof do.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) <b>QS = PQ</b> tak badhao (yani Q, PS ka midpoint ho). &Delta;APQ aur &Delta;CSQ mein: AQ = CQ (Q midpoint), &ang;AQP = &ang;CQS (shirshabhimukh), PQ = QS (rachana se) - <b>SAS</b>. Isliye AP = CS aur &ang;APQ = &ang;CSQ, to AP &#8214; CS. B, P, A ek line par hain, isliye BP &#8214; CS aur BP = AP = CS - <b>Theorem 5 se BCSP parallelogram</b>. To PS &#8214; BC aur PS = BC; Q, PS ka midpoint hai, isliye PQ &#8214; BC aur PQ = BC/2.<br>(ii) Theorem 7 mein: P, AB ka midpoint hai, PQ &#8214; BC, aur Q, AC par hai. PQ ko Q se aage S tak QS = PQ badhao. Pehle ki tarah &Delta;APQ &cong; &Delta;CSQ (AQ = QC nahin pata, par &ang;AQP = &ang;CQS aur &ang;PAQ = &ang;QCS (AP &#8214; CS) aur PQ = QS - AAS), isliye AP = CS. To AP &#8214; CS aur AP = CS - APCS parallelogram - uske diagonals AC aur PS ek doosre ko bisect karte hain, isliye <b>Q, AC ka midpoint</b> hai, aur PQ = BC/2 bhi.</p></details></div>
+    <div class="jee-q"><span class="qn">Q16</span> Grade 8 mein sikhi rhombus/rectangle/square ki properties ke converse banao aur batao kaunse sach hain.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Kuch zaroori jode: (a) "saare angles 90&deg;" &rarr; rectangle: <b>sach</b> (definition). (b) "saari sides barabar" &rarr; rhombus: <b>sach</b>. (c) "diagonals barabar aur ek doosre ko bisect karein" &rarr; rectangle: <b>sach</b>. (d) "diagonals ek doosre ko right angles par bisect karein" &rarr; rhombus: <b>sach</b>. (e) "diagonals lambavat hain" &rarr; rhombus: <b>galat</b> (patang/kite mein bhi hote hain). (f) "diagonals barabar hain" &rarr; rectangle: <b>galat</b> (samalamb/isosceles trapezium bhi barabar diagonals rakhta hai). (g) "diagonals angles bisect karte hain" &rarr; rhombus: <b>sach</b>. (h) "diagonals barabar + lambavat" &rarr; square: <b>sach</b> (pehle se parallelogram hona chahiye). Yahi pattern: diagonals ke gun se aage badhne par "parallelogram" wali condition alag se maangni padti hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q17</span> Dikhao ki non-planar quadrilateral ke angles ka jod hamesha 360&deg; se kam hota hai. Aisa ABCD bana sakte ho jiska jod 2&deg; ho?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Diagonal AC ko <b>hinge</b> maano: &Delta;ABC aur &Delta;ADC do alag planes mein hain aur AC ke around ghoom sakte hain. Jab dono ek hi plane mein hote hain tab jod 360&deg; hota hai. Fold karte hi B aur D ek doosre ke plane se hat jaate hain: &ang;A (= &ang;BAC + &ang;CAD) aur &ang;C (= &ang;BCA + &ang;ACD) chhote ho jaate hain, jabki &ang;B aur &ang;D wahi rehte hain. Isliye jod <b>360&deg; se kam</b>. <b>2&deg; banana:</b> haan - &ang;B = &ang;D = 1&deg; wale do triangles lo aur AC ke around lagbhag poora fold kar do, to &ang;A + &ang;C lagbhag 0 ho jaate hain aur jod 2&deg; ke kareeb pahunch jaata hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q18</span> Chaar-bhujaa tiling ka teesra tarika: diagonal ke along shift (Fig. 12.42). (i) Chaar parallelograms se dikhao ki SOME aur S&prime;O&prime;M&prime;E&prime; bilkul match karte hain. (ii) Diagonal ke dono taraf yeh kriya dohra kar 9 copies ka grid banao.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) SOME ki ek copy lo aur use diagonal EO ke along shift karo jab tak EO, E&prime;O&prime; par na aa jaaye (O = E&prime; par). Shift vector EO hai. Chaar parallelograms isliye bante hain kyunki shift ke baad har side ka apna jod parallel aur barabar hai (translation side-lambaiyan aur angles nahin badalta) - isliye SO, OM, ME, ES ke jode S&prime;O&prime;, O&prime;M&prime;, M&prime;E&prime;, E&prime;S&prime; se milte hain aur copy exactly baith jaati hai. (ii) Har diagonal par dono dishaon mein yahi shift dohraao: pehle 4 nayi copies, phir unme se har ek par kriya dohra kar 4 aur - 3 &times; 3 ka grid ban jaata hai, aur khali jagahon mein bhi wahi 4-gon bharta hai (kyunki wahan bhi chaar angles 360&deg; par milte hain).</p></details></div>
+    <div class="jee-q"><span class="qn">Q19</span> (i) Diye a, b, c ke liye triangle kab banta hai? (ii) 4-gon ki teen sides 2, 5, 11 hain - chhoti side 100, 10 ya 1 ho sakti hai? (iii) a, b, c, d ke liye 4-gon kab banta hai?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Jab koi bhi do jod teesre se bade hon; a &le; b &le; c ke liye yahi condition <b>a + b &gt; c</b> hai. (ii) 4-gon ke liye <b>sabse badi side baaki teen ke jod se chhoti</b> honi chahiye. Teeno di gayi 2, 5, 11 ke saath: x &le; 11 ho to 11 &lt; 2 + 5 + x &rArr; x &gt; 4; x &gt; 11 ho to x &lt; 18. To <b>4 &lt; x &lt; 18</b>. Isliye 100: <b>nahin</b>; 10: <b>haan</b>; 1: <b>nahin</b>. (iii) a, b, c, d mein sabse badi side baaki teen ke jod se chhoti honi chahiye - yahi ek condition kaafi hai (aur zaroori).</p></details></div>
+    <div class="jee-q"><span class="qn">Q20</span> (i) n-gon ka diagonal kya hai, aur kitne hote hain? n = 3 se 8 tak table banao. (ii) Formula banao aur sabit karo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Diagonal = do <b>non-adjacent</b> vertices ko jodne wala segment. Table: n = 3: <b>0</b>; 4: <b>2</b>; 5: <b>5</b>; 6: <b>9</b>; 7: <b>14</b>; 8: <b>20</b>. (ii) Har vertex khud se aur apne do padosi vertices se diagonal nahin bana sakta, isliye har vertex se n &minus; 3 diagonals nikalte hain - total n(n &minus; 3), par har diagonal do baar gina jaata hai (dono sire se). Formula: <b>n(n &minus; 3)/2</b>. Ek side badhane par (n &minus; 1) nayi diagonals judti hain, jo formula se bhi match karta hai.</p></details></div>
+    <div class="jee-q"><span class="qn">Q21</span> n-gon ke angles ka jod kya hai? Agle kuch maan nikaalo, formula banao aur sabit karo.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>n = 3: 180&deg;, 4: 360&deg;, 5: <b>540&deg;</b>, 6: <b>720&deg;</b>, 7: <b>900&deg;</b>. Formula: <b>(n &minus; 2) &times; 180&deg;</b>. Proof: ek vertex se saare diagonals kheencho - n-gon, (n &minus; 2) triangles mein bat jaata hai, aur har triangle ke angles ka jod 180&deg; hai. (Yeh triangulation planar, non-self-intersecting n-gon ke liye chalti hai.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q22</span> Midpoint Theorem ke kai converse bante hain. (i) "PQ &#8214; BC aur PQ = BC/2 ho to P, Q midpoints hain" - sabit karo. (ii) Theorem 7 ko chaar named conditions mein likho. (iii) Bacha hua combination - (P MID) aur (HALF) - kya (Q MID) ya (PRLL) deta hai?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) PQ ko Q se aage S tak QS = PQ badhao, to PS = BC aur PS &#8214; BC - isliye BCSP parallelogram aur CS = BP, CS &#8214; AB. Ab &Delta;APQ aur &Delta;CSQ mein &ang;PAQ = &ang;QCS (ekantar, AP &#8214; CS), &ang;AQP = &ang;CQS (shirshabhimukh), aur PQ = QS - to dono <b>similar (AA)</b> hain ratio 1 : 1 se, yani AQ = QC aur AP = CS = BP. Isliye P aur Q dono midpoints.<br>(ii) Theorem 7: "(P MID) aur (PRLL) &rArr; (Q MID) aur (HALF)".<br>(iii) <b>Nahin</b> - (P MID) aur (HALF) se (Q MID)/(PRLL) nahin nikalte. P se BC/2 ki doori par AC ko kaatne wale do points ho sakte hain (circle aur line ke do intersection), unme se sirf ek midpoint hota hai; doosre par PQ &#8214; BC bhi nahin hoga. Isliye yeh combination kaafi nahin.</p></details></div>
+    <div class="jee-q"><span class="qn">Q23</span> Teenon tiling methods se plane poora bharta hai (na gap, na overlap) - tark se dikhao.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Pehle tay karo ki sabit karna kya hai: (a) har nayi copy pichhli copies se sirf poore kinaron par milti hai (overlap nahin), (b) koi bhi bindu chhoot nahin jaata, aur (c) procedure ek hi niyam se dohraya jaata hai. <b>Method 1:</b> 180&deg; rotation ek isometry hai, isliye nayi copy sājhi edge par bilkul baithti hai; kriya do independent translations se dohrai jaati hai, to copies ek lattice banati hain jo plane ko bina gap bharta hai. <b>Method 2:</b> Varignon parallelogramon ka grid pehle se plane bharta hai; har grid cell mein ek copy rakhi jaati hai aur bachi jagah chaar angles ke 360&deg; par milne se apne aap bhar jaati hai - grid ki periodicity se yeh har cell mein dohrata hai. <b>Method 3:</b> shift (translation) se copies ek patti mein bina gap bharte hain; patti ko dohra kar plane bharta hai. Poora rigorous proof lamba hai (book khud kehti hai ki ise khud karne ki koshish karo) - par yahi teen baatein dikhani hoti hain.</p></details></div>
+    <div class="jee-q"><span class="qn">Q24</span> Square ka kitna hissa shaded hai (Fig. 12.43)?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p><b>1/5.</b> Figure mein har side chaar barabar hisson mein banti hai (tick marks 1/4 aur 3/4 par) aur har kone se <b>saamne wali side ke midpoint</b> tak line jaati hai. Unit square lo: chaar lines y = 1 &minus; 2x, y = 2 &minus; 2x, y = 1/2 + x/2, y = x/2. Inke intersection points (0.2, 0.6), (0.6, 0.8), (0.8, 0.4), (0.4, 0.2) aate hain - yani andar ka square 1/5 side ka hai, isliye area = (1/&#8730;5)&sup2; = <b>1/5</b>. (Hamari ganana: PDF ka figure naap kar bhi vertices wahi mile.)</p></details></div>
+  </div>
+    <div class="tip-box"><b>Coverage: kya shamil nahin hai?</b><p>Exercise Set 12.1 se 12.4 ke saare answers aur end-of-chapter ke saare 24 questions yahan hain, starred (12.1 Q2, EOC Q6(ii), Q9, Q11(ii)-(iv), Q16-Q24) bhi. Book ke figures reproduce nahin kiye - jahan figure se jawab nikalta hai (EOC Q2 ruled paper, Q5 fold, Q11, Q24 shaded square) wahan hamne PDF ka figure dekha aur value coordinates se check ki, aur jawab ke saath tarika likh diya. Book ke Think and Reflect ke sawaal notes ke andar hi hal kiye hain. Is book ke peeche official answer key nahin hai, isliye har answer hamara hai (hamara reasoning aur hamari arithmetic).</p></div>
+</section>
+<section class="roadmap">
+  <div class="tip-box"><a href="/src/site/class-9/maths-2026/">Class 9 Maths (2026 book) index</a> | <a href="/src/site/class-9/maths-2026/ch-11/">Chapter 11</a> | <a href="https://ncert.nic.in/textbook/pdf/iemh204.pdf" target="_blank" rel="noopener">Source: iemh204 (2026)</a></div>
+</section>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="logo"><span class="logo-deva">मईडा</span><span class="logo-en">MAIDA</span></div>
+    <p>Free NCERT/CBSE Learning Resources - Class 6-12</p>
+    <p>Long notes, short notes aur text-box walkthrough - Hindi, English, Hinglish mein.</p>
+    <p class="foot-note">Made for students • Free forever</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=opt-2026-12-14"></script>
+</body>
+  </html>
