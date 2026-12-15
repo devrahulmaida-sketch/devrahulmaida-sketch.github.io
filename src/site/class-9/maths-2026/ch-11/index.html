@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 11 - The World of Algorithms | Class 9 Maths 2026 | मईडा Maida</title>
+<meta name="description" content="Class 9 Maths Chapter 11 (NCERT Ganita Manjari, 2026 edition, Part II): what an algorithm is, the column-addition algorithm, the first gcd algorithm with lists and data structures, four refinements, Euclid’s subtraction algorithm and Aryabhata’s division algorithm with the Al-Khwarizmi history box - notes in Hinglish, Hindi and English, Exercise Sets 11.1-11.3 and all 5 end-of-chapter questions answered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231a4480'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css?v=opt-2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><b>Free NCERT/CBSE Learning Resources</b> - Class 6-12</span>
+    <span>Notes + Text-box Walkthrough - Hindi, English, Hinglish</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="emblem">म</span>
+    <a href="/src/site/" class="logo"><span class="logo-deva">मईडा</span> <span class="logo-en">Maida Learning Portal</span></a>
+    <span class="tagline">Edition-labelled study notes<br>Class 6-12 • Free forever</span>
+  </div>
+</div>
+<header class="nav">
+  <div class="nav-inner">
+    <nav>
+      <a href="/src/site/">Home</a>
+      <a href="/src/site/class-9/">Class 9</a>
+      <a href="/src/site/class-11/">Class 11</a>
+      <a href="/src/site/class-12/">Class 12</a>
+      <a href="/src/site/#classes">All Classes</a>
+      <a href="/src/site/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ch-hero">
+  <p class="crumb"><a href="/src/site/">Home</a> / <a href="/src/site/class-9/">Class 9</a> / <a href="/src/site/class-9/maths-2026/">Maths (2026 book)</a> / Chapter 11</p>
+  <h1>The World of Algorithms</h1>
+  <p style="color:var(--saffron);margin-top:4px;font-weight:600">एल्गोरिदम की दुनिया</p>
+  <p style="color:var(--muted);margin-top:6px">Step-by-step methods: from column addition to Euclid and Aryabhata</p>
+  <div class="ch-tags">
+    <span class="pill">Long + Short notes</span>
+    <span class="pill">Hindi • English • Hinglish</span>
+    <span class="pill">NCERT Class 9 Maths, new edition (Ganita Manjari), Part II, chapter file iemh203, printed pp37-50. Exercise Sets 11.1-11.3 and all 5 end-of-chapter questions answered in Hinglish; figures not reproduced, no video.</span>
+  </div>
+</section>
+<section class="roadmap"><div class="tip-box"><h2>Yeh chapter kis baare mein hai</h2><p>Algorithm ka matlab: step-by-step tarika, jiske steps itne precise hon ki koi bhi chala kar jawab tak pahunche. Chapter do examples par chalta hai - pehle jod ka algorithm (columns, daayein se, carry), phir gcd. gcd ke liye pehle divisors ki list, phir common divisors ki list, phir chaar sudhaar: ek hi scan, sirf min(m, n) tak, aur list ki jagah ek variable. Uske baad Euclid ka subtraction algorithm gcd(m, n) = gcd(n, m - n), aur Aryabhata ka division algorithm gcd(m, n) = gcd(n, m mod n) - jisme steps digits ke number ke proportional hote hain. Exercise Set 11.1-11.3 ke saare answers aur end-of-chapter ke 5 questions niche hain. Is book ke peeche answer key nahin hai, isliye har answer hamara hai.</p></div></section>
+<section id="notes">
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Long Notes - Chapter Concepts" data-hi="Long Notes - अध्याय की अवधारणाएँ" data-en="Long Notes - Chapter Concepts">Long Notes - Chapter Concepts</h2><p class="lang-sub" data-hinglish="Concept pakka karne ke liye - aaram se padho" data-hi="Concept pakka karne ke liye - aaram se padho" data-en="Read slowly - this builds the concept solidly">Concept pakka karne ke liye - aaram se padho</p></div>
+  <div class="lang-switch" role="group" aria-label="Notes language">
+  <span class="lang-label">Notes language:</span><button class="lang-btn" data-lang="hinglish">Hinglish</button><button class="lang-btn" data-lang="hi">हिंदी</button><button class="lang-btn" data-lang="en">English</button>
+</div>
+<div class="lang-block" data-lang="hinglish">
+<div class="note-sec">
+    <h3>1. Algorithm kya hai</h3>
+    <ul>
+<li>Algorithm = ek step-by-step procedure, jiske steps itne precise likhe hon ki koi bhi unhe follow karke jawab tak pahunch jaaye (p37). Chapter ki shuruaat isi se hoti hai.</li>
+<li>Book ka pehla example: 473 + 695. Dots bana kar ginna slow hai. Isliye hum column-wise addition karte hain - numbers ek ke neeche ek, daayein se shuru, carry aage (p37).</li>
+<li>Book ke 5 steps: (1) numbers ko Indian place-value mein align karo, (2) rightmost digits jodo, (3) agle column ke digits + carry jodo, (4) repeat karo, (5) aakhir mein carry 1 bacha ho to left mein 1 likho (p37-38).</li>
+<li>Har algorithm kuch "basic steps" par khada hota hai jo hum pehle se kar sakte hain. Yahan basic step hai "do single-digit numbers ka jod bina gine" (p38).</li>
+<li>Fark kitna bada: dots se 33 + 27 = 1 minute, 334 + 272 = lagbhag 10 minute, 3347 + 2729 = 1 ghanta 40 minute. Algorithm se (15 second per column): 33 + 27 = aadha minute, 334 + 272 = 45 second, 3347 + 2729 = 1 minute (p39).</li>
+<li>Algorithm ka sahi hona bhi justify karna padta hai: jod ki definition dots jodna hai, par digits jodne se wahi jawab kyun aata hai? Kyunki hum number ko units, tens, hundreds mein tod kar alag alag jodte hain, aur 10 units milkar ek ten ban jaate hain - wahi carry hai (p39).</li>
+<li>Book ka Think and Reflect: (a) units/tens/hundreds wala argument poora karo - har group alag se judta hai aur 10 ka group agle group mein carry hota hai, isliye total wahi rehta hai; (b) decimal fractions jodne ke liye algorithm mein ek hi badlaav - decimal points ko ek ke neeche ek align karo (sabse daayein digit ke bajaye) aur answer mein decimal point wahin rakh do; carry ka niyam wahi rehta hai (p39).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Algorithm ko execute karna: divisors ki list</h3>
+    <ul>
+<li>gcd (highest common factor) ko definition se solve karo: pehle dono numbers ke saare divisors ki list banao, phir dono lists mein common sabse bada number dhoondo (p39).</li>
+<li>divisors(n) ka algorithm: khali list se shuru karo; j = 1, 2, 3, ..., n ke liye dekho ki j, n ko divide karta hai ya nahin; kare to list mein j jodo (p40).</li>
+<li>Naam dena zaroori hai: list-of-divisors aur j. Naam na do to "jo number abhi check kar rahe ho" ko describe karna clumsy ho jaata hai (p40).</li>
+<li>Algorithm ko step by step chalana = execute karna. 18 ke liye: [ ] → [1] → [1, 2] → [1, 2, 3] → (4, 5 nahin) → [1, 2, 3, 6] → (7, 8 nahin) → [1, 2, 3, 6, 9] → (10 se 17 nahin) → [1, 2, 3, 6, 9, 18] (p40-41).</li>
+<li>Yahan basic step hai: "chhota number bade ko divide karta hai ya nahin" (p41).</li>
+<li>375 ke divisors: [1, 3, 5, 15, 25, 75, 125, 375]. 825 ke: [1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825] (p41).</li>
+<li>Book ka Think and Reflect: 15 → [1, 3, 5, 15], 135 → [1, 3, 5, 9, 15, 27, 45, 135], 775 → [1, 5, 25, 31, 155, 775] (hamara execution). Number jitna bada, checks utne zyada - 775 ke liye 775 checks lagte hain.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. gcd ka pehla algorithm aur data structures</h3>
+    <ul>
+<li>54000 aur 81000 ke divisor lists 70-80 entries ke hain - aankh se common sabse bada dhoondhna mushkil ho jaata hai (p41-42).</li>
+<li>Isliye teesri list banao: common-divisors. Pehli list ke har x ke liye dekho ki x doosri list mein hai ya nahin; hai to common-divisors mein daal do (p42).</li>
+<li>1 hamesha common hota hai, isliye list kabhi khali nahin hoti. Dono lists badhti hui hain, to common list bhi badhti hui hogi - isliye sabse bada common divisor list ka sabse daayen wala element hai (p42).</li>
+<li>gcd(54000, 81000) = 27000 (p42). (Hamara check: 27000 dono ko divide karta hai, aur usse bada common divisor nahin.)</li>
+<li>Poore algorithm ke 5 steps: divisors(m) banao, divisors(n) banao, khali common-divisors lo, divisors-of-m ke har x ke liye check karo ki x divisors-of-n mein hai, aur aakhir mein common-divisors ka rightmost element report karo (p42-43).</li>
+<li>gcd(375, 825) chalane par common divisors [1, 3, 5, 15, 25, 75] aate hain (125 aur 375 nahin), to answer 75 (p43).</li>
+<li>List ek "data structure" hai - intermediate values ko naam dekar sambhalna. Isse algorithm chhota aur saaf likha jaata hai (p43).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Algorithm ko behtar banana</h3>
+    <ul>
+<li>Chaar sudhaar, ek ke baad ek (p44-45): (a) dono divisor lists ek hi scan mein banao - m + n checks ki jagah max(m, n) checks.</li>
+<li>(b) Alag alag lists banane ki zaroorat nahin - j = 1 se max(m, n) tak, agar j dono ko divide kare to seedha common-divisors mein daal do.</li>
+<li>(c) Common divisor min(m, n) se bada ho hi nahin sakta, isliye scan 1 se min(m, n) tak hi karo.</li>
+<li>(d) List hi hata do: ek variable most-recent-common-divisor rakho, use 1 se shuru karo, k = 2 se min(m, n) tak jao, aur jab bhi k dono ko divide kare use update kar do. End mein wahi value gcd hai (p45).</li>
+<li>Trace gcd(6, 12): 1 se shuru → 2 divide karta hai (2) → 3 divide karta hai (3) → 4, 5 nahin → 6 divide karta hai (6). Answer 6 (p45).</li>
+<li>Sahi hone ka argument: har sudhaar wahi cheez compute karta hai, sirf kaam kam karta hai - isliye sab algorithms ka jawab ek hi aata hai (p45).</li>
+<li>Efficiency: phir bhi 1 se min(m, n) tak dekhna padta hai. 3 digit se 4 digit jaane par 10 guna kaam, 4 se 5 digit par 100 guna (p45).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Euclid ka subtraction algorithm</h3>
+    <ul>
+<li>Maan lo m ≥ n. Tab gcd(m, n) = gcd(n, m - n) (p46). Yahi Euclid ka idea hai.</li>
+<li>Kyun: d dono ka common divisor ho to m = ad aur n = bd, to m - n = (a - b)d - yani d, m - n ka bhi divisor hai. Ulti taraf: n = xd aur m - n = yd, to m = (x + y)d, yani d, m ka bhi divisor (p46).</li>
+<li>Tasveer mein: agar d size ke blocks se m aur n dono "tile" ho jaate hain, to m - n bhi unhi blocks se tile ho jaayega (Fig. 11.1) (p46).</li>
+<li>Algorithm ke 3 steps: (1) m < n ho to numbers badal do, (2) n = 0 ho to answer m, (3) warna problem ko gcd(n, m - n) par le aao (p47).</li>
+<li>gcd(375, 825) mein 7 reductions lagti hain: 825,375 → 375,450 → 450,375 → 375,75 → 75,300 → 300,75 → 75,225 → 225,75 → 75,150 → 150,75 → 75,75 → 75,0 → answer 75 (p47).</li>
+<li>Problem: gcd(99, 2) mein 99 se 2 baar baar ghatane padte hain - lagbhag 49 reductions. Yani steps value ke saath badhte hain, digits ke saath nahin (p47-48).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Aryabhata ka division algorithm</h3>
+    <ul>
+<li>99 se 2 baar baar ghatane par jo bachta hai, wahi 99 ko 2 se divide karne ka remainder hai. Isliye reduction badal do: gcd(m, n) → gcd(n, m mod n). Jaise 17 mod 5 = 2, 33 mod 7 = 5 (p48).</li>
+<li>Justification wahi tiling wala: d, m aur n dono ko tile karta hai ⟺ d, m aur m mod n dono ko tile karta hai (p48).</li>
+<li>Ab gcd(99, 2) sirf 2 steps mein: gcd(2, 1) → gcd(1, 0) → answer 1 (p48).</li>
+<li>Yahi kaam long division ki tarah likha jaata hai (Aryabhatiya, 499 CE ke baad se): 99 = 49 x 2 + 1, phir 2 = 2 x 1 + 0 - remainder 0 aane par ruk jao (p49).</li>
+<li>gcd(825, 375): 825 = 2 x 375 + 75, 375 = 5 x 75 + 0 → 75. gcd(60, 16): 60 = 3 x 16 + 12, 16 = 1 x 12 + 4, 12 = 3 x 4 + 0 → 4 (p49).</li>
+<li>Is version mein steps digits ke number ke proportional hote hain - yahi hamara asli goal tha. Iska proof aage ke grades mein aata hai (p49).</li>
+<li>History: Al-Khwarizmi (780-850 CE), Baghdad ke House of Wisdom mein, Sanskrit seekhi aur ~820 CE mein Indian place value aur chaar operations par treatise likha. Uska original kho gaya, par 12vi sadi ka Latin translation "Liber Algorismi de numero Indorum" bacha. Uske naam se "algorismus" bana, phir "algorism", phir "algorithm" - yani lafz ka matlab pehle "Indian method of arithmetic" tha (p49).</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="note-sec">
+    <h3>1. एल्गोरिदम क्या है</h3>
+    <ul>
+<li>एल्गोरिदम एक चरण-दर-चरण प्रक्रिया है, जिसके चरण इतने स्पष्ट लिखे हों कि कोई भी उन्हें अपनाकर उत्तर तक पहुँच जाए (पृ. 37)।</li>
+<li>किताब का पहला उदाहरण: 473 + 695। बिंदु बनाकर गिनना धीमा है। इसलिए हम स्तंभ से जोड़ते हैं - संख्याएँ एक के नीचे एक, दाईं ओर से शुरू, कैरी आगे (पृ. 37)।</li>
+<li>किताब के 5 चरण: (1) संख्याओं को भारतीय स्थानीय मान में सीध में लिखो, (2) सबसे दाईं ओर के अंक जोड़ो, (3) अगला स्तंभ और कैरी जोड़ो, (4) दोहराओ, (5) अंत में कैरी 1 बचे तो बाईं ओर 1 लिखो (पृ. 37-38)।</li>
+<li>हर एल्गोरिदम कुछ "आधारभूत चरणों" पर टिका होता है जो हम पहले से कर सकते हैं। यहाँ आधारभूत चरण है - दो एक-अंकीय संख्याओं का जोड़ बिना गिने (पृ. 38)।</li>
+<li>फ़र्क कितना बड़ा: बिंदुओं से 33 + 27 = 1 मिनट, 334 + 272 = लगभग 10 मिनट, 3347 + 2729 = 1 घंटा 40 मिनट। एल्गोरिदम से (15 सेकंड प्रति स्तंभ): आधा मिनट, 45 सेकंड, लगभग 1 मिनट (पृ. 39)।</li>
+<li>एल्गोरिदम सही है यह भी सिद्ध करना होता है: जोड़ की परिभाषा बिंदु जोड़ना है, फिर अंक जोड़ने से वही उत्तर क्यों आता है? क्योंकि हम संख्या को इकाई, दहाई, सैकड़े में तोड़कर अलग-अलग जोड़ते हैं, और दस इकाइयाँ मिलकर एक दहाई बनती हैं - वही कैरी है (पृ. 39)।</li>
+<li>किताब का Think and Reflect: (क) इकाई/दहाई/सैकड़े वाला तर्क पूरा करो - हर समूह अलग से जुड़ता है और 10 का समूह अगले समूह में कैरी होता है, इसलिए कुल वही रहता है; (ख) दशमलव भिन्न जोड़ने के लिए एल्गोरिदम में एक ही बदलाव - दशमलव बिंदुओं को एक के नीचे एक सीध में करो (सबसे दाईं अंक की जगह) और उत्तर में दशमलव बिंदु वहीं रखो; कैरी का नियम वही रहता है (पृ. 39)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. एल्गोरिदम चलाना: भाजकों की सूची</h3>
+    <ul>
+<li>gcd (महत्तम समापवर्तक) को परिभाषा से हल करो: पहले दोनों संख्याओं के सारे भाजकों की सूची बनाओ, फिर दोनों सूचियों में सबसे बड़ी साझा संख्या ढूँढो (पृ. 39)।</li>
+<li>divisors(n) का एल्गोरिदम: खाली सूची से शुरू करो; j = 1, 2, 3, ..., n के लिए देखो कि j, n को विभाजित करता है या नहीं; करता हो तो j सूची में जोड़ो (पृ. 40)।</li>
+<li>नाम देना ज़रूरी है: list-of-divisors और j। नाम न हो तो "अभी जिस संख्या को देख रहे हो" बताना मुश्किल हो जाता है (पृ. 40)।</li>
+<li>एल्गोरिदम को चरण-दर-चरण चलाना = निष्पादन (execute) करना। 18 के लिए: [ ] → [1] → [1, 2] → [1, 2, 3] → (4, 5 नहीं) → [1, 2, 3, 6] → (7, 8 नहीं) → [1, 2, 3, 6, 9] → (10 से 17 नहीं) → [1, 2, 3, 6, 9, 18] (पृ. 40-41)।</li>
+<li>यहाँ आधारभूत चरण है: "छोटी संख्या बड़ी को विभाजित करती है या नहीं" (पृ. 41)।</li>
+<li>375 के भाजक: [1, 3, 5, 15, 25, 75, 125, 375]। 825 के: [1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825] (पृ. 41)।</li>
+<li>किताब का Think and Reflect: 15 → [1, 3, 5, 15], 135 → [1, 3, 5, 9, 15, 27, 45, 135], 775 → [1, 5, 25, 31, 155, 775] (हमारा निष्पादन)। संख्या जितनी बड़ी, जाँच उतनी ज़्यादा - 775 के लिए 775 जाँच लगती हैं।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. gcd का पहला एल्गोरिदम और डेटा स्ट्रक्चर</h3>
+    <ul>
+<li>54000 और 81000 की भाजक-सूचियों में 70-80 प्रविष्टियाँ हैं - आँख से सबसे बड़ा साझा भाजक ढूँढना अब आसान नहीं (पृ. 41-42)।</li>
+<li>इसलिए तीसरी सूची बनाओ: common-divisors। पहली सूची के हर x के लिए देखो कि x दूसरी सूची में है या नहीं; है तो उसे common-divisors में डाल दो (पृ. 42)।</li>
+<li>1 हमेशा साझा भाजक होता है, इसलिए सूची कभी खाली नहीं रहती। दोनों सूचियाँ बढ़ते क्रम में हैं, इसलिए साझा सूची भी बढ़ते क्रम में होगी - यानी सबसे बड़ा साझा भाजक सूची का सबसे दायाँ तत्व है (पृ. 42)।</li>
+<li>gcd(54000, 81000) = 27000 (पृ. 42)। (हमारी जाँच: 27000 दोनों को विभाजित करता है और इससे बड़ा साझा भाजक नहीं है।)</li>
+<li>पूरे एल्गोरिदम के 5 चरण: divisors(m) बनाओ, divisors(n) बनाओ, खाली common-divisors लो, divisors-of-m के हर x के लिए देखो कि वह divisors-of-n में है, और अंत में common-divisors का सबसे दायाँ तत्व बताओ (पृ. 42-43)।</li>
+<li>gcd(375, 825) चलाने पर साझा भाजक [1, 3, 5, 15, 25, 75] आते हैं (125 और 375 नहीं), इसलिए उत्तर 75 (पृ. 43)।</li>
+<li>सूची एक "डेटा स्ट्रक्चर" है - बीच के मानों को नाम देकर सँभालना, जिससे एल्गोरिदम छोटा और साफ़ रहता है (पृ. 43)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. एल्गोरिदम को बेहतर बनाना</h3>
+    <ul>
+<li>चार सुधार, एक के बाद एक (पृ. 44-45): (क) दोनों भाजक-सूचियाँ एक ही स्कैन में बनाओ - m + n जाँच की जगह max(m, n) जाँच।</li>
+<li>(ख) अलग सूचियों की ज़रूरत नहीं - j = 1 से max(m, n) तक, अगर j दोनों को विभाजित करता है तो सीधे common-divisors में डाल दो।</li>
+<li>(ग) साझा भाजक min(m, n) से बड़ा हो ही नहीं सकता, इसलिए स्कैन 1 से min(m, n) तक ही करो।</li>
+<li>(घ) सूची ही हटा दो: एक चर most-recent-common-divisor रखो, उसे 1 से शुरू करो, k = 2 से min(m, n) तक जाओ, और जब भी k दोनों को विभाजित करे उसे बदल दो। अंत में वही मान gcd है (पृ. 45)।</li>
+<li>gcd(6, 12) का निष्पादन: 1 से शुरू → 2 दोनों को विभाजित करता है (2) → 3 करता है (3) → 4, 5 नहीं → 6 करता है (6)। उत्तर 6 (पृ. 45)।</li>
+<li>सही होने का तर्क: हर सुधार वही मात्रा निकालता है, केवल काम घटाता है - इसलिए सबका उत्तर एक ही आता है (पृ. 45)।</li>
+<li>क्षमता: फिर भी 1 से min(m, n) तक देखना पड़ता है। 3 अंक से 4 अंक जाने पर 10 गुना काम, 4 से 5 अंक पर 100 गुना (पृ. 45)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. यूक्लिड का घटाव एल्गोरिदम</h3>
+    <ul>
+<li>मान लो m ≥ n। तब gcd(m, n) = gcd(n, m - n) (पृ. 46)। यही यूक्लिड का विचार है।</li>
+<li>क्यों: d दोनों का साझा भाजक हो तो m = ad और n = bd, इसलिए m - n = (a - b)d - यानी d, m - n का भी भाजक है। उलटी ओर: n = xd और m - n = yd, तो m = (x + y)d, यानी d, m का भी भाजक (पृ. 46)।</li>
+<li>चित्र में: अगर d आकार की ईंटों से m और n दोनों "भर" जाते हैं, तो m - n भी उन्हीं ईंटों से भर जाएगा (चित्र 11.1) (पृ. 46)।</li>
+<li>एल्गोरिदम के 3 चरण: (1) m < n हो तो संख्याएँ बदल दो, (2) n = 0 हो तो उत्तर m, (3) वरना समस्या को gcd(n, m - n) पर ले आओ (पृ. 47)।</li>
+<li>gcd(375, 825) में 7 बार घटाना पड़ता है: 825,375 → 375,450 → 450,375 → 375,75 → 75,300 → 300,75 → 75,225 → 225,75 → 75,150 → 150,75 → 75,75 → 75,0 → उत्तर 75 (पृ. 47)।</li>
+<li>दिक्कत: gcd(99, 2) में 99 से 2 बार-बार घटाना पड़ता है - लगभग 49 बार। यानी चरणों की संख्या मान के साथ बढ़ती है, अंकों के साथ नहीं (पृ. 47-48)।</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. आर्यभट का भाग एल्गोरिदम</h3>
+    <ul>
+<li>99 से 2 जितनी बार घटा सकते हैं घटाने पर जो बचता है, वही 99 को 2 से भाग देने का शेषफल है। इसलिए घटाने का चरण बदलो: gcd(m, n) → gcd(n, m mod n)। जैसे 17 mod 5 = 2 और 33 mod 7 = 5 (पृ. 48)।</li>
+<li>तर्क वही ईंटों वाला है: d, m और n दोनों को भरता है ⟺ d, m और m mod n दोनों को भरता है (पृ. 48)।</li>
+<li>अब gcd(99, 2) केवल 2 चरणों में: gcd(2, 1) → gcd(1, 0) → उत्तर 1 (पृ. 48)।</li>
+<li>यही काम लंबी भाग विधि की तरह लिखा जाता है (आर्यभटीय, 499 ई. से): 99 = 49 x 2 + 1, फिर 2 = 2 x 1 + 0 - शेष 0 आने पर रुक जाओ (पृ. 49)।</li>
+<li>gcd(825, 375): 825 = 2 x 375 + 75, 375 = 5 x 75 + 0 → 75। gcd(60, 16): 60 = 3 x 16 + 12, 16 = 1 x 12 + 4, 12 = 3 x 4 + 0 → 4 (पृ. 49)।</li>
+<li>इस संस्करण में चरणों की संख्या अंकों की संख्या के समानुपाती होती है - यही हमारा शुरुआती लक्ष्य था। इसका प्रमाण आगे की कक्षाओं में आता है (पृ. 49)।</li>
+<li>इतिहास: अल-ख़्वारिज़्मी (780-850 ई.), बग़दाद के "हाउस ऑफ़ विज़डम" में, संस्कृत सीखी और ~820 ई. में भारतीय स्थानीय मान और चार संक्रियाओं पर ग्रंथ लिखा। मूल खो गया, पर 12वीं सदी का लैटिन अनुवाद "Liber Algorismi de numero Indorum" बचा। उनके नाम से "algorismus", फिर "algorism", फिर "algorithm" बना - यानी शब्द का पहला अर्थ "भारतीय अंकगणित की विधि" था (पृ. 49)।</li>
+</ul>
+</div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="note-sec">
+    <h3>1. What an algorithm is</h3>
+    <ul>
+<li>An algorithm is a step-by-step procedure whose steps are written precisely enough that anyone following them reaches the answer (p37). The chapter opens with exactly this.</li>
+<li>The book's first example is 473 + 695. Drawing dots and counting them is slow. So we add column by column: numbers one below the other, starting from the right, carrying to the next column (p37).</li>
+<li>The five steps in the book: (1) align the numbers in the Indian place-value system, (2) add the rightmost digits, (3) add the next column plus the carry, (4) repeat, (5) if a carry of 1 is left at the end, write it on the left (p37-38).</li>
+<li>Every algorithm rests on some basic steps we already know how to do. Here the basic step is adding two single-digit numbers without counting them out (p38).</li>
+<li>How big the difference is: by counting dots, 33 + 27 takes a minute, 334 + 272 about ten minutes, 3347 + 2729 over an hour and forty minutes. With the algorithm (15 seconds per column): half a minute, 45 seconds, and about one minute (p39).</li>
+<li>An algorithm also needs a justification. Addition is defined by combining and counting dots, so why does adding digits give the same answer? Because we split each number into units, tens, hundreds and add each group separately, and ten units combine into one ten - that is the carry (p39).</li>
+<li>The book's Think and Reflect: (a) complete the units/tens/hundreds argument - each group is added separately and every group of ten is carried into the next, so the total is unchanged; (b) to add decimal fractions, the only change is to align the decimal points one below the other (instead of the rightmost digit) and put the decimal point in the answer directly below them; the carry rule is unchanged (p39).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>2. Executing an algorithm: the list of divisors</h3>
+    <ul>
+<li>Solve gcd straight from the definition: first list all divisors of both numbers, then find the largest number present in both lists (p39).</li>
+<li>Algorithm for divisors(n): start with an empty list; for each j in 1, 2, 3, ..., n check whether j divides n, and if it does, add j to the list (p40).</li>
+<li>Names matter: list-of-divisors and j. Without a name for "the number I am checking now", describing what to do each time becomes clumsy (p40).</li>
+<li>Running an algorithm step by step is called executing it. For 18: [ ] → [1] → [1, 2] → [1, 2, 3] → (4, 5 no) → [1, 2, 3, 6] → (7, 8 no) → [1, 2, 3, 6, 9] → (10 to 17 no) → [1, 2, 3, 6, 9, 18] (p40-41).</li>
+<li>The basic step assumed here is deciding whether a smaller number divides a larger one (p41).</li>
+<li>Divisors of 375: [1, 3, 5, 15, 25, 75, 125, 375]. Of 825: [1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825] (p41).</li>
+<li>The book's Think and Reflect: 15 → [1, 3, 5, 15], 135 → [1, 3, 5, 9, 15, 27, 45, 135], 775 → [1, 5, 25, 31, 155, 775] (our execution). The bigger the number, the more checks: 775 needs 775 of them.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>3. The first gcd algorithm and data structures</h3>
+    <ul>
+<li>The divisor lists of 54000 and 81000 have 70-80 entries each - finding the largest common one by eye is no longer practical (p41-42).</li>
+<li>So build a third list, common-divisors: for each x in the first list, check whether x appears in the second, and if it does, add it to common-divisors (p42).</li>
+<li>1 divides everything, so the list is never empty. Both divisor lists are in increasing order, so the common list is too - which means the largest common divisor is the rightmost element (p42).</li>
+<li>gcd(54000, 81000) = 27000 (p42). (Our check: 27000 divides both, and no larger common divisor exists.)</li>
+<li>The full algorithm has five steps: build divisors(m), build divisors(n), start an empty common-divisors, for each x in divisors-of-m add it if it appears in divisors-of-n, and report the rightmost element of common-divisors (p42-43).</li>
+<li>Executing it for gcd(375, 825) gives common divisors [1, 3, 5, 15, 25, 75] (125 and 375 are not there), so the answer is 75 (p43).</li>
+<li>A list is a data structure: a way of organising intermediate values under a name so the algorithm stays short and clear (p43).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>4. Improving the algorithm</h3>
+    <ul>
+<li>Four refinements, one after another (p44-45): (a) build both divisor lists in one scan - max(m, n) checks instead of m + n.</li>
+<li>(b) Skip the separate lists: for j from 1 to max(m, n), if j divides both numbers, add it straight to common-divisors.</li>
+<li>(c) A common divisor cannot exceed min(m, n), so scan only from 1 to min(m, n).</li>
+<li>(d) Drop the list altogether: keep one variable most-recent-common-divisor, start it at 1, run k from 2 to min(m, n), and update it whenever k divides both numbers. At the end that variable is the gcd (p45).</li>
+<li>Tracing gcd(6, 12): start at 1 → 2 divides both (2) → 3 divides both (3) → 4, 5 no → 6 divides both (6). Answer 6 (p45).</li>
+<li>Why the answer stays right: each refinement computes the same quantity and only cuts the work, so every version agrees (p45).</li>
+<li>Efficiency: even the last version examines every number from 1 to min(m, n). One more digit means ten times the work, two more digits a hundred times (p45).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>5. Euclid's subtraction algorithm</h3>
+    <ul>
+<li>Assume m ≥ n. Then gcd(m, n) = gcd(n, m - n) (p46). This is the whole idea.</li>
+<li>Why: if d divides both, m = ad and n = bd, so m - n = (a - b)d and d divides m - n too. Conversely, if n = xd and m - n = yd, then m = (x + y)d, so d divides m (p46).</li>
+<li>Pictorially: if blocks of size d tile m and also tile n, they tile m - n as well (Fig. 11.1) (p46).</li>
+<li>The algorithm in three steps: (1) if m < n, swap them, (2) if n = 0, report m, (3) otherwise reduce to gcd(n, m - n) (p47).</li>
+<li>For gcd(375, 825) this takes seven reductions: 825,375 → 375,450 → 450,375 → 375,75 → 75,300 → 300,75 → 75,225 → 225,75 → 75,150 → 150,75 → 75,75 → 75,0 → answer 75 (p47).</li>
+<li>The catch: gcd(99, 2) needs 99 reduced by 2 about 49 times. So the number of steps grows with the value, not with the number of digits (p47-48).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>6. Aryabhata's division algorithm</h3>
+    <ul>
+<li>What is left after subtracting 2 from 99 as often as possible is exactly the remainder of 99 divided by 2. So change the reduction step: gcd(m, n) → gcd(n, m mod n). For example 17 mod 5 = 2 and 33 mod 7 = 5 (p48).</li>
+<li>The justification is the same tiling argument: d tiles both m and n exactly when d tiles both m and m mod n (p48).</li>
+<li>Now gcd(99, 2) takes two steps: gcd(2, 1) → gcd(1, 0) → answer 1 (p48).</li>
+<li>It is written in long-division form, in Indian treatises at least from Aryabhata's Aryabhatiya (499 CE): 99 = 49 x 2 + 1, then 2 = 2 x 1 + 0, and you stop when the remainder is 0 (p49).</li>
+<li>gcd(825, 375): 825 = 2 x 375 + 75, 375 = 5 x 75 + 0 → 75. gcd(60, 16): 60 = 3 x 16 + 12, 16 = 1 x 12 + 4, 12 = 3 x 4 + 0 → 4 (p49).</li>
+<li>In this version the number of reductions is proportional to the number of digits - the goal we started with. The proof is left for later grades (p49).</li>
+<li>History: Al-Khwarizmi (780-850 CE), a scholar at the House of Wisdom in Baghdad, learned Sanskrit and around 820 CE wrote a treatise on the Indian place-value system and the four operations. The original is lost, but the 12th-century Latin translation "Liber Algorismi de numero Indorum" survives. His name became algorismus, then algorism, then algorithm - so the word first meant an Indian method of arithmetic (p49).</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+  <div class="sec-head"><h2 class="lang-title" data-hinglish="Short Notes - Quick Revision" data-hi="Short Notes - Quick Revision" data-en="Short Notes - Quick Revision">Short Notes - Quick Revision</h2></div>
+<div class="lang-block" data-lang="hinglish">
+<div class="shorts-grid"><div class="shorts-card"><h4>Algorithm</h4><p>Step-by-step procedure, itne precise ki koi bhi chala sake. Basic steps par khada (p37-38).</p></div><div class="shorts-card"><h4>Jod ka algorithm</h4><p>Align, daayein se jodo, carry aage le jao, aakhir ka carry left mein likho (p37-38).</p></div><div class="shorts-card"><h4>Execute karna</h4><p>Algorithm ko step by step chalana. 18 ke divisors: [1, 2, 3, 6, 9, 18] (p40-41).</p></div><div class="shorts-card"><h4>gcd, definition se</h4><p>Dono ke divisors ki list banao, common list banao, rightmost = gcd (p42-43).</p></div><div class="shorts-card"><h4>Data structure</h4><p>List jaise naam-wale dabbe, jo beech ke values sambhalte hain (p43).</p></div><div class="shorts-card"><h4>Sudhaar</h4><p>Ek scan, seedha common list, sirf min(m, n) tak, aur list ki jagah ek variable (p44-45).</p></div><div class="shorts-card"><h4>Euclid (ghatav)</h4><p>gcd(m, n) = gcd(n, m - n). n = 0 par ruk jao (p46-47).</p></div><div class="shorts-card"><h4>Aryabhata (bhaag)</h4><p>gcd(m, n) = gcd(n, m mod n). Steps digits ke proportional (p48-49).</p></div></div>
+</div>
+<div class="lang-block" data-lang="hi">
+<div class="shorts-grid"><div class="shorts-card"><h4>एल्गोरिदम</h4><p>चरण-दर-चरण प्रक्रिया, इतनी स्पष्ट कि कोई भी चला सके। आधारभूत चरणों पर टिकी (पृ. 37-38)।</p></div><div class="shorts-card"><h4>जोड़ का एल्गोरिदम</h4><p>सीध में लिखो, दाईं ओर से जोड़ो, कैरी आगे ले जाओ, अंत की कैरी बाईं ओर (पृ. 37-38)।</p></div><div class="shorts-card"><h4>निष्पादन</h4><p>एल्गोरिदम को चरण-दर-चरण चलाना। 18 के भाजक: [1, 2, 3, 6, 9, 18] (पृ. 40-41)।</p></div><div class="shorts-card"><h4>gcd, परिभाषा से</h4><p>दोनों की भाजक-सूची बनाओ, साझा सूची बनाओ, सबसे दायाँ = gcd (पृ. 42-43)।</p></div><div class="shorts-card"><h4>डेटा स्ट्रक्चर</h4><p>सूची जैसे नाम वाले डिब्बे, जो बीच के मान सँभालते हैं (पृ. 43)।</p></div><div class="shorts-card"><h4>सुधार</h4><p>एक स्कैन, सीधे साझा सूची, केवल min(m, n) तक, और सूची की जगह एक चर (पृ. 44-45)।</p></div><div class="shorts-card"><h4>यूक्लिड (घटाव)</h4><p>gcd(m, n) = gcd(n, m - n)। n = 0 पर रुक जाओ (पृ. 46-47)।</p></div><div class="shorts-card"><h4>आर्यभट (भाग)</h4><p>gcd(m, n) = gcd(n, m mod n)। चरण अंकों के समानुपाती (पृ. 48-49)।</p></div></div>
+</div>
+<div class="lang-block" data-lang="en">
+<div class="shorts-grid"><div class="shorts-card"><h4>Algorithm</h4><p>A step-by-step procedure precise enough for anyone to follow, built on basic steps (p37-38).</p></div><div class="shorts-card"><h4>Addition algorithm</h4><p>Align, add from the right, carry left, and write the final carry at the end (p37-38).</p></div><div class="shorts-card"><h4>Executing</h4><p>Running the algorithm step by step. Divisors of 18: [1, 2, 3, 6, 9, 18] (p40-41).</p></div><div class="shorts-card"><h4>gcd from the definition</h4><p>List the divisors of both, build the common list, take the rightmost element (p42-43).</p></div><div class="shorts-card"><h4>Data structure</h4><p>A named container such as a list, holding the intermediate values (p43).</p></div><div class="shorts-card"><h4>Refinements</h4><p>One scan, direct common list, scan only to min(m, n), then replace the list with one variable (p44-45).</p></div><div class="shorts-card"><h4>Euclid (subtraction)</h4><p>gcd(m, n) = gcd(n, m - n); stop when n = 0 (p46-47).</p></div><div class="shorts-card"><h4>Aryabhata (division)</h4><p>gcd(m, n) = gcd(n, m mod n); steps proportional to the digits (p48-49).</p></div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Exercise Sets 11.1 - 11.3: answers</h2><p>Sab answers Hinglish mein; jahan arithmetic hai wo hamari hai.</p></div>
+<div class="note-sec">
+    <h3>Exercise Set 11.1 (p38)</h3>
+    <ul>
+<li><b>Q1</b> 4732 + 2689, steps exactly follow karke: units 2 + 9 = 11 → 1 likho, carry 1; tens 3 + 8 + 1 = 12 → 2, carry 1; hundreds 7 + 6 + 1 = 14 → 4, carry 1; thousands 4 + 2 + 1 = 7. Answer <b>7421</b>. Haan, sahi aata hai - aur har column mein sirf wahi kaam kiya jo steps mein likha hai.</li>
+<li><b>Q2</b> 5-digit + 3-digit, jaise 12345 + 678. Steps chal jaate hain agar chhoti number ki khaali jagahon ko 0 maano: 12345 + 00678. Answer <b>13023</b>. Agar 0 nahin maano to step 3 "agle column ke digits" par atak jaayega, kyunki wahan digits hi nahin hain. Isliye algorithm ko yeh batana padta hai ki missing digit = 0.</li>
+<li><b>Q3</b> Daayein se align karna zaroori hai kyunki place value maayne rakhti hai: units units ke saath, tens tens ke saath. Bina alignment ke 473 + 69 mein 3 aur 6 galat jagah mil jaate hain aur jawab galat aata hai.</li>
+<li><b>Q4</b> Carry 1 se zyada nahin ho sakta: do sabse bade digits 9 + 9 = 18, usme purana carry 1 jodo to 19 - jo 20 se kam hai. Isliye naya carry 0 ya 1 hi hota hai.</li>
+<li><b>Q5</b> Step 5 hataane par: agar aakhir mein carry 0 hai to answer sahi aata hai (473 + 125 = <b>598</b>); agar carry 1 bacha hai to galat (473 + 695 ka sahi answer 1168 hai, par step 5 ke bina 168 likha jaayega).</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 11.2 (p43-44)</h3>
+    <ul>
+<li><b>Q1(i)</b> Dono lists badhti hui hain, to do-pointer se ek hi scan mein ho jaata hai: i = 1, j = 1 lo; jab tak dono lists khatam na hon - agar L1[i] &lt; L2[j] to L1[i] ko "not-in-L2" list mein daalo aur i badhao; agar L1[i] = L2[j] to dono badhao; agar L1[i] &gt; L2[j] to sirf j badhao. L1 bach jaaye to uske saare bache elements daal do.</li>
+<li><b>Q1(ii)</b> Wahi algorithm, bas roles badal do: L2 ke elements jo L1 mein nahin hain.</li>
+<li><b>Q2</b> lcm ka algorithm (multiples wala): m ke multiples ki list M = [m, 2m, 3m, ...] aur n ke multiples ki list N = [n, 2n, 3n, ...] banao; dono ko badhte hue milao - pehla number jo dono mein aaye wahi lcm hai. (Doosra tarika: lcm = m x n / gcd(m, n), par usme gcd ka algorithm chahiye.)</li>
+<li><b>Q3(i)</b> Divisors pairs mein aate hain: agar d divisor hai to n/d bhi. Isliye 1 se n tak saare numbers dekhne ki zaroorat nahin - <b>√n tak</b> dekhna kaafi hai, kyunki har pair ka chhota member √n se chhota ya barabar hota hai. 18 ke liye 4 tak, 775 ke liye 27 tak.</li>
+<li><b>Q3(ii)</b> Haan, algorithm ka core wahi rehta hai, par ek cheez badalni padti hai: pairs se divisors badhte kram mein nahin aate (chhota pehle, uska partner baad mein), isliye "rightmost = gcd" wala step galat ho jaayega. Ya to list ko sort karo, ya har common divisor par sabse bada track karo.</li>
+</ul>
+</div>
+<div class="note-sec">
+    <h3>Exercise Set 11.3 (p45)</h3>
+    <ul>
+<li><b>Q1</b> n se 1 tak ulta chalane par divisors ki list <b>ghatti hui</b> order mein aayegi (jaise 18 → [18, 9, 6, 3, 2, 1]), to common list bhi ghatti hui hogi. Ab sabse bada common divisor list ke <b>shuru</b> mein hoga, isliye step 5 badalna padega ("leftmost" ya "first element" report karo). Jawab wahi aata hai, bas padhne ki jagah badal jaati hai.</li>
+<li><b>Q2</b> min(m, n) se 1 tak ulta chalane par pehla hi common divisor jo milega wahi gcd hai (kyunki hum bade se chhote ki taraf aa rahe hain) - wahan <b>ruk sakte hain</b>, poora scan nahin karna. Best case bahut tez, par worst case (jab gcd = 1 ho) mein phir bhi min(m, n) tak dekhna padta hai.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="sec-head"><h2>Practice - all 5 end-of-chapter questions</h2><p>Pehle khud socho, phir answer dekho. Answers hamare hain, official answer key nahin.</p></div>
+  <div>
+    <div class="jee-q"><span class="qn">Q1</span> Improved (division wale) Euclid algorithm se nikaalo: (i) gcd(375, 825) (ii) gcd(51000, 81000) (iii) gcd(1789287, 237656) (iv) gcd(2587392, 157656).<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) 825 = 2 x 375 + 75; 375 = 5 x 75 + 0 → <b>75</b>.<br>(ii) 81000 = 1 x 51000 + 30000; 51000 = 1 x 30000 + 21000; 30000 = 1 x 21000 + 9000; 21000 = 2 x 9000 + 3000; 9000 = 3 x 3000 + 0 → <b>3000</b>.<br>(iii) 1789287 = 7 x 237656 + 125695; 237656 = 1 x 125695 + 111961; 125695 = 1 x 111961 + 13734; 111961 = 8 x 13734 + 2089; 13734 = 6 x 2089 + 1200; 2089 = 1 x 1200 + 889; 1200 = 1 x 889 + 311; 889 = 2 x 311 + 267; 311 = 1 x 267 + 44; 267 = 6 x 44 + 3; 44 = 14 x 3 + 2; 3 = 1 x 2 + 1; 2 = 2 x 1 + 0 → <b>1</b> (yeh numbers coprime hain).<br>(iv) 2587392 = 16 x 157656 + 64896; 157656 = 2 x 64896 + 27864; 64896 = 2 x 27864 + 9168; 27864 = 3 x 9168 + 360; 9168 = 25 x 360 + 168; 360 = 2 x 168 + 24; 168 = 7 x 24 + 0 → <b>24</b>. (Yeh saare divisions hamari arithmetic hain.)</p></details></div>
+    <div class="jee-q"><span class="qn">Q2</span> Maan lo m ≥ n. Sabit karo ki d, m aur n dono ko divide karta hai agar aur sirf agar d, n aur m mod n dono ko divide karta hai.<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>m ko n se divide karo: m = qn + r, jahan 0 ≤ r &lt; n, aur r hi m mod n hai.<br>(→) Agar d | m aur d | n, to m - qn bhi d se divide hoga, yani r = m - qn bhi. To d | n aur d | r.<br>(←) Agar d | n aur d | r, to qn + r bhi d se divide hoga, yani m. To d | m aur d | n.<br>Dono taraf se common divisors ka set bilkul same hai - isliye sabse bada common divisor bhi same hai, yani gcd(m, n) = gcd(n, m mod n). Yahi Aryabhata ke algorithm ka aadhaar hai (p48).</p></details></div>
+    <div class="jee-q"><span class="qn">Q3</span> prime(n) naam ka algorithm likho jo bataye ki n prime hai ya nahin. (Hint: divisors(n) ka use karo.)<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Algorithm prime(n): (1) L = divisors(n) nikalo (pehle wala algorithm). (2) Agar L ki length 2 hai to report "prime", warna "not prime".<br>Kyun: prime ki definition hai "theek do alag divisors, 1 aur p". 7 → [1, 7] length 2 → prime. 18 → [1, 2, 3, 6, 9, 18] length 6 → nahin. 1 → [1] length 1 → prime nahin (yeh edge case yaad rakho).<br>Behtar version: 2 se √n tak hi check karo (Set 11.2 Q3), aur pehla divisor milte hi ruk jao.</p></details></div>
+    <div class="jee-q"><span class="qn">Q4</span> primedivisors(n) naam ka algorithm likho jo n ke un divisors ki list de jo prime hain. (Hint: divisors(n) nikalo, phir usme se primes chhaant lo.)<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>Algorithm primedivisors(n): (1) D = divisors(n). (2) Khali list P lo. (3) D ke har d ke liye: agar divisors(d) ki length 2 hai to d ko P mein jodo. (4) P report karo.<br>Udaharan: 18 → D = [1, 2, 3, 6, 9, 18]; 2 aur 3 prime hain → P = [2, 3]. 135 → [1, 3, 5, 9, 15, 27, 45, 135] → P = [3, 5]. 1 kabhi list mein nahin aata, kyunki 1 prime nahin.</p></details></div>
+    <div class="jee-q"><span class="qn">Q5</span> gcd prime factorisation se bhi nikal sakte hain. (i) 180 = 2² x 3² x 5¹ ko kaise represent karoge? (ii) Do numbers ki prime factorisations ko kaise compare karoge?<br>
+      <details class="jee-sol"><summary>Answer dekho</summary><p>(i) Algorithm: n ko sabse chhote divisor se baar baar divide karo jab tak wo chale, phir agle prime par jao. 180 → 2, 2, 3, 3, 5. Represent karne ke do saaf tarike: pairs ki list <b>[(2, 2), (3, 2), (5, 1)]</b> - har entry (prime, power); ya repetition ke saath list <b>[2, 2, 3, 3, 5]</b>. Doosra tarika lamba ho jaata hai bade numbers par, isliye pairs behtar hain.<br>(ii) Dono factorisations ko prime ke hisaab se milao (align karo), aur jahan prime missing ho wahan power 0 maano. Har prime ki <b>chhoti power</b> lo → gcd; <b>badi power</b> lo → lcm. Udaharan: 180 = 2² x 3² x 5 aur 120 = 2³ x 3 x 5 → gcd = 2² x 3 x 5 = 60, lcm = 2³ x 3² x 5 = 360.</p></details></div>
+  </div>
+    <div class="tip-box"><b>Coverage: kya shamil nahin hai?</b><p>Exercise Set 11.1, 11.2 aur 11.3 ke saare answers aur end-of-chapter ke saare 5 questions yahan hain, starred (11.2 Q3, EOC Q4, Q5) bhi. Fig. 11.1 (Euclid ke algorithm ki tiling picture) reproduce nahin ki gayi - uska idea notes mein shabdon mein likha hai. Book ke Think and Reflect ke sawaal notes ke andar hi hal kiye hain (15, 135, 775 ke divisors; decimal fractions wala sawaal bhi). Is book ke peeche official answer key nahin hai, isliye har answer hamara hai (hamari arithmetic).</p></div>
+</section>
+<section class="roadmap">
+  <div class="tip-box"><a href="/src/site/class-9/maths-2026/">Class 9 Maths (2026 book) index</a> | <a href="/src/site/class-9/maths-2026/ch-10/">Chapter 10</a> | <a href="https://ncert.nic.in/textbook/pdf/iemh203.pdf" target="_blank" rel="noopener">Source: iemh203 (2026)</a></div>
+</section>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="logo"><span class="logo-deva">मईडा</span><span class="logo-en">MAIDA</span></div>
+    <p>Free NCERT/CBSE Learning Resources - Class 6-12</p>
+    <p>Long notes, short notes aur text-box walkthrough - Hindi, English, Hinglish mein.</p>
+    <p class="foot-note">Made for students • Free forever</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=opt-2026-12-14"></script>
+</body>
+  </html>
