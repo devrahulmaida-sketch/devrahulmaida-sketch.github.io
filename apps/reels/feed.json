@@ -1,1 +1,148 @@
-{"version":1,"reels":[{"id":"bernoulli-01","title":"Bernoulli theorem","caption":"Bernoulli ek line me: hawa tez, pressure kam","url":"https://rahulmaida.com/apps/reels/bernoulli-01.mp4","poster":"https://rahulmaida.com/apps/reels/bernoulli-01.jpg","duration":48}]}
+{
+  "version": 1,
+  "reels": [
+    {
+      "id": "bernoulli-01",
+      "title": "Bernoulli ek line me: hawa tez, pressure kam",
+      "caption": "Bernoulli ek line me: hawa tez, pressure kam",
+      "lines": [
+        "Speed zyada to pressure kam. Yahi Bernoulli hai.",
+        "Isi se chhat udti hai aur spray chalti hai."
+      ],
+      "url": "bernoulli-01.mp4",
+      "duration": 48
+    },
+    {
+      "id": "01-q8",
+      "title": "10 meter neeche paani me pressure kitna?",
+      "caption": "10 meter neeche paani me pressure kitna?",
+      "lines": [
+        "P = rho g h, bas yahi formula.",
+        "Gauge pressure matlab paani ka apna pressure, upar ki hawa ka nahi."
+      ],
+      "url": "01-q8.mp4",
+      "duration": 0
+    },
+    {
+      "id": "02-q8or",
+      "title": "Pressure kis cheez pe depend karta hai?",
+      "caption": "Pressure kis cheez pe depend karta hai?",
+      "lines": [
+        "Sirf density aur gehrai pe.",
+        "Bottle ka shape ya paani ki matra pe nahi."
+      ],
+      "url": "02-q8or.mp4",
+      "duration": 0
+    },
+    {
+      "id": "03-q9",
+      "title": "Tez hawa chhat kyun uda leti hai?",
+      "caption": "Tez hawa chhat kyun uda leti hai?",
+      "lines": [
+        "Upar hawa tez, to wahan pressure kam. Andar pressure normal.",
+        "Neeche se zyada pressure, to net force upar - chhat ud jaati hai."
+      ],
+      "url": "03-q9.mp4",
+      "duration": 0
+    },
+    {
+      "id": "04-q9or",
+      "title": "Spray bottle spray kaise karti hai?",
+      "caption": "Spray bottle spray kaise karti hai?",
+      "lines": [
+        "Patli nozzle pe hawa tez, wahan pressure kam ho jaata hai.",
+        "Andar ka pressure liquid ko upar dhakel deta hai, hawa usko boond me tod deti hai."
+      ],
+      "url": "04-q9or.mp4",
+      "duration": 0
+    },
+    {
+      "id": "05-q11",
+      "title": "Chhota pedal poori car rok deta hai, kaise?",
+      "caption": "Chhota pedal poori car rok deta hai, kaise?",
+      "lines": [
+        "Pascal ka law - bandh liquid me pressure barabar har jagah jaata hai.",
+        "Chhota piston a, bada piston A, aur force badh jaata hai."
+      ],
+      "url": "05-q11.mp4",
+      "duration": 0
+    },
+    {
+      "id": "06-terminal",
+      "title": "Girta hua body ek speed pe ruk kyun jaata hai?",
+      "caption": "Girta hua body ek speed pe ruk kyun jaata hai?",
+      "lines": [
+        "Teen force - weight neeche, buoyancy aur viscous drag upar.",
+        "Jab teeno balance ho jaate hain, speed fix ho jaati hai."
+      ],
+      "url": "06-terminal.mp4",
+      "duration": 0
+    },
+    {
+      "id": "07-carnot",
+      "title": "Engine ki maximum efficiency kitni ho sakti hai?",
+      "caption": "Engine ki maximum efficiency kitni ho sakti hai?",
+      "lines": [
+        "eta = 1 - T2/T1, temperature Kelvin me.",
+        "Isse zyada koi engine nahi de sakta."
+      ],
+      "url": "07-carnot.mp4",
+      "duration": 0
+    },
+    {
+      "id": "08-gvar",
+      "title": "Oopar jao ya andar, g badal jaata hai",
+      "caption": "Oopar jao ya andar, g badal jaata hai",
+      "lines": [
+        "Height pe g kam - g(1 - 2h/R). Depth pe bhi kam.",
+        "Poles pe sabse zyada, equator pe sabse kam."
+      ],
+      "url": "08-gvar.mp4",
+      "duration": 0
+    },
+    {
+      "id": "09-hooke",
+      "title": "Spring kheenchte ho to andar kya hota hai?",
+      "caption": "Spring kheenchte ho to andar kya hota hai?",
+      "lines": [
+        "Elastic limit tak stress, strain ke proportional hota hai.",
+        "Young's modulus = stress / strain."
+      ],
+      "url": "09-hooke.mp4",
+      "duration": 0
+    },
+    {
+      "id": "10-bernoulli",
+      "title": "Speed zyada to pressure kam, kyun?",
+      "caption": "Speed zyada to pressure kam, kyun?",
+      "lines": [
+        "P + 1/2 rho v squared + rho g h constant rehta hai.",
+        "Yahi Q8, Q9 aur Q11 teeno ka base hai."
+      ],
+      "url": "10-bernoulli.mp4",
+      "duration": 0
+    },
+    {
+      "id": "11-naksha",
+      "title": "Poora paper, ek plan me",
+      "caption": "Poora paper, ek plan me",
+      "lines": [
+        "Kaunsa question pehle, kitna time, kahan check karna.",
+        "Shuru karne se pehle ek baar dekh lo."
+      ],
+      "url": "11-naksha.mp4",
+      "duration": 0
+    },
+    {
+      "id": "12-lastlook",
+      "title": "Exam se pehle sirf das formulas",
+      "caption": "Exam se pehle sirf das formulas",
+      "lines": [
+        "Aakhir me ek page hai, wahan pause karke screenshot le lena.",
+        "Subah bas wahi dekhna."
+      ],
+      "url": "12-lastlook.mp4",
+      "duration": 0
+    }
+  ]
+}
