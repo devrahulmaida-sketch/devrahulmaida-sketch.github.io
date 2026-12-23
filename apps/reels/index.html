@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>Maidastudy Reels</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;background:#000;overflow:hidden;overscroll-behavior:none}
+  body{font-family:system-ui,-apple-system,"Roboto","Noto Sans","Segoe UI",sans-serif;color:#fff;
+       -webkit-user-select:none;user-select:none;touch-action:manipulation}
+  #feed{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
+        -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+  #feed::-webkit-scrollbar{display:none}
+  .card{position:relative;height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;
+        display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+  .card video{width:100%;height:100%;object-fit:cover;object-position:center;background:#000;display:block}
+  .card.fit-cover video{object-fit:cover}
+  .card.fit-contain video{object-fit:contain}
+  .grad{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;
+        background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 22%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
+  .caption{position:absolute;left:0;right:0;bottom:0;padding:0 18px 12px;pointer-events:none;--k:1}
+  .caption h1{margin:0 0 5px;font-size:calc(19.5px * var(--k));line-height:1.2;font-weight:800;letter-spacing:.1px;
+              text-shadow:0 2px 14px rgba(0,0,0,.75)}
+  .caption p{margin:0 0 3px;font-size:calc(13.5px * var(--k));line-height:1.34;font-weight:500;color:rgba(255,255,255,.93);
+             text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  .caption p:last-child{margin-bottom:0}
+  .playbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;
+             border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);
+             display:none;align-items:center;justify-content:center;pointer-events:none}
+  .playbadge::after{content:"";display:block;width:0;height:0;margin-left:5px;
+             border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+  .card.paused .playbadge{display:flex}
+  .status{position:absolute;left:50%;top:56%;transform:translateX(-50%);width:70%;max-width:300px;text-align:center;
+          font-size:13px;font-weight:600;color:rgba(255,255,255,.9);display:none}
+  .status .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}
+  .status .bar i{display:block;height:100%;width:0;background:#ff5a46}
+  .card.waiting .status{display:block}
+  #topbar{position:fixed;left:0;right:0;top:0;z-index:5;pointer-events:none}
+  #track{height:3px;width:100%;background:rgba(0,0,0,.28)}
+  #fill{height:100%;width:0;background:#ff5a46;transition:width .12s linear}
+  #row{position:absolute;left:10px;right:10px;top:20px;display:flex;align-items:center;gap:8px}
+  .pill{pointer-events:auto;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);color:#fff;
+        border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.3px;padding:6px 11px;
+        backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:5px}
+  #addBtn{background:#ff5a46;border-color:#ff5a46;color:#12060a}
+  #counter{margin-left:auto;font-variant-numeric:tabular-nums}
+  #saveBtn{width:34px;height:34px;justify-content:center;padding:0;font-size:15px}
+  #hint{position:absolute;left:50%;top:46px;transform:translateX(-50%);font-size:12px;font-weight:600;
+        color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none;display:none}
+  #toast{position:fixed;left:50%;bottom:14%;transform:translateX(-50%);background:rgba(0,0,0,.85);
+         border:1px solid rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:600;padding:9px 15px;
+         border-radius:999px;opacity:0;transition:opacity .2s ease;pointer-events:none;z-index:9}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="track"><div id="fill"></div></div>
+  <div id="row">
+    <button id="addBtn" class="pill">+ Reel</button>
+    <div id="counter" class="pill">1/12</div>
+    <button id="saveBtn" class="pill" title="Save to phone">&#8681;</button>
+  </div>
+</div>
+<div id="feed"></div>
+<div id="toast"></div>
+<input id="filePick" type="file" accept="video/*" hidden>
+<script>window.BUILTIN_FEED = window.BUILTIN_FEED || [];</script>
+<script>
+(function(){
+  var CONFIG = window.CONFIG || {};
+  var BUILTIN = window.BUILTIN_FEED || [];
+  var FEED_URL = 'feed.json';
+  var feedEl = document.getElementById('feed');
+  var fillEl = document.getElementById('fill');
+  var counterEl = document.getElementById('counter');
+  var toastEl = document.getElementById('toast');
+
+  var cards = [], active = -1, pending = null, hintGone = false, db = null;
+  var seenIds = {};
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ---------- storage ---------- */
+  function openDB(){
+    return new Promise(function(res){
+      try {
+        var r = indexedDB.open('maidastudy', 1);
+        r.onupgradeneeded = function(){ r.result.createObjectStore('blobs'); };
+        r.onsuccess = function(){ res(r.result); };
+        r.onerror = function(){ res(null); };
+      } catch(e){ res(null); }
+    });
+  }
+  function store(mode){ return db ? db.transaction('blobs', mode).objectStore('blobs') : null; }
+  function dbGet(k){
+    return new Promise(function(res){
+      var st = store('readonly'); if(!st) return res(null);
+      var q = st.get(k); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); };
+    });
+  }
+  function dbPut(k, v){
+    return new Promise(function(res){
+      var st = store('readwrite'); if(!st) return res(false);
+      var q = st.put(v, k); q.onsuccess = function(){ res(true); }; q.onerror = function(){ res(false); };
+    });
+  }
+  function dbDel(k){
+    return new Promise(function(res){
+      var st = store('readwrite'); if(!st) return res(false);
+      var q = st.delete(k); q.onsuccess = function(){ res(true); }; q.onerror = function(){ res(false); };
+    });
+  }
+  function dbKeys(){
+    return new Promise(function(res){
+      var st = store('readonly'); if(!st) return res([]);
+      var q = st.getAllKeys(); q.onsuccess = function(){ res(q.result || []); }; q.onerror = function(){ res([]); };
+    });
+  }
+
+  /* ---------- cards ---------- */
+  function makeCard(spec){
+    var card = document.createElement('section');
+    card.className = 'card paused';
+    if (spec.kind === 'user') card.classList.add('user');
+
+    var v = document.createElement('video');
+    v.preload = 'auto';
+    v.muted = false;
+    v.playsInline = true;
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    v.setAttribute('disablepictureinpicture','');
+    card.appendChild(v);
+
+    var g = document.createElement('div'); g.className = 'grad'; card.appendChild(g);
+
+    var cap = document.createElement('div'); cap.className = 'caption';
+    var h = document.createElement('h1'); h.textContent = spec.hook || spec.title || ''; cap.appendChild(h);
+    (spec.lines || (spec.caption ? [spec.caption] : [])).forEach(function(line){
+      if (!line) return;
+      var p = document.createElement('p'); p.textContent = line; cap.appendChild(p);
+    });
+    card.appendChild(cap);
+
+    var badge = document.createElement('div'); badge.className = 'playbadge'; card.appendChild(badge);
+
+    var status = document.createElement('div'); status.className = 'status';
+    status.innerHTML = '<span></span><div class="bar"><i></i></div>';
+    card.appendChild(status);
+
+    spec.el = card; spec.video = v; spec.statusEl = status;
+    spec.blobUrl = null;
+
+    v.addEventListener('loadedmetadata', function(){ applyFit(card, v); });
+    v.addEventListener('timeupdate', function(){
+      if (cards[active] === spec && v.duration) {
+        fillEl.style.width = Math.min(100, (v.currentTime / v.duration) * 100) + '%';
+      }
+    });
+    v.addEventListener('ended', function(){
+      if (cards[active] !== spec) return;
+      var i = cards.indexOf(spec);
+      if (i >= 0 && i < cards.length - 1) go(i + 1, true);
+      else card.classList.add('paused');
+    });
+    v.addEventListener('play', function(){ card.classList.remove('paused'); });
+    v.addEventListener('pause', function(){ if (!v.ended) card.classList.add('paused'); });
+
+    feedEl.appendChild(card);
+    cards.push(spec);
+    return spec;
+  }
+
+  function applyFit(card, v){
+    var fit = CONFIG.fit || 'auto';
+    if (fit === 'auto') fit = (v.videoWidth && v.videoHeight && v.videoWidth < v.videoHeight) ? 'cover' : 'contain';
+    card.classList.remove('fit-cover','fit-contain');
+    card.classList.add('fit-' + fit);
+  }
+
+  function setStatus(spec, text, pct){
+    spec.statusEl.querySelector('span').textContent = text || '';
+    spec.statusEl.querySelector('i').style.width = (pct == null ? 0 : Math.round(pct * 100)) + '%';
+    spec.el.classList.toggle('waiting', !!text);
+  }
+
+  /* ---------- playing ---------- */
+  // Autoplay with sound: the WebView is told to allow playback without a user
+  // gesture. If a build still refuses, we start muted and unmute on first touch
+  // rather than showing a dead poster frame.
+  var soundBlocked = false;
+
+  function playCard(spec){
+    var v = spec.video;
+    if (spec.needsDownload) { downloadRemote(spec); return; }
+    if (!v.getAttribute('src')) return;
+    if (v.ended) { try { v.currentTime = 0; } catch(e){} }
+    v.muted = false;
+    var p = v.play();
+    if (!p || !p.catch) return;
+    p.catch(function(){
+      v.muted = true;
+      var p2 = v.play();
+      if (p2 && p2.catch) p2.catch(function(){ spec.el.classList.add('paused'); });
+      soundBlocked = true;
+      toast('Sound ke liye tap karo');
+    });
+  }
+
+  function unmute(){
+    if (!soundBlocked) return;
+    soundBlocked = false;
+    var spec = cards[active];
+    if (!spec) return;
+    spec.video.muted = false;
+    var p = spec.video.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  document.addEventListener('touchstart', unmute, { passive: true });
+  document.addEventListener('mousedown', unmute);
+
+  function setActive(i){
+    if (i === active || !cards[i]) return;
+    for (var k = 0; k < cards.length; k++) if (k !== i) { try { cards[k].video.pause(); } catch(e){} }
+    active = i;
+    counterEl.textContent = (i + 1) + '/' + cards.length;
+    fillEl.style.width = '0%';
+    if (!cards[i].video.paused) return;
+    playCard(cards[i]);
+  }
+
+  function go(i, play){
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var top = i * feedEl.clientHeight;
+    pending = i;
+    try { feedEl.scrollTo({ top: top, behavior: 'smooth' }); }
+    catch(e){ feedEl.scrollTop = top; }
+    if (play) { active = -1; setActive(i); }
+    setTimeout(function(){ if (pending === i) pending = null; }, 900);
+  }
+
+  var raf = 0;
+  function onScroll(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var h = feedEl.clientHeight || 1;
+      var i = Math.round(feedEl.scrollTop / h);
+      if (pending !== null) { if (i !== pending) return; pending = null; }
+      if (i !== active) {
+        setActive(i);
+        if (!hintGone) hintGone = true;
+      }
+    });
+  }
+  feedEl.addEventListener('scroll', onScroll, { passive: true });
+
+  var tY = 0, tX = 0, moved = false, pressTimer = 0;
+  feedEl.addEventListener('touchstart', function(e){
+    moved = false;
+    if (e.touches.length) { tY = e.touches[0].clientY; tX = e.touches[0].clientX; }
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card && card.classList.contains('user')) {
+      pressTimer = setTimeout(function(){ askRemove(card); }, 650);
+    }
+  }, { passive: true });
+  feedEl.addEventListener('touchmove', function(e){
+    if (!e.touches.length) return;
+    if (Math.abs(e.touches[0].clientY - tY) > 8 || Math.abs(e.touches[0].clientX - tX) > 8) {
+      moved = true; clearTimeout(pressTimer);
+    }
+  }, { passive: true });
+  feedEl.addEventListener('touchend', function(){ clearTimeout(pressTimer); }, { passive: true });
+
+  feedEl.addEventListener('click', function(e){
+    if (moved) return;
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var spec = null;
+    for (var i = 0; i < cards.length; i++) if (cards[i].el === card) spec = cards[i];
+    if (!spec) return;
+    var idx = cards.indexOf(spec);
+    if (idx !== active) { go(idx, true); return; }
+    if (spec.needsDownload) { downloadRemote(spec); return; }
+    if (spec.video.paused) playCard(spec); else spec.video.pause();
+  });
+
+  /* ---------- caption fit ---------- */
+  function fitCaption(card){
+    var cap = card.querySelector('.caption');
+    var limit = window.innerHeight * (1660 / 1920) + 3;
+    var k = 1;
+    cap.style.setProperty('--k', k);
+    while (cap.getBoundingClientRect().top < limit && k > 0.72) {
+      k = Math.round((k - 0.02) * 100) / 100;
+      cap.style.setProperty('--k', k);
+    }
+  }
+  function fitAll(){ for (var i = 0; i < cards.length; i++) fitCaption(cards[i].el); }
+
+  window.addEventListener('resize', function(){
+    fitAll();
+    if (active >= 0) feedEl.scrollTop = active * feedEl.clientHeight;
+  });
+
+  /* ---------- remote feed ---------- */
+  function fetchWithTimeout(url, ms){
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if (ctl) ctl.abort(); }, ms);
+    return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ clearTimeout(t); return r; })
+      .catch(function(e){ clearTimeout(t); throw e; });
+  }
+
+  function loadRemote(){
+    if (!('fetch' in window)) return Promise.resolve();
+    return fetchWithTimeout(FEED_URL, 7000).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(data){
+      var list = (data && data.reels) || [];
+      var added = 0;
+      list.forEach(function(r){
+        if (!r || !r.id || !r.url) return;
+        if (seenIds[r.id]) return;
+        seenIds[r.id] = true;
+        addRemoteCard(r);
+        added++;
+      });
+      if (added) {
+        counterEl.textContent = (active + 1) + '/' + cards.length;
+        fitAll();
+        if (active < 0 && cards.length) setActive(0);
+      }
+    }).catch(function(){ /* offline or bad feed: built-ins are unaffected */ });
+  }
+
+  function addRemoteCard(r){
+    var spec = {
+      kind: 'remote', id: r.id, key: 'remote:' + r.id,
+      hook: r.caption || r.title || '', lines: r.lines || [], title: r.title || '',
+      src: r.url, poster: r.poster || '', needsDownload: true
+    };
+    makeCard(spec);
+    dbGet(spec.key).then(function(rec){
+      if (rec && rec.blob) {
+        spec.needsDownload = false;
+        var u = URL.createObjectURL(rec.blob);
+        spec.blobUrl = u;
+        spec.video.src = u;
+        setStatus(spec, null, null);
+      } else {
+        setStatus(spec, 'Reel load hone ke liye tap karo', null);
+      }
+    });
+  }
+
+  function downloadRemote(spec){
+    if (spec.downloading) return;
+    spec.downloading = true;
+    setStatus(spec, 'Reel aa rahi hai… 0%', 0);
+    fetchWithTimeout(spec.src, 20000).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      var total = parseInt(r.headers.get('content-length') || '0', 10);
+      if (!r.body || !r.body.getReader) return r.blob().then(function(b){ return b; });
+      var reader = r.body.getReader(), chunks = [], got = 0;
+      return new Promise(function(res, rej){
+        function pump(){
+          reader.read().then(function(d){
+            if (d.done) { res(new Blob(chunks, { type: 'video/mp4' })); return; }
+            chunks.push(d.value); got += d.value.length;
+            setStatus(spec, 'Reel aa rahi hai… ' + (total ? Math.round(got / total * 100) : 0) + '%',
+                      total ? got / total : 0);
+            pump();
+          }).catch(rej);
+        }
+        pump();
+      });
+    }).then(function(blob){
+      if (!blob || !blob.size) throw new Error('empty');
+      return dbPut(spec.key, { blob: blob, id: spec.id, hook: spec.hook, savedAt: Date.now() }).then(function(){
+        spec.needsDownload = false;
+        spec.downloading = false;
+        var u = URL.createObjectURL(blob);
+        spec.blobUrl = u;
+        spec.video.src = u;
+        setStatus(spec, null, null);
+        if (cards[active] === spec) playCard(spec);
+      });
+    }).catch(function(){
+      spec.downloading = false;
+      setStatus(spec, 'Load nahi hua - tap karke phir try karo', null);
+    });
+  }
+
+  /* ---------- user reels ---------- */
+  function addUserReel(file){
+    var id = 'user-' + Date.now();
+    var spec = { kind: 'user', id: id, key: 'user:' + id,
+                 hook: (file.name || 'Mera reel').replace(/\.[^.]+$/, ''), lines: [], needsDownload: false };
+    makeCard(spec);
+    dbPut(spec.key, { blob: file, id: id, savedAt: Date.now(), name: file.name || '' }).then(function(){
+      var u = URL.createObjectURL(file);
+      spec.blobUrl = u;
+      spec.video.src = u;
+      fitAll();
+      counterEl.textContent = (active + 1) + '/' + cards.length;
+      go(cards.length - 1, true);
+      toast('Reel add ho gayi');
+    });
+  }
+
+  function askRemove(card){
+    if (!confirm('Ye reel app se hata dein?')) return;
+    var spec = null;
+    for (var i = 0; i < cards.length; i++) if (cards[i].el === card) spec = cards[i];
+    if (!spec) return;
+    dbDel(spec.key).then(function(){
+      var idx = cards.indexOf(spec);
+      if (idx >= 0) cards.splice(idx, 1);
+      card.remove();
+      active = -1;
+      counterEl.textContent = '1/' + cards.length;
+      fitAll();
+      go(Math.max(0, Math.min(idx, cards.length - 1)), true);
+      toast('Reel hata diya');
+    });
+  }
+
+  /* ---------- save to phone ---------- */
+  function b64(u8){
+    var s = '', i, CH = 0x8000;
+    for (i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return btoa(s);
+  }
+
+  function blobFor(spec){
+    if (spec.kind === 'builtin') {
+      return fetch(spec.src).then(function(r){ return r.blob(); });
+    }
+    return dbGet(spec.key).then(function(rec){ return rec && rec.blob ? rec.blob : null; });
+  }
+
+  function saveCurrent(){
+    var spec = cards[active];
+    if (!spec) return;
+    if (!window.Android || !window.Android.beginSave) { toast('Save sirf app me chalta hai'); return; }
+    var name = (spec.hook || spec.id || 'reel').slice(0, 40).replace(/[^A-Za-z0-9]+/g, '-');
+    blobFor(spec).then(function(blob){
+      if (!blob) { toast('Pehle reel load hone do'); return; }
+      if (!window.Android.beginSave(name)) { toast('Save nahi ho paya'); return; }
+      var off = 0, step = 512 * 1024;
+      function next(){
+        if (off >= blob.size) {
+          var ok = window.Android.finishSave();
+          if (!ok) toast('Save nahi ho paya');
+          return;
+        }
+        var slice = blob.slice(off, Math.min(off + step, blob.size));
+        off += step;
+        slice.arrayBuffer().then(function(buf){
+          window.Android.appendChunk(b64(new Uint8Array(buf)));
+          next();
+        }).catch(function(){ toast('Save nahi ho paya'); });
+      }
+      toast('Save ho raha hai…');
+      next();
+    }).catch(function(){ toast('Save nahi ho paya'); });
+  }
+
+  /* ---------- wiring ---------- */
+  document.getElementById('addBtn').addEventListener('click', function(){
+    document.getElementById('filePick').click();
+  });
+  document.getElementById('filePick').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (f) addUserReel(f);
+  });
+  document.getElementById('saveBtn').addEventListener('click', saveCurrent);
+  counterEl.addEventListener('click', function(){ toast('Nayi reels check kar raha hoon…'); loadRemote(); });
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) loadRemote();
+  });
+
+  /* ---------- boot ---------- */
+  BUILTIN.forEach(function(item, i){
+    var id = 'builtin-' + (i + 1);
+    seenIds[id] = true;
+    makeCard({ kind: 'builtin', id: id, key: null, src: item.src, hook: item.hook, lines: item.lines });
+  });
+  cards.forEach(function(spec){ if (spec.kind === 'builtin') spec.video.src = spec.src; });
+  counterEl.textContent = (cards.length ? 1 : 0) + '/' + cards.length;
+  if (cards.length) setActive(0);
+  try { if (!localStorage.getItem('hinted')) { localStorage.setItem('hinted','1'); setTimeout(function(){ toast('aage swipe karo \u2191'); }, 900); } } catch(e){}
+
+  openDB().then(function(handle){
+    db = handle;
+    return dbKeys();
+  }).then(function(keys){
+    var all = (keys || []).map(String);
+    var userKeys = all.filter(function(k){ return k.indexOf('user:') === 0; }).sort();
+    var remoteKeys = all.filter(function(k){ return k.indexOf('remote:') === 0; }).sort();
+    var chain = Promise.resolve();
+    userKeys.forEach(function(k){
+      chain = chain.then(function(){
+        return dbGet(k).then(function(rec){
+          if (!rec || !rec.blob) return;
+          var spec = { kind: 'user', id: rec.id || k, key: k,
+                       hook: (rec.name || 'Mera reel').replace(/\.[^.]+$/, ''), lines: [] };
+          makeCard(spec);
+          var u = URL.createObjectURL(rec.blob);
+          spec.blobUrl = u;
+          spec.video.src = u;
+        });
+      });
+    });
+    // cached remote reels work with no feed and no network
+    remoteKeys.forEach(function(k){
+      chain = chain.then(function(){
+        return dbGet(k).then(function(rec){
+          if (!rec || !rec.blob) return;
+          var id = rec.id || k.replace('remote:', '');
+          if (seenIds[id]) return;
+          seenIds[id] = true;
+          var spec = { kind: 'remote', id: id, key: k, hook: rec.hook || '', lines: [], needsDownload: false };
+          makeCard(spec);
+          var u = URL.createObjectURL(rec.blob);
+          spec.blobUrl = u;
+          spec.video.src = u;
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    counterEl.textContent = (Math.max(active, 0) + 1) + '/' + cards.length;
+    fitAll();
+    if (active < 0 && cards.length) setActive(0);
+    loadRemote();
+  }).catch(function(){
+    fitAll();
+    if (active < 0 && cards.length) setActive(0);
+    loadRemote();
+  });
+})();
+</script>
+</body>
+</html>
