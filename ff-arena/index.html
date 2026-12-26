@@ -203,6 +203,15 @@ main{padding:6px 16px 0;display:flex;flex-direction:column;gap:16px}
 .proof{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px;display:block}
 .tiny{font-size:11px;color:var(--muted-2);letter-spacing:.04em}
 .adminbadge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-2);font-weight:800}
+@media (max-width:380px){
+  .hero-stats{gap:8px}
+  .hero-stat{padding:9px 10px}
+  .hero-stat b{font-size:14px}
+  .stat{padding:10px}
+  .stat b{font-size:17px}
+  .hero h1{font-size:25px}
+  .contest h3{font-size:15.5px}
+}
 @media (min-width:520px){
   main{padding:10px 20px 0}
   #topbar{padding:18px 20px 12px}
@@ -586,11 +595,11 @@ async function leaderboard() {
 }
 
 /* ---------- admin ---------- */
-async function createMatch({ title, startsAt, slots, prize, mapName, note }) {
+async function createMatch({ title, startsAt, slots, diamonds, mapName, note }) {
   const ref = doc(collection(db, "matches"));
   await setDoc(ref, {
     title, startsAt: Timestamp.fromDate(startsAt), slots: Number(slots) || 24,
-    prize: prize || "", mapName: mapName || "Bermuda",
+    diamonds: diamonds ? Number(diamonds) : null, mapName: mapName || "Bermuda",
     entry: "Free", mode: "Solo BR",
     status: "open", roomPublished: false,
     note: note || "",
@@ -695,7 +704,7 @@ async function renderAdmin() {
         <div class="field"><label>Match ka naam</label><input name="title" required maxlength="60" placeholder="Sunday Solo BR #1"></div>
         <div class="field"><label>Start (date + time)</label><input name="startsAt" type="datetime-local" required value="${local}"></div>
         <div class="field"><label>Slots</label><input name="slots" type="number" min="2" max="48" value="24" required></div>
-        <div class="field"><label>Prize</label><input name="prize" maxlength="40" placeholder="Shop voucher + gift"></div>
+        <div class="field"><label>Prize (diamonds)</label><input name="diamonds" type="number" min="1" max="100000" inputmode="numeric" placeholder="500"><span class="hint">Kitne diamonds ka top-up. Khali chhodo to card par "___ 💎" dikhega.</span></div>
         <div class="field"><label>Map</label><input name="mapName" maxlength="24" placeholder="Bermuda"></div>
         <div class="field"><label>Note (optional)</label><input name="note" maxlength="120" placeholder="Group me join karo, slot pehle aao pehle pao"></div>
         <div id="nmErr" hidden class="err"></div>
@@ -724,7 +733,7 @@ async function renderAdmin() {
         title: f.get("title"),
         startsAt: new Date(f.get("startsAt")),
         slots: Number(f.get("slots")),
-        prize: f.get("prize"),
+        diamonds: f.get("diamonds"),
         mapName: f.get("mapName"),
         note: f.get("note")
       });
@@ -1034,6 +1043,10 @@ function renderAuth(mode = "in") {
 }
 
 /* ---------------- home ---------------- */
+function prizeText(m) {
+  return m && m.diamonds ? `${m.diamonds} 💎` : "___ 💎";
+}
+
 function matchCard(m, taken) {
   const slots = m.slots || 24;
   const pct = Math.min(100, Math.round((taken / slots) * 100));
@@ -1049,7 +1062,7 @@ function matchCard(m, taken) {
         ${statusChip(m.status, full)}
       </div>
       <div class="strip">
-        <span class="pill"><b>${esc(m.prize || "Prize")}</b></span>
+        <span class="pill"><b>${prizeText(m)}</b></span>
         <span class="pill">${slots - taken} slots left</span>
         ${ms > 0 ? `<span class="pill">${countdownText(ms)} baaki</span>` : ""}
       </div>
@@ -1095,7 +1108,7 @@ async function renderHome() {
       <div class="sub">${fmtWhen(next.startsAt)} · Room ID match se 15 min pehle</div>
       <div class="hero-stats">
         <div class="hero-stat"><b>${left}</b><span>Slots left</span></div>
-        <div class="hero-stat"><b>${esc(next.prize || "—")}</b><span>Prize</span></div>
+        <div class="hero-stat"><b>${prizeText(next)}</b><span>Prize</span></div>
         <div class="hero-stat"><b data-until="${msUntil(next.startsAt) + now}">${countdownText(msUntil(next.startsAt))}</b><span>Start</span></div>
       </div>
       <div style="height:14px"></div>
@@ -1189,7 +1202,7 @@ function paintMatch(match, slots, waitlist) {
         ${statusChip(match.status, full)}
       </div>
       <div class="stat-grid">
-        <div class="stat"><b>${esc(match.prize || "—")}</b><span>Prize</span></div>
+        <div class="stat"><b>${prizeText(match)}</b><span>Prize</span></div>
         <div class="stat"><b>${taken}/${slotsTotal}</b><span>Slots</span></div>
         <div class="stat"><b>Free</b><span>Entry</span></div>
       </div>
@@ -1217,7 +1230,7 @@ function paintMatch(match, slots, waitlist) {
       <section class="card" style="border-color:rgba(43,217,123,.35);background:linear-gradient(160deg,rgba(43,217,123,.12),var(--surface))">
         <div class="kicker tiny" style="color:#5fe39c;letter-spacing:.12em;text-transform:uppercase;font-weight:800">Result</div>
         <h2 style="margin-top:6px">Winner: ${esc(match.winner.name)}</h2>
-        <p class="note">FF ID ${esc(match.winner.ffId || "—")} · ${esc(match.prize || "Prize")}</p>
+        <p class="note">FF ID ${esc(match.winner.ffId || "—")} · ${prizeText(match)}</p>
       </section>` : ""}
 
     <div class="section-head"><span class="label">Slots</span><span class="tiny">${full ? "Full" : `${slotsTotal - taken} free`}</span></div>
@@ -1228,6 +1241,7 @@ function paintMatch(match, slots, waitlist) {
       ${waitlist.length ? `<p class="note" style="margin-top:10px">Waitlist: ${waitlist.length} player</p>` : ""}
     </section>
 
+    ${match.diamonds ? "" : `<p class="note" style="margin:2px 4px 0">Prize: diamond top-up. Amount host admin panel se set karega.</p>`}
     <div class="section-head"><span class="label">Room settings</span><span class="tiny">Host set karega</span></div>
     <section class="card tight">
       ${Object.entries(match.roomSettings || {}).map(([k, v]) => `
