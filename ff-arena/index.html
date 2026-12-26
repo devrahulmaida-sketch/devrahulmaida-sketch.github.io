@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0a0a0c">
+<title>FF Arena — Mandsaur</title>
+<style>
+/* FF Arena — dark surface, orange accent, big contest cards */
+:root{
+  --bg:#0a0a0c;
+  --surface:#131318;
+  --surface-2:#191920;
+  --surface-3:#20202a;
+  --line:rgba(255,255,255,.085);
+  --line-2:rgba(255,255,255,.14);
+  --text:#f4f4f7;
+  --muted:#8e8e9c;
+  --muted-2:#666673;
+  --orange:#ff5c1a;
+  --orange-2:#ff8a3d;
+  --orange-dim:rgba(255,92,26,.14);
+  --green:#2bd97b;
+  --green-dim:rgba(43,217,123,.13);
+  --red:#ff4d5e;
+  --red-dim:rgba(255,77,94,.13);
+  --blue:#4d9dff;
+  --radius:20px;
+  --radius-sm:14px;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.9);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overscroll-behavior-y:none;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 420px at 88% -8%, rgba(255,92,26,.16), transparent 62%),
+    radial-gradient(700px 380px at -10% 6%, rgba(77,157,255,.07), transparent 60%);
+}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 0 calc(84px + var(--safe-b));min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:26px;font-weight:800}
+h2{font-size:19px;font-weight:750}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+
+/* top bar */
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 10px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(10,10,12,.96),rgba(10,10,12,.72) 70%,transparent);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:850;font-size:13px;letter-spacing:.02em;
+  background:linear-gradient(150deg,var(--orange),#c93c05);color:#fff;box-shadow:0 8px 18px -8px rgba(255,92,26,.8)}
+.brandtxt{display:flex;flex-direction:column;line-height:1.1}
+.brandtxt b{font-size:15px;letter-spacing:-.01em}
+.brandtxt span{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.ghost{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12.5px;color:var(--muted)}
+.small{font-size:12.5px}
+
+main{padding:6px 16px 0;display:flex;flex-direction:column;gap:16px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card.tight{padding:14px}
+.card.flat{box-shadow:none;background:var(--surface-2)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 0}
+.section-head .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,92,26,.28);padding:20px;
+  background:linear-gradient(160deg,rgba(255,92,26,.20),rgba(255,92,26,.04) 45%,rgba(19,19,24,.9) 78%),var(--surface)}
+.hero .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2);font-weight:750}
+.hero h1{margin:8px 0 6px;font-size:29px}
+.hero .sub{color:#c9c9d4;font-size:13.5px}
+.hero-stats{display:flex;gap:10px;margin-top:16px}
+.hero-stat{flex:1;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.hero-stat b{display:block;font-size:16px;letter-spacing:-.01em}
+.hero-stat span{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* contest card */
+.contest{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.contest:active{transform:scale(.995)}
+.contest .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.contest h3{font-size:16.5px;font-weight:780}
+.contest .meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+.contest .strip{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11.5px;color:#d3d3dd}
+.pill b{color:var(--text);font-weight:700}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;border-radius:7px;white-space:nowrap}
+.chip.open{background:var(--orange-dim);color:var(--orange-2);border:1px solid rgba(255,92,26,.35)}
+.chip.full{background:rgba(255,255,255,.07);color:#b9b9c6;border:1px solid var(--line-2)}
+.chip.live{background:var(--red-dim);color:#ff8593;border:1px solid rgba(255,77,94,.4)}
+.chip.result{background:var(--green-dim);color:#5fe39c;border:1px solid rgba(43,217,123,.35)}
+.chip.draft{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.chip.locked{background:rgba(255,255,255,.05);color:#a7a7b4;border:1px solid var(--line-2)}
+
+/* progress */
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--orange-2))}
+.bar-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 16px;font-weight:700;font-size:14.5px;
+  border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);width:100%;transition:transform .08s ease,opacity .2s}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:linear-gradient(160deg,var(--orange),#e04a0d);border-color:transparent;color:#fff;box-shadow:0 14px 30px -14px rgba(255,92,26,.85)}
+.btn-ghost{background:transparent}
+.btn-danger{background:var(--red-dim);border-color:rgba(255,77,94,.35);color:#ff8593}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-row{display:flex;gap:10px}
+.btn.small{padding:9px 12px;font-size:12.5px;border-radius:11px;width:auto}
+
+/* fields */
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.field label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  background:#0d0d11;border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;color:var(--text);font-size:15px;width:100%;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(255,92,26,.6);box-shadow:0 0 0 3px rgba(255,92,26,.12)}
+.hint{font-size:12px;color:var(--muted-2)}
+.err{font-size:12.5px;color:#ff8593;background:var(--red-dim);border:1px solid rgba(255,77,94,.3);border-radius:10px;padding:9px 11px;margin-top:12px}
+
+/* slot grid */
+.slot-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.slot{aspect-ratio:1;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;
+  font-size:13px;font-weight:750;color:#cfcfda;position:relative;overflow:hidden}
+.slot.free{border-style:dashed;color:var(--muted)}
+.slot.taken{background:rgba(255,255,255,.04);color:var(--muted-2);border-color:transparent}
+.slot.mine{background:linear-gradient(160deg,var(--orange),#d8460a);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(255,92,26,.9)}
+.slot.wl{background:rgba(77,157,255,.12);color:#9cc6ff;border-color:rgba(77,157,255,.3)}
+
+/* room code */
+.vault{position:relative;border-radius:var(--radius);padding:18px;border:1px dashed var(--line-2);background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 10px,transparent 10px 20px),var(--surface-2)}
+.vault.unlocked{border:1px solid rgba(43,217,123,.4);background:linear-gradient(160deg,rgba(43,217,123,.14),rgba(19,19,24,.9))}
+.vault .lockrow{display:flex;align-items:center;gap:12px}
+.vault .glyph{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:17px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:30px;font-weight:800;letter-spacing:.16em;margin:14px 0 4px}
+.countdown{font-size:13px;color:var(--muted)}
+.countdown b{color:var(--orange-2);font-variant-numeric:tabular-nums}
+
+/* rows + lists */
+.rows{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface)}
+.row .n{width:26px;text-align:center;font-size:12.5px;font-weight:800;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.row .grow{flex:1;min-width:0}
+.row .grow b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .grow span{font-size:11.5px;color:var(--muted)}
+.row .val{font-size:13px;font-weight:750;color:var(--orange-2)}
+.row.lead{background:linear-gradient(90deg,rgba(255,92,26,.12),var(--surface) 60%)}
+.row.me{box-shadow:inset 3px 0 0 var(--orange)}
+.medal{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--surface-3);color:#cfcfda}
+.medal.g1{background:linear-gradient(150deg,#ffd166,#c98b00);color:#1b1200}
+.medal.g2{background:linear-gradient(150deg,#dfe6ee,#9aa4b0);color:#141a20}
+.medal.g3{background:linear-gradient(150deg,#e3a87a,#a3653a);color:#1d1108}
+
+/* tabs */
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;
+  padding:8px 8px calc(8px + var(--safe-b));background:rgba(12,12,15,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  max-width:560px;margin:0 auto}
+#tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;letter-spacing:.05em;color:var(--muted-2);padding:6px 10px;border-radius:12px;font-weight:650}
+#tabs a .ic{font-size:13px;opacity:.8}
+#tabs a.active{color:var(--text);background:var(--surface-2)}
+#tabs a.active .ic{color:var(--orange)}
+
+/* misc */
+.empty{text-align:center;padding:38px 18px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:700;text-align:right}
+.note{font-size:12px;color:var(--muted-2);line-height:1.5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--safe-b));z-index:60;background:#24242e;border:1px solid var(--line-2);
+  color:var(--text);padding:11px 16px;border-radius:12px;font-size:13px;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
+.sheet-wrap{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
+.sheet{position:relative;width:100%;max-width:560px;background:var(--surface);border-radius:22px 22px 0 0;border-top:1px solid var(--line-2);
+  padding:20px 18px calc(22px + var(--safe-b));max-height:88vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h2{margin-bottom:4px}
+.sheet .close{position:absolute;top:14px;right:14px;color:var(--muted);font-size:18px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:20px;letter-spacing:-.02em}
+.stat span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tabs2{display:flex;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:14px}
+.tabs2 button{flex:1;padding:9px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.tabs2 button.on{background:var(--surface-3);color:var(--text)}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--orange);animation:spin .8s linear infinite;margin:28px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proof{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px;display:block}
+.tiny{font-size:11px;color:var(--muted-2);letter-spacing:.04em}
+.adminbadge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-2);font-weight:800}
+@media (min-width:520px){
+  main{padding:10px 20px 0}
+  #topbar{padding:18px 20px 12px}
+}
+
+</style>
+
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="mark">FF</div>
+      <div class="brandtxt">
+        <b>FF Arena</b>
+        <span>Mandsaur · Solo BR</span>
+      </div>
+    </div>
+    <button id="accountBtn" class="ghost small" hidden></button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="tabs" hidden>
+    <a href="#/" data-tab="matches"><span class="ic">◆</span>Matches</a>
+    <a href="#/leaderboard" data-tab="board"><span class="ic">▲</span>Leaders</a>
+    <a href="#/profile" data-tab="profile"><span class="ic">●</span>Profile</a>
+    <a href="#/admin" data-tab="admin" id="adminTab" hidden><span class="ic">✦</span>Admin</a>
+  </nav>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" id="sheetBody"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+/* ===== config.js ===== */
+// Firebase config for FF Arena (project ff-arena-33398).
+window.FF_CONFIG = {
+  apiKey: "AIzaSyCagJbXSKxBSaCYz1uYivE1Fp30I7x2KHE",
+  authDomain: "ff-arena-33398.firebaseapp.com",
+  projectId: "ff-arena-33398",
+  storageBucket: "ff-arena-33398.firebasestorage.app",
+  messagingSenderId: "363093796080",
+  appId: "1:363093796080:web:a9157d9ab830b3148e4e35"
+};
+
+/* ===== store.js ===== */
+// Shared app state for player and admin views.
+const state = { user: null, profile: null, route: "/", tick: null, unsubs: [], retry: null };
+
+/* ===== ui.js ===== */
+// Small shared UI helpers for FF Arena.
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function toDate(ts) {
+  if (!ts) return null;
+  if (ts.toDate) return ts.toDate();
+  if (ts instanceof Date) return ts;
+  if (typeof ts === "number") return new Date(ts);
+  if (ts.seconds) return new Date(ts.seconds * 1000);
+  return null;
+}
+
+function fmtWhen(ts) {
+  const d = toDate(ts);
+  if (!d) return "—";
+  const t = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
+  return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} · ${t}`;
+}
+
+function fmtShort(ts) {
+  const d = toDate(ts);
+  if (!d) return "—";
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true })}`;
+}
+
+function msUntil(ts) {
+  const d = toDate(ts);
+  return d ? d.getTime() - Date.now() : 0;
+}
+
+function countdownText(ms) {
+  if (ms <= 0) return "ab";
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  if (d > 0) return `${d}d ${h}h`;
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m ${sec}s`;
+  return `${sec}s`;
+}
+
+let toastTimer = null;
+function toast(msg, ms = 2600) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+function openSheet(html) {
+  $("#sheetBody").innerHTML = html;
+  $("#sheet").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeSheet() {
+  $("#sheet").hidden = true;
+  $("#sheetBody").innerHTML = "";
+  document.body.style.overflow = "";
+}
+
+function statusChip(status, full) {
+  if (status === "published") return `<span class="chip result">Result out</span>`;
+  if (status === "live") return `<span class="chip live">Live</span>`;
+  if (full) return `<span class="chip full">Full</span>`;
+  if (status === "closed") return `<span class="chip locked">Closed</span>`;
+  return `<span class="chip open">Open</span>`;
+}
+
+function errText(e) {
+  const m = (e && (e.code || e.message)) || "kuch galat ho gaya";
+  if (/permission-denied/.test(m)) return "Permission nahi mili. Page refresh karke dobara try karo.";
+  if (/auth\/invalid-credential|auth\/wrong-password|auth\/user-not-found/.test(m)) return "Email ya password galat hai.";
+  if (/auth\/email-already-in-use/.test(m)) return "Ye email pehle se registered hai. Sign in karo.";
+  if (/auth\/weak-password/.test(m)) return "Password kam se kam 6 character ka rakho.";
+  if (/auth\/invalid-email/.test(m)) return "Email sahi nahi lag raha.";
+  if (/auth\/too-many-requests/.test(m)) return "Bahut attempts. Thodi der baad try karo.";
+  if (/unavailable|network|failed to get document/i.test(m)) return "Internet check karo, phir try karo.";
+  return String(m);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e2) { return false; }
+  }
+}
+
+function initials(name) {
+  return String(name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+}
+
+/* ===== fb.js ===== */
+// FF Arena data layer — Firebase Auth + Firestore.
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, writeBatch,
+  getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(window.FF_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const UNLOCK_MINUTES = 15;
+const CHECKIN_OPENS_MIN = 60;
+
+/* ---------- auth ---------- */
+function watchAuth(cb) { return onAuthStateChanged(auth, cb); }
+const signOutUser = () => signOut(auth);
+
+async function signIn(email, password) {
+  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  return cred.user;
+}
+
+async function signUp({ name, ffId, phone, email, password }) {
+  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  const uid = cred.user.uid;
+  await setDoc(doc(db, "users", uid), {
+    name: name.trim(),
+    ffId: ffId.trim(),
+    phone: (phone || "").trim(),
+    email: email.trim(),
+    role: "player",
+    createdAt: serverTimestamp()
+  });
+  return cred.user;
+}
+
+async function resetPassword(email) {
+  return sendPasswordResetEmail(auth, email.trim());
+}
+
+/* ---------- profile ---------- */
+async function getProfile(uid) {
+  const snap = await getDoc(doc(db, "users", uid));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+}
+
+async function saveProfile(uid, patch) {
+  const allowed = {};
+  for (const k of ["name", "ffId", "phone"]) if (patch[k] != null) allowed[k] = String(patch[k]).trim();
+  await updateDoc(doc(db, "users", uid), allowed);
+}
+
+async function saveProfileFallback(uid, { name, ffId, phone, email }) {
+  await setDoc(doc(db, "users", uid), {
+    name: String(name || "").trim(),
+    ffId: String(ffId || "").trim(),
+    phone: String(phone || "").trim(),
+    email: String(email || ""),
+    role: "player",
+    createdAt: serverTimestamp()
+  });
+}
+
+/* ---------- matches ---------- */
+async function listMatches() {
+  const snap = await getDocs(query(collection(db, "matches"), orderBy("startsAt", "desc"), limit(30)));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+function watchMatch(matchId, cb) {
+  return onSnapshot(doc(db, "matches", matchId), (snap) => {
+    cb(snap.exists() ? { id: snap.id, ...snap.data() } : null);
+  });
+}
+
+async function getMatchOnce(matchId) {
+  const snap = await getDoc(doc(db, "matches", matchId));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+}
+
+async function listSlots(matchId) {
+  const snap = await getDocs(collection(db, "matches", matchId, "slots"));
+  const map = {};
+  snap.docs.forEach((d) => { map[d.id] = { id: d.id, ...d.data() }; });
+  return map;
+}
+
+function watchSlots(matchId, cb) {
+  return onSnapshot(collection(db, "matches", matchId, "slots"), (snap) => {
+    const map = {};
+    snap.docs.forEach((d) => { map[d.id] = { id: d.id, ...d.data() }; });
+    cb(map);
+  });
+}
+
+async function listWaitlist(matchId) {
+  const snap = await getDocs(collection(db, "matches", matchId, "waitlist"));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+/* ---------- booking ---------- */
+function slotId(n) { return String(n).padStart(2, "0"); }
+
+async function bookSlot(matchId, n, profile) {
+  const id = slotId(n);
+  const batch = writeBatch(db);
+  batch.set(doc(db, "matches", matchId, "slots", id), {
+    uid: profile.id, name: profile.name, ffId: profile.ffId,
+    slot: n, status: "confirmed", at: serverTimestamp()
+  });
+  batch.set(doc(db, "matches", matchId, "players", profile.id), {
+    uid: profile.id, slot: n, slotId: id, name: profile.name, ffId: profile.ffId,
+    status: "confirmed", at: serverTimestamp()
+  });
+  await batch.commit();
+  return id;
+}
+
+async function joinWaitlist(matchId, profile) {
+  await setDoc(doc(db, "matches", matchId, "waitlist", profile.id), {
+    uid: profile.id, name: profile.name, ffId: profile.ffId, at: serverTimestamp()
+  });
+}
+
+async function releaseMySlot(matchId, mySlotId) {
+  const batch = writeBatch(db);
+  batch.delete(doc(db, "matches", matchId, "slots", mySlotId));
+  batch.delete(doc(db, "matches", matchId, "players", auth.currentUser.uid));
+  await batch.commit();
+}
+
+async function checkIn(matchId, mySlotId) {
+  const batch = writeBatch(db);
+  batch.update(doc(db, "matches", matchId, "slots", mySlotId), {
+    status: "checked_in", checkedInAt: serverTimestamp()
+  });
+  batch.update(doc(db, "matches", matchId, "players", auth.currentUser.uid), {
+    status: "checked_in", checkedInAt: serverTimestamp()
+  });
+  await batch.commit();
+}
+
+/* ---------- room code vault ---------- */
+// The code lives in matches/{id}/private/room and is only readable by a
+// confirmed player inside the last 15 minutes (enforced by Firestore rules).
+async function readRoomCode(matchId) {
+  try {
+    const snap = await getDoc(doc(db, "matches", matchId, "private", "room"));
+    if (!snap.exists()) return { state: "empty" };
+    const data = snap.data();
+    return { state: "unlocked", code: data.code, at: data.publishedAt };
+  } catch (e) {
+    if (e && (e.code === "permission-denied" || /insufficient permissions/i.test(e.message || ""))) {
+      return { state: "locked" };
+    }
+    throw e;
+  }
+}
+
+/* ---------- player proof / results ---------- */
+async function submitProof(matchId, uid, { name, ffId, claimPlacement, proof }) {
+  await setDoc(doc(db, "matches", matchId, "results", uid), {
+    uid, name, ffId,
+    claimPlacement: Number(claimPlacement) || null,
+    proof: proof || null,
+    submittedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+async function listResults(matchId) {
+  const snap = await getDocs(collection(db, "matches", matchId, "results"));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+async function getMyResult(matchId, uid) {
+  const snap = await getDoc(doc(db, "matches", matchId, "results", uid));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+}
+
+/* ---------- leaderboard ---------- */
+const POINTS = { 1: 10, 2: 7, 3: 5, 4: 3, 5: 3 };
+
+async function leaderboard() {
+  // no orderBy here: that needs a composite index and fails on a fresh project.
+  const snap = await getDocs(query(
+    collection(db, "matches"), where("status", "==", "published"), limit(20)
+  ));
+  const totals = new Map();
+  for (const m of snap.docs) {
+    const res = await getDocs(collection(db, "matches", m.id, "results"));
+    res.docs.forEach((d) => {
+      const r = d.data();
+      if (!r.official || !r.placement) return;
+      const key = r.uid || d.id;
+      const t = totals.get(key) || { uid: key, name: r.name, ffId: r.ffId, points: 0, wins: 0, matches: 0, best: 99 };
+      t.points += POINTS[r.placement] || 1;
+      t.matches += 1;
+      if (r.placement === 1) t.wins += 1;
+      if (r.placement < t.best) t.best = r.placement;
+      t.name = r.name || t.name;
+      totals.set(key, t);
+    });
+  }
+  return [...totals.values()].sort((a, b) => b.points - a.points || b.wins - a.wins || a.best - b.best);
+}
+
+/* ---------- admin ---------- */
+async function createMatch({ title, startsAt, slots, prize, mapName, note }) {
+  const ref = doc(collection(db, "matches"));
+  await setDoc(ref, {
+    title, startsAt: Timestamp.fromDate(startsAt), slots: Number(slots) || 24,
+    prize: prize || "", mapName: mapName || "Bermuda",
+    entry: "Free", mode: "Solo BR",
+    status: "open", roomPublished: false,
+    note: note || "",
+    roomSettings: {
+      gloo: "Unlimited", skills: "Off", attributes: "Off",
+      loadout: "Off", revival: "Off", spectator: "Off", device: "Mobile only"
+    },
+    createdAt: serverTimestamp(),
+    createdBy: auth.currentUser ? auth.currentUser.uid : null
+  });
+  return ref.id;
+}
+
+async function publishRoomCode(matchId, code) {
+  await setDoc(doc(db, "matches", matchId, "private", "room"), {
+    code: String(code).trim(), publishedAt: serverTimestamp()
+  });
+  await updateDoc(doc(db, "matches", matchId), { roomPublished: true });
+  await audit(matchId, "room_published");
+}
+
+async function revokeRoomCode(matchId) {
+  await updateDoc(doc(db, "matches", matchId), { roomPublished: false, roomRevokedAt: serverTimestamp() });
+  await deleteDoc(doc(db, "matches", matchId, "private", "room"));
+  await audit(matchId, "room_revoked");
+}
+
+async function audit(matchId, action) {
+  try {
+    await setDoc(doc(collection(db, "audit")), {
+      at: serverTimestamp(), actor: auth.currentUser ? auth.currentUser.uid : null,
+      action, matchId
+    });
+  } catch (e) { /* an audit failure must never block the host */ }
+}
+
+async function setMatchStatus(matchId, status) {
+  await updateDoc(doc(db, "matches", matchId), { status });
+}
+
+async function setSlotStatus(matchId, mySlotId, status) {
+  await updateDoc(doc(db, "matches", matchId, "slots", mySlotId), { status });
+}
+
+async function assignSlot(matchId, n, player) {
+  await setDoc(doc(db, "matches", matchId, "slots", slotId(n)), {
+    uid: player.uid, name: player.name, ffId: player.ffId || "",
+    slot: n, status: "confirmed", at: serverTimestamp()
+  });
+}
+
+async function saveOfficialResults(matchId, rows, winner) {
+  for (const r of rows) {
+    if (!r.placement) continue;
+    await setDoc(doc(db, "matches", matchId, "results", r.uid), {
+      uid: r.uid, name: r.name, ffId: r.ffId || "",
+      placement: Number(r.placement), official: true, by: auth.currentUser.uid
+    }, { merge: true });
+  }
+  await updateDoc(doc(db, "matches", matchId), {
+    status: "published",
+    winner: winner ? { uid: winner.uid, name: winner.name, ffId: winner.ffId || "" } : null,
+    resultPublishedAt: serverTimestamp()
+  });
+}
+
+{ serverTimestamp, Timestamp, onSnapshot, doc, getDoc, updateDoc, collection, getDocs, query, where, orderBy, limit };
+
+const fb = { CHECKIN_OPENS_MIN, UNLOCK_MINUTES, assignSlot, audit, auth, bookSlot, checkIn, createMatch, db, getMatchOnce, getMyResult, getProfile, joinWaitlist, leaderboard, listMatches, listResults, listSlots, listWaitlist, publishRoomCode, readRoomCode, releaseMySlot, resetPassword, revokeRoomCode, saveOfficialResults, saveProfile, saveProfileFallback, setMatchStatus, setSlotStatus, signIn, signOutUser, signUp, slotId, submitProof, watchAuth, watchMatch, watchSlots };
+
+/* ===== admin.js ===== */
+// FF Arena — admin panel (host side).
+
+const view = $("#view");
+
+function guard() {
+  if (!state.profile || state.profile.role !== "admin") {
+    view.innerHTML = `<div class="card" style="margin-top:10px"><h2>Admin nahi ho</h2>
+      <p class="note" style="margin-top:6px">Ye page sirf host ke liye hai.</p></div>`;
+    return false;
+  }
+  return true;
+}
+
+async function renderAdmin() {
+  if (!guard()) return;
+  $("#tabs").hidden = false;
+  $$("#tabs a").forEach((a) => a.classList.toggle("active", a.dataset.tab === "admin"));
+  view.innerHTML = `<div class="spinner"></div>`;
+  let matches = [];
+  try { matches = await fb.listMatches(); } catch (e) { matches = []; }
+
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+  view.innerHTML = `
+    <div class="section-head"><span class="label">Host panel</span><span class="tiny">${matches.length} matches</span></div>
+    <section class="card">
+      <h2>Naya match banao</h2>
+      <form id="newMatch">
+        <div class="field"><label>Match ka naam</label><input name="title" required maxlength="60" placeholder="Sunday Solo BR #1"></div>
+        <div class="field"><label>Start (date + time)</label><input name="startsAt" type="datetime-local" required value="${local}"></div>
+        <div class="field"><label>Slots</label><input name="slots" type="number" min="2" max="48" value="24" required></div>
+        <div class="field"><label>Prize</label><input name="prize" maxlength="40" placeholder="Shop voucher + gift"></div>
+        <div class="field"><label>Map</label><input name="mapName" maxlength="24" placeholder="Bermuda"></div>
+        <div class="field"><label>Note (optional)</label><input name="note" maxlength="120" placeholder="Group me join karo, slot pehle aao pehle pao"></div>
+        <div id="nmErr" hidden class="err"></div>
+        <div style="height:14px"></div>
+        <button class="btn btn-primary" type="submit">Match banao</button>
+      </form>
+    </section>
+    <div class="section-head"><span class="label">Matches</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${matches.map((m) => `
+        <a class="card tight" href="#/admin/${m.id}" style="display:block">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+            <div><b>${esc(m.title)}</b><div class="note">${fmtWhen(m.startsAt)} · ${m.slots} slots</div></div>
+            ${statusChip(m.status, false)}
+          </div>
+        </a>`).join("") || `<div class="empty"><b>Koi match nahi</b>Upar se pehla match banao.</div>`}
+    </div>`;
+
+  $("#newMatch").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = new FormData(ev.target);
+    const btn = ev.target.querySelector("button");
+    btn.disabled = true; btn.textContent = "Ban raha hai…";
+    try {
+      const id = await fb.createMatch({
+        title: f.get("title"),
+        startsAt: new Date(f.get("startsAt")),
+        slots: Number(f.get("slots")),
+        prize: f.get("prize"),
+        mapName: f.get("mapName"),
+        note: f.get("note")
+      });
+      toast("Match ban gaya");
+      location.hash = `#/admin/${id}`;
+    } catch (e) {
+      const err = $("#nmErr"); err.textContent = errText(e); err.hidden = false;
+      btn.disabled = false; btn.textContent = "Match banao";
+    }
+  };
+}
+
+async function renderAdminMatch(matchId) {
+  if (!guard()) return;
+  $("#tabs").hidden = false;
+  view.innerHTML = `<div class="spinner"></div>`;
+  let match, slots, waitlist, results;
+  try {
+    match = await fb.getMatchOnce(matchId);
+    if (!match) { view.innerHTML = `<div class="card">Match nahi mila.</div>`; return; }
+    [slots, waitlist, results] = await Promise.all([
+      fb.listSlots(matchId), fb.listWaitlist(matchId), fb.listResults(matchId)
+    ]);
+  } catch (e) {
+    view.innerHTML = `<div class="card">${esc(errText(e))}</div>`; return;
+  }
+  const slotRows = Object.values(slots).sort((a, b) => (a.slot || 0) - (b.slot || 0));
+  const taken = slotRows.length;
+  const checkedIn = slotRows.filter((s) => s.status === "checked_in").length;
+  const byUid = {};
+  results.forEach((r) => { byUid[r.uid || r.id] = r; });
+  let roomCode = null;
+  try { const r = await fb.readRoomCode(matchId); if (r.state === "unlocked") roomCode = r.code; } catch (e) {}
+
+  view.innerHTML = `
+    <a href="#/admin" class="tiny" style="color:var(--muted)">← Host panel</a>
+    <section class="card" style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div><h2>${esc(match.title)}</h2><div class="note">${fmtWhen(match.startsAt)} · ${match.slots} slots</div></div>
+        ${statusChip(match.status, false)}
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>${taken}</b><span>Booked</span></div>
+        <div class="stat"><b>${checkedIn}</b><span>Checked in</span></div>
+        <div class="stat"><b>${waitlist.length}</b><span>Waitlist</span></div>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn small" id="stOpen">Booking kholo</button>
+        <button class="btn small" id="stLive">Match live</button>
+        <button class="btn small" id="stClosed">Booking band</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Room ID</h2>
+      <p class="note" style="margin-top:4px">Code server par rehta hai. Player ko sirf match se 15 min pehle, confirmed slot walon ko dikhta hai.</p>
+      ${match.roomPublished ? `<div class="kv" style="margin-top:10px"><span>Status</span><b>Published${roomCode ? " · " + esc(roomCode) : ""}</b></div>` : `<div class="kv" style="margin-top:10px"><span>Status</span><b>Locked</b></div>`}
+      <div class="field"><label>${match.roomPublished ? "Naya room code (purana replace hoga)" : "Room code"}</label><input id="roomInput" inputmode="numeric" maxlength="12" placeholder="12345678"></div>
+      <div style="height:12px"></div>
+      <button class="btn btn-primary" id="pubRoom">${match.roomPublished ? "Naya code publish karo" : "Room ID publish karo"}</button>
+      ${match.roomPublished ? `<div style="height:8px"></div><button class="btn btn-danger" id="revokeRoom">Room ID revoke karo (leak ho gaya)</button>` : ""}
+    </section>
+
+    <div class="section-head"><span class="label">Check-in board</span><span class="tiny">${checkedIn}/${taken}</span></div>
+    <section class="card tight">
+      ${slotRows.length ? `<div class="rows">${slotRows.map((s) => {
+        const st = s.status === "checked_in" ? "checked_in" : s.status === "no_show" ? "no_show" : "confirmed";
+        const label = st === "checked_in" ? "In" : st === "no_show" ? "No show" : "—";
+        return `<div class="row">
+          <div class="n">${s.slot}</div>
+          <div class="grow"><b>${esc(s.name)}</b><span>FF ${esc(s.ffId)}</span></div>
+          <button class="btn small ${st === "checked_in" ? "btn-primary" : ""}" data-ci="${s.id}">${label}</button>
+          <button class="btn small" data-ns="${s.id}">NS</button>
+        </div>`;
+      }).join("")}</div>` : `<div class="empty"><b>Abhi koi slot nahi</b>Players book karenge to yahan dikhega.</div>`}
+      ${waitlist.length ? `
+        <h3 style="margin-top:16px">Waitlist</h3>
+        <div class="rows" style="margin-top:8px">${waitlist.map((w) => `
+          <div class="row"><div class="grow"><b>${esc(w.name)}</b><span>FF ${esc(w.ffId)}</span></div>
+          <button class="btn small" data-promote="${esc(w.uid)}" data-name="${esc(w.name)}" data-ff="${esc(w.ffId)}">Slot do</button></div>`).join("")}</div>` : ""}
+    </section>
+
+    <div class="section-head"><span class="label">Result</span><span class="tiny">${match.status === "published" ? "Published" : "Pending"}</span></div>
+    <section class="card">
+      ${match.status === "published" && match.winner ? `<p class="note">Winner: <b>${esc(match.winner.name)}</b></p><div style="height:10px"></div>` : ""}
+      <p class="note">Winner chuno, phir har row me placement bharo (#1, #2, #3...). Publish karte hi leaderboard me chala jayega.</p>
+      <div class="field"><label>Winner</label>
+        <select id="winnerSel">
+          <option value="">— chuno —</option>
+          ${slotRows.map((s) => `<option value="${esc(s.uid)}" data-name="${esc(s.name)}" data-ff="${esc(s.ffId)}" ${match.winner && match.winner.uid === s.uid ? "selected" : ""}>Slot ${s.slot} · ${esc(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="rows" style="margin-top:14px">
+        ${slotRows.map((s) => {
+          const r = byUid[s.uid] || {};
+          return `<div class="row">
+            <div class="n">${s.slot}</div>
+            <div class="grow"><b>${esc(s.name)}</b><span>${r.proof ? "proof ✓" : "proof —"}${r.claimPlacement ? " · claim #" + r.claimPlacement : ""}</span></div>
+            <input class="place" data-uid="${esc(s.uid)}" data-name="${esc(s.name)}" data-ff="${esc(s.ffId)}"
+              value="${r.placement || ""}" inputmode="numeric" maxlength="2"
+              style="width:52px;text-align:center;background:#0d0d11;border:1px solid var(--line-2);border-radius:9px;padding:7px;color:var(--text)">
+          </div>`;
+        }).join("") || `<div class="empty"><b>Koi player nahi</b></div>`}
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn btn-primary" id="pubResult">Result publish karo</button>
+      <p class="note" style="margin-top:10px">Publish ke baad players ko winner aur leaderboard dikhega.</p>
+    </section>`;
+
+  const setStatus = async (st) => {
+    try { await fb.setMatchStatus(matchId, st); toast("Status: " + st); renderAdminMatch(matchId); }
+    catch (e) { toast(errText(e)); }
+  };
+  $("#stOpen").onclick = () => setStatus("open");
+  $("#stLive").onclick = () => setStatus("live");
+  $("#stClosed").onclick = () => setStatus("closed");
+
+  $("#pubRoom").onclick = async () => {
+    const code = $("#roomInput").value.trim();
+    if (code.length < 4) return toast("Room code daalo");
+    openSheet(`<button class="close" data-close>✕</button>
+      <h2>Room ID publish karein?</h2>
+      <p class="note" style="margin-top:6px">Code <b>${esc(code)}</b>. Confirmed players ko match se 15 min pehle dikhega.</p>
+      <div style="height:16px"></div>
+      <button class="btn btn-primary" id="doPub">Haan, publish karo</button>
+      <div style="height:8px"></div><button class="btn btn-ghost" data-close>Nahi</button>`);
+    $("#doPub").onclick = async () => {
+      try { await fb.publishRoomCode(matchId, code); closeSheet(); toast("Room ID publish ho gaya"); renderAdminMatch(matchId); }
+      catch (e) { closeSheet(); toast(errText(e)); }
+    };
+  };
+
+  const rv = $("#revokeRoom");
+  if (rv) rv.onclick = async () => {
+    openSheet(`<button class="close" data-close>✕</button>
+      <h2>Room ID revoke karein?</h2>
+      <p class="note" style="margin-top:6px">Code turant band ho jayega. Naya code publish karna padega, players ko dobara dikhega.</p>
+      <div style="height:16px"></div>
+      <button class="btn btn-danger" id="doRevoke">Haan, revoke karo</button>
+      <div style="height:8px"></div><button class="btn btn-ghost" data-close>Nahi</button>`);
+    $("#doRevoke").onclick = async () => {
+      try { await fb.revokeRoomCode(matchId); closeSheet(); toast("Room ID revoke ho gaya"); renderAdminMatch(matchId); }
+      catch (e) { closeSheet(); toast(errText(e)); }
+    };
+  };
+
+  $$("[data-ci]").forEach((b) => b.onclick = async () => {
+    try { await fb.setSlotStatus(matchId, b.dataset.ci, "checked_in"); renderAdminMatch(matchId); }
+    catch (e) { toast(errText(e)); }
+  });
+  $$("[data-ns]").forEach((b) => b.onclick = async () => {
+    try { await fb.setSlotStatus(matchId, b.dataset.ns, "no_show"); renderAdminMatch(matchId); }
+    catch (e) { toast(errText(e)); }
+  });
+  $$("[data-promote]").forEach((b) => b.onclick = async () => {
+    const free = [];
+    for (let n = 1; n <= (match.slots || 24); n++) if (!slots[fb.slotId(n)]) free.push(n);
+    if (!free.length) return toast("Koi slot khali nahi");
+    try {
+      await fb.assignSlot(matchId, free[0], { uid: b.dataset.promote, name: b.dataset.name, ffId: b.dataset.ff });
+      toast(`Slot ${free[0]} de diya`);
+      renderAdminMatch(matchId);
+    } catch (e) { toast(errText(e)); }
+  });
+
+  $("#pubResult").onclick = async () => {
+    const rows = $$("input.place").map((i) => ({
+      uid: i.dataset.uid, name: i.dataset.name, ffId: i.dataset.ff, placement: i.value.trim()
+    })).filter((r) => r.placement);
+    if (!rows.length) return toast("Kam se kam winner ka placement bharo");
+    const winUid = $("#winnerSel").value;
+    const opt = $("#winnerSel").selectedOptions[0];
+    const winner = winUid ? { uid: winUid, name: opt.dataset.name, ffId: opt.dataset.ff } : null;
+    const hasFirst = rows.some((r) => Number(r.placement) === 1);
+    if (!winner && !hasFirst) return toast("Winner chuno ya kisi ko #1 do");
+    const finalRows = winner && !hasFirst ? [{ uid: winner.uid, name: winner.name, ffId: winner.ffId, placement: 1 }, ...rows] : rows;
+    openSheet(`<button class="close" data-close>✕</button>
+      <h2>Result publish karein?</h2>
+      <p class="note" style="margin-top:6px">${winner ? "Winner: <b>" + esc(winner.name) + "</b>" : "Winner #1 se decide hoga"}. ${finalRows.length} players ka placement jayega.</p>
+      <div style="height:16px"></div>
+      <button class="btn btn-primary" id="doRes">Haan, publish karo</button>
+      <div style="height:8px"></div><button class="btn btn-ghost" data-close>Nahi</button>`);
+    $("#doRes").onclick = async () => {
+      try {
+        await fb.saveOfficialResults(matchId, finalRows, winner || finalRows.find((r) => Number(r.placement) === 1));
+        closeSheet(); toast("Result publish ho gaya"); renderAdminMatch(matchId);
+      } catch (e) { closeSheet(); toast(errText(e)); }
+    };
+  };
+}
+
+/* ===== app.js ===== */
+// FF Arena — player app.
+
+const view = $("#view");
+
+/* ---------------- shell ---------------- */
+function setTabs(active) {
+  const tabs = $("#tabs");
+  const signedIn = !!state.user;
+  tabs.hidden = !signedIn;
+  $$("#tabs a").forEach((a) => a.classList.toggle("active", a.dataset.tab === active));
+  $("#adminTab").hidden = !(state.profile && state.profile.role === "admin");
+  const btn = $("#accountBtn");
+  if (state.profile) {
+    btn.hidden = false;
+    btn.textContent = state.profile.name.split(" ")[0];
+    btn.onclick = () => { location.hash = "#/profile"; };
+  } else { btn.hidden = true; }
+}
+
+function clearLive() {
+  state.unsubs.forEach((u) => { try { u(); } catch (e) {} });
+  state.unsubs = [];
+  if (state.tick) { clearInterval(state.tick); state.tick = null; }
+  if (state.retry) { clearInterval(state.retry); state.retry = null; }
+}
+
+function startTicker(onDone) {
+  if (state.tick) clearInterval(state.tick);
+  state.tick = setInterval(() => {
+    let due = false;
+    $$("[data-until]").forEach((el) => {
+      const until = Number(el.dataset.until);
+      const ms = until - Date.now();
+      el.textContent = countdownText(ms);
+      if (ms <= 0) due = true;
+    });
+    if (due && onDone) { clearInterval(state.tick); state.tick = null; onDone(); }
+  }, 1000);
+}
+
+/* ---------------- auth ---------------- */
+function renderAuth(mode = "in") {
+  clearLive();
+  setTabs("");
+  const isIn = mode === "in";
+  view.innerHTML = `
+    <section class="hero" style="margin-top:8px">
+      <div class="kicker">Mandsaur · Free Fire</div>
+      <h1>Solo BR. Ek match.<br>Last player standing.</h1>
+      <div class="sub">Free entry. 24 slots. Room ID match se 15 minute pehle, sirf confirmed players ko.</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>24</b><span>Slots</span></div>
+        <div class="hero-stat"><b>Free</b><span>Entry</span></div>
+        <div class="hero-stat"><b>Solo</b><span>Mode</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs2">
+        <button class="${isIn ? "on" : ""}" data-mode="in">Sign in</button>
+        <button class="${isIn ? "" : "on"}" data-mode="up">New account</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        ${isIn ? "" : `
+        <div class="field"><label>Naam</label><input name="name" placeholder="Rahul Maida" required maxlength="40"></div>
+        <div class="field"><label>Free Fire ID</label><input name="ffId" placeholder="1234567890" required inputmode="numeric" maxlength="16"></div>
+        <div class="field"><label>Phone (optional)</label><input name="phone" placeholder="98xxxxxxxx" inputmode="tel" maxlength="14"></div>`}
+        <div class="field"><label>Email</label><input name="email" type="email" placeholder="tumhara@email.com" required autocomplete="email"></div>
+        <div class="field"><label>Password</label><input name="password" type="password" placeholder="kam se kam 6 character" required minlength="6" autocomplete="${isIn ? "current-password" : "new-password"}"></div>
+        <div id="authErr" hidden class="err"></div>
+        <div style="height:14px"></div>
+        <button class="btn btn-primary" type="submit" id="authSubmit">${isIn ? "Sign in" : "Account banao"}</button>
+      </form>
+      ${isIn ? `<p class="note" style="margin-top:12px">Password bhool gaye? <a href="#" id="forgot" style="color:var(--orange-2)">Reset link bhejo</a></p>` : ""}
+    </section>
+    <p class="note" style="text-align:center;padding:0 10px">Entry free hai. Koi paisa nahi, koi wallet nahi. Sirf khelne ke liye.</p>
+  `;
+  $$("[data-mode]").forEach((b) => b.onclick = () => renderAuth(b.dataset.mode));
+  const form = $("#authForm");
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const btn = $("#authSubmit");
+    const err = $("#authErr");
+    const f = new FormData(form);
+    err.hidden = true;
+    btn.disabled = true; btn.textContent = "Ruk jao...";
+    try {
+      if (isIn) {
+        await fb.signIn(f.get("email"), f.get("password"));
+      } else {
+        await fb.signUp({
+          name: f.get("name"), ffId: f.get("ffId"), phone: f.get("phone"),
+          email: f.get("email"), password: f.get("password")
+        });
+      }
+      // auth state change takes over
+    } catch (e) {
+      err.textContent = errText(e);
+      err.hidden = false;
+      btn.disabled = false; btn.textContent = isIn ? "Sign in" : "Account banao";
+    }
+  };
+  const forgot = $("#forgot");
+  if (forgot) forgot.onclick = async (ev) => {
+    ev.preventDefault();
+    const email = form.querySelector('[name="email"]').value.trim();
+    if (!email) return toast("Pehle email likho");
+    try { await fb.resetPassword(email); toast("Reset link email par bhej diya"); }
+    catch (e) { toast(errText(e)); }
+  };
+}
+
+/* ---------------- home ---------------- */
+function matchCard(m, taken) {
+  const slots = m.slots || 24;
+  const pct = Math.min(100, Math.round((taken / slots) * 100));
+  const full = taken >= slots;
+  const ms = msUntil(m.startsAt);
+  return `
+    <a class="contest" href="#/match/${m.id}">
+      <div class="top">
+        <div>
+          <h3>${esc(m.title)}</h3>
+          <div class="meta">${fmtWhen(m.startsAt)} · ${esc(m.mode || "Solo BR")}</div>
+        </div>
+        ${statusChip(m.status, full)}
+      </div>
+      <div class="strip">
+        <span class="pill"><b>${esc(m.prize || "Prize")}</b></span>
+        <span class="pill">${slots - taken} slots left</span>
+        ${ms > 0 ? `<span class="pill">${countdownText(ms)} baaki</span>` : ""}
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="bar-label"><span>${taken}/${slots} booked</span><span>${esc(m.mapName || "Bermuda")}</span></div>
+    </a>`;
+}
+
+async function renderHome() {
+  clearLive();
+  setTabs("matches");
+  view.innerHTML = `<div class="spinner"></div>`;
+  let matches = [];
+  try { matches = await fb.listMatches(); }
+  catch (e) { view.innerHTML = `<div class="card"><b>Load nahi hua</b><p class="note">${esc(errText(e))}</p></div>`; return; }
+
+  const now = Date.now();
+  const upcoming = matches.filter((m) => m.status !== "published" && msUntil(m.startsAt) > -30 * 60 * 1000);
+  upcoming.sort((a, b) => msUntil(a.startsAt) - msUntil(b.startsAt));
+  const next = upcoming[0] || matches[0] || null;
+
+  const counts = {};
+  await Promise.all(matches.slice(0, 10).map(async (m) => {
+    try { const s = await fb.listSlots(m.id); counts[m.id] = Object.keys(s).length; }
+    catch (e) { counts[m.id] = 0; }
+  }));
+
+  if (!matches.length) {
+    view.innerHTML = `
+      <section class="hero"><div class="kicker">Mandsaur · Free Fire</div>
+        <h1>Abhi koi match<br>announce nahi hua</h1>
+        <div class="sub">Agla match announce hote hi yahan dikhega. Group me link aayega.</div>
+      </section>`;
+    return;
+  }
+
+  const nextTaken = counts[next.id] || 0;
+  const left = (next.slots || 24) - nextTaken;
+  view.innerHTML = `
+    <section class="hero">
+      <div class="kicker">Next match · ${esc(next.mode || "Solo BR")}</div>
+      <h1>${esc(next.title)}</h1>
+      <div class="sub">${fmtWhen(next.startsAt)} · Room ID match se 15 min pehle</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>${left}</b><span>Slots left</span></div>
+        <div class="hero-stat"><b>${esc(next.prize || "—")}</b><span>Prize</span></div>
+        <div class="hero-stat"><b data-until="${msUntil(next.startsAt) + now}">${countdownText(msUntil(next.startsAt))}</b><span>Start</span></div>
+      </div>
+      <div style="height:14px"></div>
+      <a class="btn btn-primary" href="#/match/${next.id}">${left > 0 ? "Slot book karo" : "Lobby dekho"}</a>
+    </section>
+
+    <div class="section-head"><span class="label">All matches</span><span class="tiny">${matches.length} total</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      ${matches.map((m) => matchCard(m, counts[m.id] || 0)).join("")}
+    </div>`;
+  startTicker(() => {});
+}
+
+/* ---------------- match detail ---------------- */
+async function renderMatch(matchId) {
+  clearLive();
+  setTabs("matches");
+  view.innerHTML = `<div class="spinner"></div>`;
+
+  let match = null, slots = {}, waitlist = [];
+  try {
+    match = await fb.getMatchOnce(matchId);
+    if (!match) { view.innerHTML = `<div class="card">Match nahi mila.</div>`; return; }
+    [slots, waitlist] = await Promise.all([fb.listSlots(matchId), fb.listWaitlist(matchId)]);
+  } catch (e) {
+    view.innerHTML = `<div class="card"><b>Load nahi hua</b><p class="note">${esc(errText(e))}</p></div>`; return;
+  }
+
+  paintMatch(match, slots, waitlist);
+
+  state.unsubs.push(fb.watchMatch(matchId, (m) => { if (m) { match = m; paintMatch(match, slots, waitlist); } }));
+  state.unsubs.push(fb.watchSlots(matchId, (s) => { slots = s; paintMatch(match, slots, waitlist); }));
+}
+
+function mySlotOf(slots, uid) {
+  return Object.values(slots).find((s) => s.uid === uid) || null;
+}
+
+function paintMatch(match, slots, waitlist) {
+  const uid = state.user.uid;
+  const mine = mySlotOf(slots, uid);
+  const slotsTotal = match.slots || 24;
+  const taken = Object.keys(slots).length;
+  const full = taken >= slotsTotal;
+  const startMs = msUntil(match.startsAt);
+  const unlockMs = startMs - fb.UNLOCK_MINUTES * 60 * 1000;
+  const checkinOpen = startMs <= fb.CHECKIN_OPENS_MIN * 60 * 1000 && startMs > 0;
+  const started = startMs <= 0;
+  const published = match.status === "published";
+
+  const grid = [];
+  for (let n = 1; n <= slotsTotal; n++) {
+    const id = fb.slotId(n);
+    const s = slots[id];
+    let cls = "slot free";
+    if (s) cls = s.uid === uid ? "slot mine" : "slot taken";
+    const label = s ? (s.uid === uid ? "★" : "•") : String(n);
+    const title = s ? esc(s.name) : `Slot ${n} free`;
+    grid.push(`<button class="${cls}" data-slot="${n}" title="${title}" ${s && s.uid !== uid ? "disabled" : ""}>${label}</button>`);
+  }
+
+  const checkedIn = mine && mine.status === "checked_in";
+  const windowClosed = startMs < -30 * 60 * 1000;
+  const vault = published ? "" : `
+    <section class="vault ${checkedIn ? "" : "locked"}" id="vault">
+      <div class="lockrow">
+        <div class="glyph" id="vaultGlyph">🔒</div>
+        <div style="flex:1">
+          <h3>Room ID</h3>
+          <div class="countdown" id="vaultLine">${
+            !mine ? "Sirf slot walon ko dikhega"
+            : windowClosed ? "Band ho gaya — match shuru ho chuka hai"
+            : !checkedIn ? (checkinOpen ? "Check-in karo, tabhi room ID khulega" : `Check-in ${Math.round(fb.CHECKIN_OPENS_MIN/60)} ghante pehle khulta hai`)
+            : unlockMs > 0 ? `Match se 15 min pehle khulega · <b data-until="${Date.now() + unlockMs}">${countdownText(unlockMs)}</b> baaki`
+            : "Khul raha hai…"
+          }</div>
+        </div>
+      </div>
+      ${mine && !checkedIn && !windowClosed ? `<div style="height:12px"></div><button class="btn btn-primary" id="vaultCheckin">Check-in karo</button>` : ""}
+      <div id="vaultCode"></div>
+    </section>`;
+
+  view.innerHTML = `
+    <section class="card" style="margin-top:6px">
+      <div class="top" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div>
+          <div class="kicker tiny" style="color:var(--orange-2);letter-spacing:.12em;text-transform:uppercase;font-weight:800">${esc(match.mode || "Solo BR")} · ${esc(match.mapName || "Bermuda")}</div>
+          <h1 style="font-size:23px;margin-top:6px">${esc(match.title)}</h1>
+          <div class="note" style="margin-top:6px">${fmtWhen(match.startsAt)}</div>
+        </div>
+        ${statusChip(match.status, full)}
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>${esc(match.prize || "—")}</b><span>Prize</span></div>
+        <div class="stat"><b>${taken}/${slotsTotal}</b><span>Slots</span></div>
+        <div class="stat"><b>Free</b><span>Entry</span></div>
+      </div>
+      ${match.note ? `<p class="note" style="margin-top:12px">${esc(match.note)}</p>` : ""}
+    </section>
+
+    ${vault}
+
+    ${mine ? `
+      <section class="card tight">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h3>Slot ${mine.slot} tumhara hai</h3>
+            <div class="note">${esc(mine.name)} · FF ID ${esc(mine.ffId)}</div>
+          </div>
+          <span class="chip ${mine.status === "checked_in" ? "result" : "open"}">${mine.status === "checked_in" ? "Checked in" : "Confirmed"}</span>
+        </div>
+        <div style="height:12px"></div>
+        ${checkinOpen && mine.status !== "checked_in" ? `<button class="btn btn-primary" id="checkinBtn">Check-in karo</button>` : ""}
+        ${started && !published ? `<a class="btn" href="#/proof/${match.id}">Result submit karo</a>` : ""}
+        ${!started ? `<button class="btn btn-danger" id="cancelBtn">Slot chhodo</button>` : ""}
+      </section>` : ""}
+
+    ${published && match.winner ? `
+      <section class="card" style="border-color:rgba(43,217,123,.35);background:linear-gradient(160deg,rgba(43,217,123,.12),var(--surface))">
+        <div class="kicker tiny" style="color:#5fe39c;letter-spacing:.12em;text-transform:uppercase;font-weight:800">Result</div>
+        <h2 style="margin-top:6px">Winner: ${esc(match.winner.name)}</h2>
+        <p class="note">FF ID ${esc(match.winner.ffId || "—")} · ${esc(match.prize || "Prize")}</p>
+      </section>` : ""}
+
+    <div class="section-head"><span class="label">Slots</span><span class="tiny">${full ? "Full" : `${slotsTotal - taken} free`}</span></div>
+    <section class="card tight">
+      <div class="slot-grid">${grid.join("")}</div>
+      <p class="note" style="margin-top:12px">★ tumhara slot · • bhara hua · number = free slot. Slot tap karke book karo.</p>
+      ${!mine && full && !published ? `<div style="height:12px"></div><button class="btn" id="waitBtn">Waitlist me lag jao</button>` : ""}
+      ${waitlist.length ? `<p class="note" style="margin-top:10px">Waitlist: ${waitlist.length} player</p>` : ""}
+    </section>
+
+    <div class="section-head"><span class="label">Room settings</span><span class="tiny">Host set karega</span></div>
+    <section class="card tight">
+      ${Object.entries(match.roomSettings || {}).map(([k, v]) => `
+        <div class="kv"><span>${esc(labelFor(k))}</span><b>${esc(v)}</b></div>`).join("")}
+      <p class="note" style="margin-top:10px">Ye settings host match se pehle set karega. Baad me argue nahi chalega.</p>
+    </section>
+  `;
+
+  // wiring
+  $$("[data-slot]").forEach((b) => {
+    b.onclick = () => {
+      const n = Number(b.dataset.slot);
+      const s = slots[fb.slotId(n)];
+      if (s && s.uid !== uid) return;
+      if (mine) return toast("Tumhara slot pehle se hai");
+      if (full) return toast("Lobby full hai");
+      openSheet(`
+        <button class="close" data-close>✕</button>
+        <h2>Slot ${n} book karein?</h2>
+        <p class="note" style="margin-top:6px">${esc(state.profile.name)} · FF ID ${esc(state.profile.ffId)}</p>
+        <div style="height:16px"></div>
+        <button class="btn btn-primary" id="confirmBook">Haan, slot ${n} pakka</button>
+        <div style="height:8px"></div>
+        <button class="btn btn-ghost" data-close>Nahi</button>`);
+      $("#confirmBook").onclick = async () => {
+        try {
+          await fb.bookSlot(match.id, n, state.profile);
+          closeSheet();
+          toast(`Slot ${n} pakka ho gaya`);
+        } catch (e) {
+          closeSheet();
+          toast(/permission-denied/.test(String(e.code)) ? "Ye slot abhi kisi ne le liya" : errText(e));
+        }
+      };
+    };
+  });
+
+  const vci = $("#vaultCheckin");
+  if (vci) vci.onclick = async () => {
+    try { await fb.checkIn(match.id, mine.id); toast("Check-in ho gaya"); }
+    catch (e) { toast(errText(e)); }
+  };
+  const ci = $("#checkinBtn");
+  if (ci) ci.onclick = async () => {
+    try { await fb.checkIn(match.id, mine.id); toast("Check-in ho gaya. Match time par ready raho."); }
+    catch (e) { toast(errText(e)); }
+  };
+  const cb = $("#cancelBtn");
+  if (cb) cb.onclick = async () => {
+    openSheet(`
+      <button class="close" data-close>✕</button>
+      <h2>Slot chhodna hai?</h2>
+      <p class="note" style="margin-top:6px">Slot ${mine.slot} free ho jayega aur koi aur le sakta hai.</p>
+      <div style="height:16px"></div>
+      <button class="btn btn-danger" id="confirmCancel">Haan, chhod do</button>
+      <div style="height:8px"></div>
+      <button class="btn btn-ghost" data-close>Rehne do</button>`);
+    $("#confirmCancel").onclick = async () => {
+      try { await fb.releaseMySlot(match.id, mine.id); closeSheet(); toast("Slot chhod diya"); }
+      catch (e) { closeSheet(); toast(errText(e)); }
+    };
+  };
+  const wb = $("#waitBtn");
+  if (wb) wb.onclick = async () => {
+    try { await fb.joinWaitlist(match.id, state.profile); toast("Waitlist me lag gaye. Slot khali hote hi number aayega."); }
+    catch (e) { toast(errText(e)); }
+  };
+
+  // room code
+  if (!published && checkedIn && !windowClosed) {
+    const loadCode = async (auto) => {
+      const r = await fb.readRoomCode(match.id);
+      const box = $("#vaultCode");
+      const line = $("#vaultLine");
+      if (!box) return;
+      if (r.state === "unlocked") {
+        box.innerHTML = `
+          <div class="code">${esc(r.code)}</div>
+          <p class="note">Room ID kisi ko share mat karo. Share kiya to tumhara slot cancel.</p>
+          <div style="height:12px"></div>
+          <button class="btn small" id="copyCode">Copy</button>`;
+        const vault = $("#vault"); if (vault) { vault.classList.add("unlocked"); vault.classList.remove("locked"); }
+        const g = $("#vaultGlyph"); if (g) g.textContent = "🔓";
+        if (line) line.innerHTML = "Khul gaya · abhi join karo";
+        const cc = $("#copyCode");
+        if (cc) cc.onclick = async () => { const ok = await copyText(r.code); toast(ok ? "Room ID copy ho gaya" : "Copy nahi hua, haath se likho"); };
+        if (state.retry) { clearInterval(state.retry); state.retry = null; }
+      } else if (r.state === "locked") {
+        if (line) line.innerHTML = unlockMs > 0
+          ? `Match se 15 min pehle khulega · <b data-until="${Date.now() + unlockMs}">${countdownText(unlockMs)}</b> baaki`
+          : "Server se unlock hone ka wait… (phone ka time aage ho sakta hai)";
+        if (auto && !state.retry && unlockMs <= 0) {
+          state.retry = setInterval(() => loadCode(true), 10000);
+        }
+      }
+    };
+    loadCode(false);
+    if (unlockMs > 0) {
+      startTicker(() => loadCode(true));
+    }
+  } else if (!published && !mine) {
+    // nothing to load
+  }
+}
+
+function labelFor(k) {
+  return ({
+    gloo: "Gloo Wall", skills: "Character skills", attributes: "Gun attributes",
+    loadout: "Loadout", revival: "Revival", spectator: "Spectator", device: "Device"
+  })[k] || k;
+}
+
+/* ---------------- proof submit ---------------- */
+async function renderProof(matchId) {
+  clearLive();
+  setTabs("matches");
+  view.innerHTML = `<div class="spinner"></div>`;
+  let match, slots, existing = null;
+  try {
+    match = await fb.getMatchOnce(matchId);
+    slots = await fb.listSlots(matchId);
+    existing = await fb.getMyResult(matchId, state.user.uid);
+  } catch (e) {
+    view.innerHTML = `<div class="card">${esc(errText(e))}</div>`; return;
+  }
+  const mine = mySlotOf(slots, state.user.uid);
+  if (!mine) { view.innerHTML = `<div class="card">Tumhara slot nahi mila is match me.</div>`; return; }
+
+  view.innerHTML = `
+    <div class="section-head"><span class="label">Result submit</span><span class="tiny">${esc(match.title)}</span></div>
+    <section class="card">
+      <h2>Apna result bhejo</h2>
+      <p class="note" style="margin-top:6px">Final placement host verify karega. Screenshot proof se verify karna aasan hota hai.</p>
+      <div class="field">
+        <label>Tumhara placement</label>
+        <select id="claim">
+          ${Array.from({ length: match.slots || 24 }, (_, i) => i + 1).map((n) =>
+            `<option value="${n}" ${existing && existing.claimPlacement === n ? "selected" : ""}>#${n}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <label>Screenshot (optional)</label>
+        <input type="file" id="proofFile" accept="image/*">
+        <span class="hint">Result screen ka screenshot. Auto chhota ho jayega.</span>
+      </div>
+      ${existing && existing.proof ? `<img class="proof" src="${existing.proof}" alt="submitted proof">` : ""}
+      <div id="proofErr" hidden class="err"></div>
+      <div style="height:14px"></div>
+      <button class="btn btn-primary" id="sendProof">${existing ? "Update karo" : "Submit karo"}</button>
+      <div style="height:8px"></div>
+      <a class="btn btn-ghost" href="#/match/${match.id}">Wapas</a>
+    </section>`;
+
+  let dataUrl = existing && existing.proof ? existing.proof : null;
+  const fileInput = $("#proofFile");
+  fileInput.onchange = async () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    try { dataUrl = await shrinkImage(f); toast("Screenshot ready"); }
+    catch (e) { toast("Screenshot padha nahi ja saka"); }
+  };
+  $("#sendProof").onclick = async () => {
+    const btn = $("#sendProof"); const err = $("#proofErr");
+    err.hidden = true; btn.disabled = true; btn.textContent = "Bhej raha hoon…";
+    try {
+      await fb.submitProof(match.id, state.user.uid, {
+        name: state.profile.name, ffId: state.profile.ffId,
+        claimPlacement: $("#claim").value, proof: dataUrl
+      });
+      toast("Result bhej diya");
+      location.hash = `#/match/${match.id}`;
+    } catch (e) {
+      err.textContent = errText(e); err.hidden = false;
+      btn.disabled = false; btn.textContent = "Submit karo";
+    }
+  };
+}
+
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 900;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.62));
+    };
+    img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+    img.src = url;
+  });
+}
+
+/* ---------------- leaderboard ---------------- */
+async function renderBoard() {
+  clearLive();
+  setTabs("board");
+  view.innerHTML = `<div class="spinner"></div>`;
+  let rows = [];
+  try { rows = await fb.leaderboard(); } catch (e) { rows = []; }
+  view.innerHTML = `
+    <div class="section-head"><span class="label">Leaderboard</span><span class="tiny">Placement points</span></div>
+    ${rows.length ? `<section class="rows">
+      ${rows.map((r, i) => `
+        <div class="row ${i === 0 ? "lead" : ""} ${r.uid === state.user.uid ? "me" : ""}">
+          <div class="medal ${i < 3 ? "g" + (i + 1) : ""}">${i + 1}</div>
+          <div class="grow"><b>${esc(r.name)}</b><span>${r.wins} win · ${r.matches} match</span></div>
+          <div class="val">${r.points}</div>
+        </div>`).join("")}
+    </section>` : `<div class="empty"><b>Abhi koi result publish nahi hua</b>Pehla match khatam hote hi yahan table banega.</div>`}
+    <section class="card tight">
+      <h3>Points kaise milte hain</h3>
+      <div class="kv"><span>#1</span><b>10 points</b></div>
+      <div class="kv"><span>#2</span><b>7 points</b></div>
+      <div class="kv"><span>#3</span><b>5 points</b></div>
+      <div class="kv"><span>#4 – #5</span><b>3 points</b></div>
+      <div class="kv"><span>#6 – #12</span><b>1 point</b></div>
+    </section>`;
+}
+
+/* ---------------- profile ---------------- */
+async function renderProfile() {
+  clearLive();
+  setTabs("profile");
+  let board = [];
+  try { board = await fb.leaderboard(); } catch (e) {}
+  const me = board.find((r) => r.uid === state.user.uid);
+  const p = state.profile;
+  view.innerHTML = `
+    <section class="card" style="margin-top:6px">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="mark" style="width:52px;height:52px;border-radius:16px;font-size:16px">${esc(initialsOf(p.name))}</div>
+        <div style="flex:1;min-width:0">
+          <h2 style="font-size:19px">${esc(p.name)}</h2>
+          <div class="note">FF ID ${esc(p.ffId)}${p.phone ? " · " + esc(p.phone) : ""}</div>
+        </div>
+        ${p.role === "admin" ? `<span class="adminbadge">Admin</span>` : ""}
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>${me ? me.matches : 0}</b><span>Matches</span></div>
+        <div class="stat"><b>${me ? me.wins : 0}</b><span>Wins</span></div>
+        <div class="stat"><b>${me ? me.points : 0}</b><span>Points</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Details badlo</h3>
+      <div class="field"><label>Naam</label><input id="pName" value="${esc(p.name)}" maxlength="40"></div>
+      <div class="field"><label>Free Fire ID</label><input id="pFf" value="${esc(p.ffId)}" inputmode="numeric" maxlength="16"></div>
+      <div class="field"><label>Phone</label><input id="pPhone" value="${esc(p.phone || "")}" inputmode="tel" maxlength="14"></div>
+      <div style="height:14px"></div>
+      <button class="btn" id="saveProfile">Save karo</button>
+    </section>
+    <section class="card tight">
+      <div class="kv"><span>Email</span><b>${esc(p.email || state.user.email || "")}</b></div>
+      <div class="kv"><span>Entry</span><b>Free</b></div>
+    </section>
+    <button class="btn btn-ghost" id="signOut">Sign out</button>`;
+  $("#saveProfile").onclick = async () => {
+    const name = $("#pName").value.trim(), ffId = $("#pFf").value.trim(), phone = $("#pPhone").value.trim();
+    if (name.length < 2 || !ffId) return toast("Naam aur FF ID zaroori hai");
+    try {
+      await fb.saveProfile(state.user.uid, { name, ffId, phone });
+      state.profile = { ...state.profile, name, ffId, phone };
+      toast("Save ho gaya");
+      renderProfile();
+    } catch (e) { toast(errText(e)); }
+  };
+  $("#signOut").onclick = async () => { await fb.signOutUser(); location.hash = "#/"; };
+}
+
+function initialsOf(n) {
+  return String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+}
+
+/* ---------------- router ---------------- */
+async function route() {
+  const hash = location.hash.replace(/^#/, "") || "/";
+  state.route = hash;
+  const seg = hash.split("/").filter(Boolean);
+  closeSheet();
+
+  if (!state.user) { renderAuth("in"); return; }
+  if (!state.profile) { renderOnboarding(); return; }
+
+  if (seg.length === 0) return renderHome();
+  if (seg[0] === "match" && seg[1]) return renderMatch(seg[1]);
+  if (seg[0] === "proof" && seg[1]) return renderProof(seg[1]);
+  if (seg[0] === "leaderboard") return renderBoard();
+  if (seg[0] === "profile") return renderProfile();
+  if (seg[0] === "admin" && seg[1]) return renderAdminMatch(seg[1]);
+  if (seg[0] === "admin") return renderAdmin();
+  return renderHome();
+}
+
+function renderOnboarding() {
+  clearLive(); setTabs("");
+  view.innerHTML = `
+    <section class="card" style="margin-top:10px">
+      <h2>Ek baar details bhar do</h2>
+      <p class="note" style="margin-top:6px">Ye naam aur FF ID slot list aur result me dikhega.</p>
+      <form id="obForm">
+        <div class="field"><label>Naam</label><input name="name" required maxlength="40" placeholder="Rahul Maida"></div>
+        <div class="field"><label>Free Fire ID</label><input name="ffId" required inputmode="numeric" maxlength="16" placeholder="1234567890"></div>
+        <div class="field"><label>Phone (optional)</label><input name="phone" inputmode="tel" maxlength="14"></div>
+        <div id="obErr" hidden class="err"></div>
+        <div style="height:14px"></div>
+        <button class="btn btn-primary" type="submit">Shuru karo</button>
+      </form>
+    </section>`;
+  $("#obForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = new FormData(ev.target);
+    try {
+      await fb.saveProfileFallback(state.user.uid, {
+        name: f.get("name"), ffId: f.get("ffId"), phone: f.get("phone"), email: state.user.email
+      });
+      state.profile = await fb.getProfile(state.user.uid);
+      route();
+    } catch (e) {
+      const err = $("#obErr"); err.textContent = errText(e); err.hidden = false;
+    }
+  };
+}
+
+/* ---------------- boot ---------------- */
+window.addEventListener("hashchange", route);
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-close]")) closeSheet();
+});
+
+fb.watchAuth(async (user) => {
+  state.user = user || null;
+  if (!user) { state.profile = null; setTabs(""); renderAuth("in"); return; }
+  try { state.profile = await fb.getProfile(user.uid); }
+  catch (e) { state.profile = null; }
+  if (!state.profile) { renderOnboarding(); return; }
+  route();
+});
+
+</script>
+</body>
+</html>
