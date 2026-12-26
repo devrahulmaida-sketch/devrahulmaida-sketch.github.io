@@ -241,6 +241,14 @@ main{padding:6px 16px 0;display:flex;flex-direction:column;gap:16px}
 </div>
 
 <script type="module">
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, writeBatch,
+  getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 /* ===== config.js ===== */
@@ -373,12 +381,9 @@ function initials(name) {
 
 /* ===== fb.js ===== */
 // FF Arena data layer — Firebase Auth + Firestore.
-  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signOut, sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, writeBatch,
-  getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+
 
 const app = initializeApp(window.FF_CONFIG);
 const auth = getAuth(app);
@@ -652,14 +657,15 @@ async function saveOfficialResults(matchId, rows, winner) {
   });
 }
 
-{ serverTimestamp, Timestamp, onSnapshot, doc, getDoc, updateDoc, collection, getDocs, query, where, orderBy, limit };
-
 const fb = { CHECKIN_OPENS_MIN, UNLOCK_MINUTES, assignSlot, audit, auth, bookSlot, checkIn, createMatch, db, getMatchOnce, getMyResult, getProfile, joinWaitlist, leaderboard, listMatches, listResults, listSlots, listWaitlist, publishRoomCode, readRoomCode, releaseMySlot, resetPassword, revokeRoomCode, saveOfficialResults, saveProfile, saveProfileFallback, setMatchStatus, setSlotStatus, signIn, signOutUser, signUp, slotId, submitProof, watchAuth, watchMatch, watchSlots };
 
 /* ===== admin.js ===== */
 // FF Arena — admin panel (host side).
 
-const view = $("#view");
+
+
+
+
 
 function guard() {
   if (!state.profile || state.profile.role !== "admin") {
@@ -912,6 +918,10 @@ async function renderAdminMatch(matchId) {
 
 /* ===== app.js ===== */
 // FF Arena — player app.
+
+
+
+
 
 const view = $("#view");
 
