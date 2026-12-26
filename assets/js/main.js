@@ -14,13 +14,54 @@
     document.querySelectorAll('.lang-title,.lang-sub').forEach(function(el){
       var v = el.getAttribute('data-'+l); if (v) el.textContent = v;
     });
+    setChrome(l);
     try { localStorage.setItem('maida-lang', l); } catch(e){}
     try { history.replaceState(null,'',location.pathname+'?lang='+l+location.hash); } catch(e){}
   }
+  // chrome labels (top bar, tagline, nav) live in plain text on the study pages,
+  // so they are translated here instead of in every page file. Hindi only:
+  // the pages are authored in English, which is also the English setting.
+  var CHROME = {
+    bold: {'Free NCERT/CBSE Learning Resources':'मुफ़्त NCERT/CBSE स्टडी मटीरियल'},
+    head: {'Study notes + chapter resources':'नोट्स + चैप्टर रिसोर्स','Study-page links':'स्टडी पेज लिंक','Selected study notes':'चुने हुए नोट्स','Notes':'नोट्स','Notes + Text-box Walkthrough':'नोट्स + टेक्स्ट-बॉक्स वॉकथ्रू','Video Lectures + Notes':'वीडियो लेक्चर + नोट्स','Chapter-by-chapter study material':'हर चैप्टर का स्टडी मटीरियल','Edition-labelled study pages':'संस्करण-लेबल वाले स्टडी पेज','Edition-labelled study material':'संस्करण-लेबल वाला स्टडी मटीरियल','Edition-labelled study notes':'संस्करण-लेबल वाले नोट्स','NCERT textbook study material':'NCERT किताब का स्टडी मटीरियल','NCERT/CBSE aligned study material':'NCERT/CBSE आधारित स्टडी मटीरियल'},
+    nav: {'Home':'होम','Class 9':'कक्षा 9','Class 10':'कक्षा 10','Class 11':'कक्षा 11','Class 12':'कक्षा 12','All Classes':'सभी कक्षाएँ','About':'परिचय'}
+  };
+  function setChrome(l){
+    var els = [].slice.call(document.querySelectorAll('.topbar-inner > span, .masthead .tagline, .nav nav > a'));
+    els.forEach(function(el){
+      if (el.hasAttribute('data-hinglish') || el.classList.contains('lang-sub')) return;
+      if (!el.__maidaChrome) el.__maidaChrome = el.innerHTML;
+      var orig = el.__maidaChrome, out = orig;
+      if (l === 'hi') {
+        if (el.tagName === 'A') {
+          out = CHROME.nav[orig.trim()] || orig;
+        } else if (el.classList.contains('tagline')) {
+          var m = orig.match(/^([\s\S]*?)(<br\s*\/?>|•)\s*(Class 6-12[\s\S]*)$/);
+          if (m) { var h = CHROME.head[m[1].trim()]; if (h) out = h + m[2] + (m[3].indexOf('Free forever') > -1 ? 'कक्षा 6-12 • हमेशा मुफ़्त' : 'कक्षा 6-12'); }
+        } else {
+          var mb = orig.match(/^<b>([\s\S]*?)<\/b>([\s\S]*)$/);
+          if (mb) {
+            var bh = CHROME.bold[mb[1].trim()];
+            if (bh) out = '<b>' + bh + '</b>' + mb[2].replace(/Class 6-12/, 'कक्षा 6-12');
+          } else {
+            var mt = orig.match(/^([\s\S]*?)(\s*[-—•]\s*)(Hindi, English, Hinglish)$/);
+            if (mt) { var hh = CHROME.head[mt[1].trim()]; if (hh) out = hh + ' ' + mt[2].trim() + ' हिंदी, अंग्रेज़ी, हिंग्लिश'; }
+            else {
+              var mi = orig.match(/^([\s\S]*?)\s+in\s+(Hindi, English, Hinglish)$/);
+              if (mi) { var hi2 = CHROME.head[mi[1].trim()] || mi[1].trim(); out = hi2 + ' - हिंदी, अंग्रेज़ी, हिंग्लिश'; }
+            }
+          }
+        }
+      }
+      if (el.innerHTML !== out) el.innerHTML = out;
+    });
+  }
+  var savedLang = new URLSearchParams(location.search).get('lang') || (function(){try{return localStorage.getItem('maida-lang')}catch(e){return null}})() || 'hinglish';
   if (btns.length) {
     btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
-    var p = new URLSearchParams(location.search).get('lang') || (function(){try{return localStorage.getItem('maida-lang')}catch(e){return null}})() || 'hinglish';
-    setLang(p);
+    setLang(savedLang);
+  } else {
+    setChrome(savedLang);
   }
   // navbar active
   var path = location.pathname;
