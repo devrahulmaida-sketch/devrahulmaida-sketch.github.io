@@ -595,11 +595,13 @@ async function leaderboard() {
 }
 
 /* ---------- admin ---------- */
-async function createMatch({ title, startsAt, slots, diamonds, mapName, note }) {
+async function createMatch({ title, startsAt, slots, diamonds, entryFee, mapName, note }) {
   const ref = doc(collection(db, "matches"));
   await setDoc(ref, {
     title, startsAt: Timestamp.fromDate(startsAt), slots: Number(slots) || 24,
-    diamonds: diamonds ? Number(diamonds) : null, mapName: mapName || "Bermuda",
+    diamonds: diamonds ? Number(diamonds) : null,
+    entryFee: entryFee != null && entryFee !== "" ? Number(entryFee) : 10,
+    mapName: mapName || "Bermuda",
     entry: "Free", mode: "Solo BR",
     status: "open", roomPublished: false,
     note: note || "",
@@ -704,6 +706,7 @@ async function renderAdmin() {
         <div class="field"><label>Match ka naam</label><input name="title" required maxlength="60" placeholder="Sunday Solo BR #1"></div>
         <div class="field"><label>Start (date + time)</label><input name="startsAt" type="datetime-local" required value="${local}"></div>
         <div class="field"><label>Slots</label><input name="slots" type="number" min="2" max="48" value="24" required></div>
+        <div class="field"><label>Entry fee (₹)</label><input name="entryFee" type="number" min="0" max="10000" value="10" inputmode="numeric"><span class="hint">Sirf label hai — app me koi payment nahi. Tum khud collect karte ho.</span></div>
         <div class="field"><label>Prize (diamonds)</label><input name="diamonds" type="number" min="1" max="100000" inputmode="numeric" placeholder="500"><span class="hint">Kitne diamonds ka top-up. Khali chhodo to card par "___ 💎" dikhega.</span></div>
         <div class="field"><label>Map</label><input name="mapName" maxlength="24" placeholder="Bermuda"></div>
         <div class="field"><label>Note (optional)</label><input name="note" maxlength="120" placeholder="Group me join karo, slot pehle aao pehle pao"></div>
@@ -733,6 +736,7 @@ async function renderAdmin() {
         title: f.get("title"),
         startsAt: new Date(f.get("startsAt")),
         slots: Number(f.get("slots")),
+        entryFee: f.get("entryFee"),
         diamonds: f.get("diamonds"),
         mapName: f.get("mapName"),
         note: f.get("note")
@@ -979,10 +983,10 @@ function renderAuth(mode = "in") {
     <section class="hero" style="margin-top:8px">
       <div class="kicker">Mandsaur · Free Fire</div>
       <h1>Solo BR. Ek match.<br>Last player standing.</h1>
-      <div class="sub">Free entry. 24 slots. Room ID match se 15 minute pehle, sirf confirmed players ko.</div>
+      <div class="sub">Entry ₹10 — host ko bahar do. Room ID match se 15 minute pehle, sirf confirmed players ko.</div>
       <div class="hero-stats">
         <div class="hero-stat"><b>24</b><span>Slots</span></div>
-        <div class="hero-stat"><b>Free</b><span>Entry</span></div>
+        <div class="hero-stat"><b>₹10</b><span>Entry</span></div>
         <div class="hero-stat"><b>Solo</b><span>Mode</span></div>
       </div>
     </section>
@@ -1005,7 +1009,7 @@ function renderAuth(mode = "in") {
       </form>
       ${isIn ? `<p class="note" style="margin-top:12px">Password bhool gaye? <a href="#" id="forgot" style="color:var(--orange-2)">Reset link bhejo</a></p>` : ""}
     </section>
-    <p class="note" style="text-align:center;padding:0 10px">Entry free hai. Koi paisa nahi, koi wallet nahi. Sirf khelne ke liye.</p>
+    <p class="note" style="text-align:center;padding:0 10px">Entry ₹10. Paisa host ko match se pehle do — app me koi payment nahi hai.</p>
   `;
   $$("[data-mode]").forEach((b) => b.onclick = () => renderAuth(b.dataset.mode));
   const form = $("#authForm");
@@ -1043,6 +1047,11 @@ function renderAuth(mode = "in") {
 }
 
 /* ---------------- home ---------------- */
+function entryText(m) {
+  const fee = m && m.entryFee != null ? Number(m.entryFee) : 10;
+  return fee > 0 ? `₹${fee}` : "Free";
+}
+
 function prizeText(m) {
   return m && m.diamonds ? `${m.diamonds} 💎` : "___ 💎";
 }
@@ -1063,6 +1072,7 @@ function matchCard(m, taken) {
       </div>
       <div class="strip">
         <span class="pill"><b>${prizeText(m)}</b></span>
+        <span class="pill">Entry <b>${entryText(m)}</b></span>
         <span class="pill">${slots - taken} slots left</span>
         ${ms > 0 ? `<span class="pill">${countdownText(ms)} baaki</span>` : ""}
       </div>
@@ -1204,7 +1214,7 @@ function paintMatch(match, slots, waitlist) {
       <div class="stat-grid">
         <div class="stat"><b>${prizeText(match)}</b><span>Prize</span></div>
         <div class="stat"><b>${taken}/${slotsTotal}</b><span>Slots</span></div>
-        <div class="stat"><b>Free</b><span>Entry</span></div>
+        <div class="stat"><b>${entryText(match)}</b><span>Entry</span></div>
       </div>
       ${match.note ? `<p class="note" style="margin-top:12px">${esc(match.note)}</p>` : ""}
     </section>
@@ -1500,7 +1510,7 @@ async function renderProfile() {
     </section>
     <section class="card tight">
       <div class="kv"><span>Email</span><b>${esc(p.email || state.user.email || "")}</b></div>
-      <div class="kv"><span>Entry</span><b>Free</b></div>
+      <div class="kv"><span>Entry</span><b>₹10 · host ko bahar</b></div>
     </section>
     <button class="btn btn-ghost" id="signOut">Sign out</button>`;
   $("#saveProfile").onclick = async () => {
