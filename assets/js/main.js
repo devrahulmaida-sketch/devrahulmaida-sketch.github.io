@@ -55,6 +55,28 @@
       }
       if (el.innerHTML !== out) el.innerHTML = out;
     });
+    document.documentElement.setAttribute('data-maida-lang', l);
+    document.querySelectorAll('.crumb a').forEach(function(a){
+      if (!a.__maidaChrome) a.__maidaChrome = a.textContent;
+      var t = a.__maidaChrome.trim();
+      a.textContent = (l === 'hi' && CHROME.nav[t]) ? CHROME.nav[t] : a.__maidaChrome;
+    });
+    document.querySelectorAll('.crumb').forEach(function(c){
+      var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        if (n.__maidaOrig === undefined) n.__maidaOrig = n.nodeValue;
+        n.nodeValue = (l === 'hi') ? n.__maidaOrig.replace(/Chapter\s+(\d+)/, 'चैप्टर $1') : n.__maidaOrig;
+      }
+    });
+    var heroBtn = {'Watch on YouTube':'YouTube par dekho','Notes':'नोट्स'};
+    document.querySelectorAll('.featured-actions a.btn').forEach(function(a){
+      if (!a.__maidaChrome) a.__maidaChrome = a.textContent;
+      var t = a.__maidaChrome.trim();
+      a.textContent = (l === 'hi' && heroBtn[t]) ? heroBtn[t] : a.__maidaChrome;
+    });
+    document.querySelectorAll('.m-jump-btn').forEach(function(b){
+      b.textContent = (l === 'hi') ? 'सेक्शन' : 'Sections';
+    });
   }
   var savedLang = new URLSearchParams(location.search).get('lang') || (function(){try{return localStorage.getItem('maida-lang')}catch(e){return null}})() || 'hinglish';
   if (btns.length) {
@@ -164,7 +186,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'm-jump-btn';
-    btn.textContent = 'Sections';
+    btn.textContent = (document.documentElement.getAttribute('data-maida-lang') === 'hi') ? 'सेक्शन' : 'Sections';
     btn.setAttribute('aria-haspopup', 'true');
     var bar = document.createElement('div');
     bar.className = 'm-jump-bar';
