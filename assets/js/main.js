@@ -454,6 +454,9 @@
     if ((m = k.match(/^all (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) sections?$/))) return l==='hi' ? ('सभी '+cnt(m[1],l)+' सेक्शन') : ('Saare '+cnt(m[1],l)+' section');
     if ((m = k.match(/^foundation practice\s*[-–]\s*(\d+) questions$/))) return l==='hi' ? ('फ़ाउंडेशन अभ्यास - '+m[1]+' प्रश्न') : ('Foundation practice - '+m[1]+' questions');
     if ((m = k.match(/^chapter notes\s*[-–]\s*ncert (.+) to (.+)$/))) return l==='hi' ? ('चैप्टर नोट्स - NCERT '+m[1]+' से '+m[2]) : ('Chapter notes - NCERT '+m[1]+' se '+m[2]);
+    if ((m = k.match(/^(.+?):\s*both\s+sections?,\s*ncert\s*([\d.]+)\s+to\s+([\d.]+)$/))) {
+      return l==='hi' ? ('दोनों सेक्शन, NCERT '+m[2]+' से '+m[3]) : ('Dono section, NCERT '+m[2]+' se '+m[3]);
+    }
     if ((m = k.match(/^(.+?):\s*(all|both)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+sections?,\s*ncert\s*([\d.]+)\s+to\s+([\d.]+)$/))) {
       return l==='hi'
         ? ((m[2]==='both'?'दोनों सेक्शन':('सभी '+cnt(m[3],l)+' सेक्शन'))+', NCERT '+m[4]+' से '+m[5])
