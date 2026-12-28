@@ -421,3 +421,79 @@
  var dest=document.querySelector('#notes')||document.querySelector('.hero')||document.querySelector('.ch-hero');
  if(dest){if(!dest.id)dest.id='main-content';var skip=document.createElement('a');skip.className='m-skip';skip.href='#'+dest.id;skip.textContent='Main content par jao';document.body.prepend(skip);dest.setAttribute('tabindex','-1')}
 })();
+
+/* ============ MAIDA - chrome i18n pass (2026-12-28) ============
+   Translates the strings that live in plain text on chapter pages
+   (hero meta line, tag pills, section headings, video-card hints)
+   so Hindi/Hinglish mode does not greet a reader in English.
+   Additive: no page needs editing; pages may opt in with data-hi. */
+(function(){
+  var MAP = {
+    'video available': ['वीडियो उपलब्ध','Video available'],
+    'long + short notes': ['लंबे + छोटे नोट्स','Long + short notes'],
+    'hindi • english • hinglish': ['हिंदी • अंग्रेज़ी • हिंग्लिश','Hindi • English • Hinglish'],
+    'selected foundations': ['चुनिंदा बुनियाद','Chuninda basics'],
+    'both sections': ['दोनों सेक्शन','Dono section'],
+    'concept shorts — neet': ['कॉन्सेप्ट शॉर्ट्स — NEET','Concept Shorts — NEET'],
+    'interactive visual walkthrough': ['इंटरैक्टिव विज़ुअल वॉकथ्रू','Interactive visual walkthrough'],
+    'quick revision': ['क्विक रिवीज़न','Quick revision'],
+    'video player kholo': ['वीडियो प्लेयर खोलो','Video player kholo'],
+    'youtube sirf tap karne par load hoga': ['YouTube सिर्फ़ टैप करने पर लोड होगा','YouTube sirf tap karne par load hoga'],
+    'sections': ['सेक्शन','Sections'],
+    'watch on youtube': ['YouTube पर देखो','Watch on YouTube'],
+    'youtube par dekho': ['YouTube पर देखो','YouTube par dekho']
+  };
+  function norm(t){ return t.replace(/\s+/g,' ').trim().toLowerCase(); }
+  function hi(t,l){ return l==='hi' ? t[0] : t[1]; }
+  function fixText(raw, l){
+    if (l === 'en') return null;
+    var k = norm(raw), m;
+    var WORD={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+    var HIN={1:'एक',2:'दो',3:'तीन',4:'चार',5:'पाँच',6:'छह',7:'सात',8:'आठ',9:'नौ',10:'दस',11:'ग्यारह',12:'बारह'};
+    function cnt(tok,l){ var n=WORD[tok]||parseInt(tok,10); return l==='hi' ? (HIN[n]||tok) : (tok); }
+    if ((m = k.match(/^all ((\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)) sections?$/))) return l==='hi' ? ('सभी '+cnt(m[1],l)+' सेक्शन') : ('Saare '+cnt(m[1],l)+' section');
+    if ((m = k.match(/^foundation practice\s*[-–]\s*(\d+) questions$/))) return l==='hi' ? ('फ़ाउंडेशन अभ्यास - '+m[1]+' प्रश्न') : ('Foundation practice - '+m[1]+' questions');
+    if ((m = k.match(/^chapter notes\s*[-–]\s*ncert (.+) to (.+)$/))) return l==='hi' ? ('चैप्टर नोट्स - NCERT '+m[1]+' से '+m[2]) : ('Chapter notes - NCERT '+m[1]+' se '+m[2]);
+    if ((m = k.match(/^(.+?):\s*(all|both)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+sections?,\s*ncert\s*([\d.]+)\s+to\s+([\d.]+)$/))) {
+      return l==='hi'
+        ? ((m[2]==='both'?'दोनों सेक्शन':('सभी '+cnt(m[3],l)+' सेक्शन'))+', NCERT '+m[4]+' से '+m[5])
+        : ((m[2]==='both'?'Dono section':('Saare '+cnt(m[3],l)+' section'))+', NCERT '+m[4]+' se '+m[5]);
+    }
+    if ((m = k.match(/^(.+?):\s*(all|both)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+sections?$/))) {
+      return l==='hi'
+        ? (m[2]==='both'?'दोनों सेक्शन':('सभी '+cnt(m[3],l)+' सेक्शन'))
+        : (m[2]==='both'?'Dono section':('Saare '+cnt(m[3],l)+' section'));
+    }
+    if (MAP[k]) return hi(MAP[k], l);
+    return null;
+  }
+  var SEL = '.ch-hero p:not(.crumb):not(.lang-sub), .ch-tags .pill, h2, .m-video-hint, .m-video small, .m-jump-btn, .featured-actions a.btn';
+  function apply(l){
+    document.querySelectorAll('[data-hi],[data-hinglish]').forEach(function(el){
+      if (el.classList.contains('lang-block')) return;
+      if (el.__maidaOrig === undefined) el.__maidaOrig = el.innerHTML;
+      var v = el.getAttribute('data-'+l);
+      el.innerHTML = (v !== null && v !== '') ? v : el.__maidaOrig;
+    });
+    document.querySelectorAll(SEL).forEach(function(el){
+      if (el.hasAttribute('data-hi') || el.hasAttribute('data-hinglish')) return;
+      if (el.__maidaOrigT === undefined) el.__maidaOrigT = el.textContent;
+      var out = fixText(el.__maidaOrigT, l);
+      var want = (out === null) ? el.__maidaOrigT : out;
+      if (el.textContent !== want) el.textContent = want;
+    });
+    document.documentElement.setAttribute('data-maida-chrome-lang', l);
+  }
+  function lang(){
+    return document.documentElement.getAttribute('data-maida-lang')
+      || new URLSearchParams(location.search).get('lang') || 'hinglish';
+  }
+  function boot(){ try { apply(lang()); } catch(e){} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('load', boot);
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.lang-btn') : null;
+    if (b && b.dataset.lang) setTimeout(function(){ apply(b.dataset.lang); }, 0);
+  });
+})();
