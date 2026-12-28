@@ -107,9 +107,12 @@ h2{font-size:clamp(1.9rem,5.4vw,3.1rem);font-weight:700}
 .tag--live{background:#DCFCE7;color:#166534}
 .tag--demo{background:#FFEDD5;color:#9A3412}
 .tag--wip{background:#EDE9FE;color:#5B21B6}
+.tag--proto{background:#FEF3C7;color:#92400E}
 .proj h3{font-size:clamp(1.45rem,3.6vw,2.05rem);font-weight:700;margin-bottom:6px}
 .proj .kicker{font-size:13.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:12px}
 .proj p{color:#4A3B56;font-size:16px;max-width:56ch}
+.proj p.caveat{margin-top:12px;font-size:14.5px;line-height:1.5;color:#6B3F14;background:#FFF4DC;border-left:3px solid #E08B1F;border-radius:0 10px 10px 0;padding:10px 14px;max-width:56ch}
+.proj p.caveat b{color:#5A3208}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:18px 0 0}
 .chips li{font-size:12.5px;font-weight:600;color:#3E2E4C;background:rgba(21,10,32,.05);border:1px solid rgba(21,10,32,.06);padding:6px 10px;border-radius:9px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -285,11 +288,12 @@ h2{font-size:clamp(1.9rem,5.4vw,3.1rem);font-weight:700}
         <div class="shot"><img src="/p/img/share.webp" alt="Rahul Share app ka home screen, room code aur naya room banane ka button" width="330" height="714" loading="lazy"></div>
       </div>
       <div class="proj__body">
-        <div class="tags"><span class="tag tag--live">Live</span><span class="tag">App</span></div>
+        <div class="tags"><span class="tag tag--proto">Prototype</span><span class="tag">App</span></div>
         <h3>Rahul Share</h3>
         <div class="kicker">File sharing, bina signup</div>
-        <p>WhatsApp jaisa dikhta hai, kaam alag hai: ek phone se doosre phone pe file seedha chali jaati hai. Ek banda room banata hai, 3-digit code deta hai, doosra join karta hai. Beech me koi server file nahi rakhta.</p>
-        <ul class="chips"><li>No signup</li><li>Device to device</li><li>Room code</li><li>Mobile + computer</li></ul>
+        <p>WhatsApp jaisa dikhta hai, kaam alag hai: ek phone se doosre phone pe file seedha chali jaati hai. Ek banda room banata hai, 3-digit code deta hai, doosra join karta hai.</p>
+        <p class="caveat"><b>Prototype hai, asli baat-cheet ke liye abhi nahi.</b> File aur message pahunch jaate hain, par message wapas laane ka koi pakka tareeka nahi, aur kuch details (kaun kisse, kab) server pe khuli rehti hain.</p>
+        <ul class="chips"><li>No signup</li><li>Device to device</li><li>Room code</li><li>Prototype</li></ul>
         <div class="links"><a class="go" href="https://share.rahulmaida.com/" target="_blank" rel="noopener">App kholo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </div>
     </article>
@@ -325,7 +329,7 @@ h2{font-size:clamp(1.9rem,5.4vw,3.1rem);font-weight:700}
     </article>
 
     <div class="nums">
-      <div><div class="num">6</div><p>Projects, 5 live</p></div>
+      <div><div class="num">6</div><p>Projects</p></div>
       <div><div class="num">1,100+</div><p>Chapter pages</p></div>
       <div><div class="num">209</div><p>Menu items ek hi site pe</p></div>
       <div><div class="num">3</div><p>Languages</p></div>
