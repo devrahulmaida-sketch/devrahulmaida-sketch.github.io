@@ -451,7 +451,7 @@
     var WORD={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
     var HIN={1:'एक',2:'दो',3:'तीन',4:'चार',5:'पाँच',6:'छह',7:'सात',8:'आठ',9:'नौ',10:'दस',11:'ग्यारह',12:'बारह'};
     function cnt(tok,l){ var n=WORD[tok]||parseInt(tok,10); return l==='hi' ? (HIN[n]||tok) : (tok); }
-    if ((m = k.match(/^all ((\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)) sections?$/))) return l==='hi' ? ('सभी '+cnt(m[1],l)+' सेक्शन') : ('Saare '+cnt(m[1],l)+' section');
+    if ((m = k.match(/^all (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) sections?$/))) return l==='hi' ? ('सभी '+cnt(m[1],l)+' सेक्शन') : ('Saare '+cnt(m[1],l)+' section');
     if ((m = k.match(/^foundation practice\s*[-–]\s*(\d+) questions$/))) return l==='hi' ? ('फ़ाउंडेशन अभ्यास - '+m[1]+' प्रश्न') : ('Foundation practice - '+m[1]+' questions');
     if ((m = k.match(/^chapter notes\s*[-–]\s*ncert (.+) to (.+)$/))) return l==='hi' ? ('चैप्टर नोट्स - NCERT '+m[1]+' से '+m[2]) : ('Chapter notes - NCERT '+m[1]+' se '+m[2]);
     if ((m = k.match(/^(.+?):\s*(all|both)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+sections?,\s*ncert\s*([\d.]+)\s+to\s+([\d.]+)$/))) {
